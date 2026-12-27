@@ -9,7 +9,7 @@ const HEADERS = [
 ];
 const NUMERIC_COLUMNS = [2, 3, 4, 5, 6, 7];
 const MIME = 'text/csv;charset=utf-8';
-const PROVENANCE_NOTE = 'Counts are permit records only, not applications, units, or Newark-wide totals; source provenance and record grain are unverified.';
+const PROVENANCE_NOTE = 'Counts are permit records reported to NJ DCA (data.nj.gov, w9se-dmra) that match a parcel, including permit updates; they are not projects, units, or Newark-wide totals.';
 
 function validDate(value) {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;

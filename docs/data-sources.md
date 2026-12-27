@@ -6,13 +6,13 @@ Every bundled file is listed here with its origin and limits. Byte sizes and SHA
 
 These records come from public sources, and some of those sources name private people. The bundled copies leave that out:
 
-- `permits.json`: the property owner field was removed from every record.
+- `permits.json`: no owner field is requested from the state, and only an allowed list of fields is kept.
 - `city-housing-tracker-sites.geojson`: remarks naming a city employee were removed from project names.
 - `legistar-matters.json`: only the matter ID, file number, and project wording are kept. Staff contact fields and applicant mailing addresses were removed.
 
 The acquisition scripts apply the same rules, and `npm run validate:data` fails if an owner field, email address, or phone number appears in the data. Property addresses and the names of development companies remain, because they identify the projects.
 
-The eight base files in `public/data/raw/` came without full source documentation. Where a publisher, date, or license is unknown, the table says so.
+Except for `permits.json`, the base files in `public/data/raw/` came without full source documentation. Where a publisher, date, or license is unknown, the table says so.
 
 ## Bundled official municipality outlines
 
@@ -32,7 +32,20 @@ The app includes a separate opt-in layer labeled **City-linked housing tracker s
 
 The snapshot contains 1,216 unique OBJECTID source points and was retrieved at 2026-10-05T01:37:33.494Z. Its 318,738 bytes and SHA-256 d862cefe3e283e7c1e3926f0928caddb80cf323315f1e90e8d7a116395625e7e are recorded in the [source manifest](../data/manifests/city-housing-sites-source.json). The byte asset is public/data/official/city-housing-tracker-sites.geojson; each normalized key is housing-site:<OBJECTID>. Only OBJECTID, MUN, ADDRESS, WARD, PROJ_ID, PZProjName, and PAMS_PIN are retained. These are source point records, not verified projects, current construction statuses, vacant sites, parcels, unit totals, or project-status catalog rows. The tracker establishes City linkage, but underlying agency attribution, record vintage, and reuse license are not supplied; the layer name's embedded date is not taken as record vintage.
 
-The monthly permit activity panel counts retained permit records under the same inclusive type/date filter as the map and exports. It preserves the two distinct supplied records whose permit number is NJ-25-111; the chart is not a count of distinct projects, housing starts, or all city permitting. The permit source agency and extract date remain unknown.
+The monthly permit activity panel counts retained permit records under the same inclusive type/date filter as the map and exports. It preserves the two distinct supplied records whose permit number is NJ-25-111; the chart is not a count of distinct projects, housing starts, or all city permitting.
+
+## Building permits
+
+The permits come from the New Jersey Department of Community Affairs, [NJ Construction Permit Data](https://data.nj.gov/d/w9se-dmra) (public domain, updated monthly). The file holds Newark permits issued since 2022, open and completed, as received by the state through 2026-12-09. The [source record](../data/manifests/permits-source.json) gives the counts, hash, query, and limits.
+
+- **Refresh:** run `npm run fetch:permits`, then `npm run validate:data` and `npm test`. The state deletes records 60 months after it receives them, so the script stops if a refresh would hold fewer permits than the file does now.
+- **Location and address:** neither is in the permit data. Both come from the NJOGIS parcel layer by block and lot. When a lot was divided and the parcel layer lacks the new lot, the original lot is used and marked `parent lot`. Permits with no match are left out and counted.
+- **Ward:** carried over from the earlier file by lot or block. Its original source is not recorded.
+- **Personal data:** the script never requests an owner field, and `validate:data` rejects any field outside the allowed list.
+- **Housing units:** as reported. Permit updates can repeat them, and some permits list the same units as both sale and rental, so do not add them up.
+- **Status:** `Permit issued` has no certificate yet. `Certificate issued` has one, and its type is kept.
+
+## Supplied files
 
 | File | Observed contents | Coverage and limits |
 | --- | --- | --- |
@@ -40,7 +53,7 @@ The monthly permit activity panel counts retained permit records under the same 
 | `buildings.json` | 61,611 polygon features; all carry `has_height`, with 60,068 set to `true` and 1,543 set to `false` | Footprint source, height units, height derivation, and vintage are absent, so this flag does not establish verified physical building heights. Normalization only exposes a display height when the supplied `height` is a positive finite number; all other display heights remain null. |
 | `census_data.json` | 841 tract/year rows across 212 six-digit tract keys | Essex County supplied tract data, not Newark totals. Survey, variable definitions, estimate vintage, and inflation basis are not included here. Suppression sentinels and missing values remain null. |
 | `oz-fallback.json` | 13 polygon features with tract and demographic properties | A local Opportunity Zone fallback snapshot. Publisher, source URL, and vintage are absent from the application package. |
-| `permits.json` | 11,554 point features; dates range from 2022-01-03 to 2026-01-30 | Source agency, extraction date, license, status rules, and money-field definitions are not supplied. Permit number `NJ-25-111` appears twice and records are kept distinct. |
+| `permits.json` | 16,784 point features; dates range from 2022-01-03 to 2026-11-24 | See Building permits above. Records that share a permit number are kept distinct. |
 | `tracts.geojson` | 211 polygon features with six-digit `TRACT` and 11-digit `GEOID` | Supplied Essex County tracts. They do not describe Newark as a single geography; no tract-vintage crosswalk is included. |
 | `uez.json` | One polygon with Newark UEZ properties | Source URL, authoritative publisher, and geography vintage are absent from this package. |
 | `zillow_rent.json` | 134 monthly rows with `date` and `rent_index`, from 2015-01 through 2026-02 | Zillow product/series, region ID, geography, units, source URL, and observation methodology are unverified. Do not label it a Newark rent level until those details are established. |

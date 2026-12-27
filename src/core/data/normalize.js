@@ -154,8 +154,9 @@ export function normalizePermits(raw) {
       fee: numericOrNull(first(properties, ['permitfee', 'fee'])),
       sqft: numericOrNull(first(properties, ['sqft', 'SQFT'])),
       ward: text(first(properties, ['ward', 'WARD'])),
-      sourceUrl: normalizeSourceUrl(first(properties, ['source_url', 'sourceUrl'])),
-      asOf: text(first(properties, ['as_of', 'asOf'])), raw: properties,
+      status: text(first(properties, ['status'])), certificateDate: text(first(properties, ['certdate', 'certificate_date'])),
+      sourceUrl: normalizeSourceUrl(first(properties, ['source_url', 'sourceUrl']) ?? raw?.source_url),
+      asOf: text(first(properties, ['as_of', 'asOf']) ?? raw?.as_of), raw: properties,
     };
     records.push(record);
     features.push(normalizedFeature({

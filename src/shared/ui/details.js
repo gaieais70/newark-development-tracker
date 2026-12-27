@@ -6,6 +6,8 @@ const labelFor = (key) => ({
   title: 'Name', status: 'Status', asOf: 'Status checked', sourceUrl: 'Source', permitNo: 'Permit number',
   type: 'Permit type', date: 'Permit date', address: 'Address', constructionCost: 'Construction cost',
   fee: 'Fee', sqft: 'Area', ward: 'Ward', municipality: 'Municipality', agreement_id: 'Agreement', catalogNote: 'Data note',
+  certificateDate: 'Certificate date', certtype: 'Certificate type', units_sale: 'Homes for sale, as reported', units_rent: 'Homes for rent, as reported',
+  location: 'Map point', usegroup: 'Building use',
 }[key] ?? sentence(key));
 
 function appendHousingSiteDetails(container, record) {
@@ -81,6 +83,8 @@ export function showDetails(container, item) {
   const fields = record.raw && typeof record.raw === 'object' ? record.raw : {};
   const detail = { ...fields, ...record };
   const skip = new Set(['id', 'raw', 'geometry', 'coordinates', 'sourceUrl', 'source_url', 'owner', 'OWNER', 'kind', 'title', 'name', 'longitude', 'latitude', 'project_id', 'record_id']);
+  // These source fields repeat the normalized ones.
+  if (record.kind === 'permit') for (const key of ['permitno', 'permittype', 'permitdate', 'certdate', 'constcost', 'permitfee']) skip.add(key);
   const shown = new Set();
   for (const [key, value] of Object.entries(detail)) {
     if (skip.has(key) || value == null || value === '' || typeof value === 'object' || shown.has(key)) continue;

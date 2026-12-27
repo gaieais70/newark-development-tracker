@@ -96,7 +96,7 @@ export function mountShell(root, store) {
     type: 'button', 'data-permit-days': String(days), disabled: '',
   }));
   const filterError = create(document, 'p', '', { className: 'filter-error', 'data-permit-filter-error': '', 'aria-live': 'polite' });
-  const permitHint = create(document, 'p', 'Includes both dates. Recent ranges use the newest permit date.', { className: 'control-note', 'data-permit-freshness': '' });
+  const permitHint = create(document, 'p', 'Includes both dates. Recent ranges end at the newest permit date, and the newest two months are incomplete.', { className: 'control-note', 'data-permit-freshness': '' });
   const permitActivityHost = create(document, 'div', null, { className: 'permit-activity-host', 'data-permit-activity-host': '' });
   const exportRow = create(document, 'div', null, { className: 'export-actions', 'aria-label': 'Export filtered permits' });
   const exportCsv = create(document, 'button', 'Download CSV', { type: 'button', 'data-export-kind': 'permits', 'data-export-format': 'csv', disabled: '' });

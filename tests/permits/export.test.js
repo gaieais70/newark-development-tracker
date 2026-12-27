@@ -15,7 +15,7 @@ test('CSV export uses active inclusive type and date filter and preserves distin
   assert.equal(result.ok, true);
   assert.equal(result.count, 2);
   const rows = parseCsv(result.body);
-  assert.deepEqual(rows[0], ['id', 'permit_no', 'type', 'date', 'address', 'longitude', 'latitude', 'source_url', 'source_as_of', 'filter_type', 'filter_from', 'filter_to', 'latest_date', 'exported_at', 'provenance_note']);
+  assert.deepEqual(rows[0], ['id', 'permit_no', 'type', 'date', 'address', 'longitude', 'latitude', 'source_url', 'source_as_of', 'filter_type', 'filter_from', 'filter_to', 'latest_date', 'exported_at', 'provenance_note', 'status', 'certificate_date']);
   assert.deepEqual(rows.slice(1).map((row) => row[0]), ['permit:NJ-25-111:2026-01-23:0', 'permit:NJ-25-111:2026-01-30:1']);
   assert.deepEqual(rows.slice(1).map((row) => row.slice(9, 14)), [
     ['New', '2026-01-23', '2026-01-30', '2026-01-30', '2026-10-01T00:00:00Z'],
@@ -70,5 +70,5 @@ test('GeoJSON export preserves exact coordinates and filter/source metadata', ()
   assert.deepEqual(geojson.properties.filter, { type: 'New', from: '2026-01-23', to: '2026-01-23' });
   assert.equal(geojson.properties.latestDate, '2026-01-30');
   assert.equal(geojson.properties.exportedAt, '2026-10-01T00:00:00Z');
-  assert.match(geojson.properties.provenanceNote, /unverified/i);
+  assert.match(geojson.properties.provenanceNote, /NJ DCA .*unreviewed/i);
 });

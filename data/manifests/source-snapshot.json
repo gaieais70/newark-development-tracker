@@ -24,8 +24,7 @@
     },
     {
       "file": "public/data/raw/permits.json",
-      "bytes": 3933901,
-      "sha256": "9cb4f19cef14c2a0f01fd56b9dd8153eda0c77371b4895b9056a92046803c97e"
+      "superseded_by": "data/manifests/permits-source.json"
     },
     {
       "file": "public/data/raw/tracts.geojson",

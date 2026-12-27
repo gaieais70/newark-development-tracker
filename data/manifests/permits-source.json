@@ -1,0 +1,92 @@
+{
+  "source_title": "NJ Construction Permit Data",
+  "publisher": "New Jersey Department of Community Affairs - Division of Codes & Standards",
+  "source_url": "https://data.nj.gov/d/w9se-dmra",
+  "license": "Public Domain",
+  "received_through": "2026-12-09",
+  "source_updated_at": "2026-12-16T05:04:14.000Z",
+  "retrieved_at": "2026-12-27T02:15:44.364Z",
+  "query": {
+    "treasurycode": "0714",
+    "permitdate_from": "2022-01-01",
+    "fields": [
+      "pk",
+      "permitno",
+      "permittypedesc",
+      "permitdate",
+      "status",
+      "certdate",
+      "certtypedesc",
+      "constcost",
+      "totalfee",
+      "squarefeet",
+      "salegained",
+      "rentgained",
+      "block",
+      "lot",
+      "usegroupdesc"
+    ]
+  },
+  "location_source": {
+    "title": "Parcels and MOD-IV Composite of New Jersey",
+    "publisher": "NJ Office of Information Technology, Office of GIS (NJOGIS)",
+    "url": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0",
+    "fields": [
+      "PCLBLOCK",
+      "PCLLOT",
+      "PROP_LOC"
+    ],
+    "method": "Center of the parcel with the same block and lot. \"parent lot\" means the lot the permit's lot was divided from."
+  },
+  "ward_note": "Neither source gives a ward. Wards carry over from the earlier bundled file, whose ward source is not recorded.",
+  "source_record_count": 17132,
+  "unlocated_count": 348,
+  "record_count": 16784,
+  "permit_date_range": [
+    "2022-01-03",
+    "2026-11-24"
+  ],
+  "status_counts": {
+    "Certificate issued": 3064,
+    "Permit issued": 13720
+  },
+  "type_counts": {
+    "Addition": 109,
+    "Alteration": 12765,
+    "Demolition": 2035,
+    "New": 1875
+  },
+  "location_counts": {
+    "lot": 16111,
+    "parent lot": 673
+  },
+  "without_address": 558,
+  "without_ward": 486,
+  "fields": [
+    "permitno",
+    "permittype",
+    "permitdate",
+    "status",
+    "certdate",
+    "certtype",
+    "constcost",
+    "permitfee",
+    "sqft",
+    "units_sale",
+    "units_rent",
+    "address",
+    "ward",
+    "block",
+    "lot",
+    "location",
+    "usegroup"
+  ],
+  "asset": "public/data/raw/permits.json",
+  "bytes": 7087611,
+  "sha256": "d278a26e5d632a315acb477fa864ab2d01d24996dda6adc7c4350d15650773f4",
+  "limits": [
+    "Raw, unaudited data as reported by the city. The state has not reviewed permits from the latest two months.",
+    "The state deletes records 60 months after it receives them, so a later refresh can lose the oldest permits.",
+    "Housing units are as reported on each permit. Permit updates can repeat them, and some permits list the same units as both sale and rental, so they must not be added up."
+  ]
+}

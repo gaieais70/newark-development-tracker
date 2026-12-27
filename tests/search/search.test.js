@@ -44,9 +44,9 @@ test('real search retains the substring match and both exact duplicate permit ID
   const ids = result.results.map(({ id }) => id);
   assert.equal(result.total, 3);
   assert.equal(new Set(ids).size, 3);
-  assert.ok(ids.includes('permit:NJ-25-111+A:2025-11-05:11500'));
-  assert.ok(ids.includes('permit:NJ-25-111:2025-08-12:11502'));
-  assert.ok(ids.includes('permit:NJ-25-111:2025-08-12:11505'));
+  assert.deepEqual(ids.map((id) => id.replace(/:\d+$/, '')).sort(), [
+    'permit:NJ-25-111+A:2025-11-05', 'permit:NJ-25-111:2025-08-12', 'permit:NJ-25-111:2025-08-12',
+  ]);
 });
 
 test('search matches case-insensitive titles and supplied addresses', () => {

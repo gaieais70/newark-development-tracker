@@ -145,7 +145,7 @@ test('normalization notices distinguish retained data from exclusions using actu
   const app = await startApp({ root: dom.window.document.getElementById('app'), deps });
   try {
     const status = dom.window.document.getElementById('app-status').textContent;
-    assert.match(status, /permits\.json: 2 normalization issues; 1 retained-data notice, 1 excluded-record issue; 11,554 permit records retained/i);
+    assert.match(status, /permits\.json: 7 normalization issues; 6 retained-data notices, 1 excluded-record issue; 16,784 permit records retained/i);
     assert.match(status, /census_data\.json: 4 normalization issues; 3 retained-data notices, 1 excluded-record issue; 841 census rows retained/i);
   } finally {
     app.destroy();

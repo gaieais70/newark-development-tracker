@@ -3,8 +3,9 @@ import { filterPermits } from './filter.js';
 const CSV_HEADER = [
   'id', 'permit_no', 'type', 'date', 'address', 'longitude', 'latitude', 'source_url', 'source_as_of',
   'filter_type', 'filter_from', 'filter_to', 'latest_date', 'exported_at', 'provenance_note',
+  'status', 'certificate_date',
 ];
-const PROVENANCE_NOTE = 'Supplied source data; provenance unverified.';
+const PROVENANCE_NOTE = 'Raw, unaudited permits reported by the City of Newark to NJ DCA (data.nj.gov, w9se-dmra); mapped to parcels from NJOGIS. The latest two months are unreviewed.';
 
 function csvText(value) {
   const text = value == null ? '' : String(value);
@@ -25,6 +26,7 @@ function csvBody(records, filter, { latestDate, exportedAt }) {
       csvCell(record.address), csvCell(coordinates[0], { numeric: true }), csvCell(coordinates[1], { numeric: true }),
       csvCell(record.sourceUrl), csvCell(record.asOf), csvCell(filter.type), csvCell(filter.from), csvCell(filter.to),
       csvCell(latestDate), csvCell(exportedAt), csvCell(PROVENANCE_NOTE),
+      csvCell(record.status), csvCell(record.certificateDate),
     ].join(','));
   }
   return `${rows.join('\r\n')}\r\n`;
@@ -49,6 +51,8 @@ function geoJsonBody(records, filter, { latestDate, exportedAt }) {
         type: record.type ?? null,
         date: record.date ?? null,
         address: record.address ?? null,
+        status: record.status ?? null,
+        certificateDate: record.certificateDate ?? null,
         sourceUrl: record.sourceUrl ?? null,
         asOf: record.asOf ?? null,
       },

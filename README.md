@@ -9,7 +9,7 @@ An interactive map for screening development sites and following real estate pro
 - **Test feasibility.** Turn a lot and a building envelope into units, cost, yield, and land value, with conventional taxes and with a PILOT.
 - **Compare towns.** See tax rates, affordable set-asides, stations, and projects for all 13 municipalities.
 - **Follow projects.** Browse 25 large regional projects and 138 Newark projects drawn from adopted tax abatement ordinances.
-- **Explore permits and census data.** Filter 11,554 Newark building permits and shade tracts by income, rent, or population.
+- **Explore permits and census data.** Filter 16,784 Newark building permits, issued since 2022, and shade tracts by income, rent, or population.
 
 Tables and filtered records download as CSV. Permits also download as GeoJSON.
 
@@ -27,11 +27,12 @@ npm start
 | `npm test` | Run the test suite |
 | `npm run validate:data` | Check data hashes, cross-references, and the absence of personal data |
 | `npm run build` | Build the static site into `dist/` |
+| `npm run fetch:permits` | Refresh the Newark permits from the state's data |
 | `npm run check:sources` | Check that the live public services still answer |
 
 ## Data and privacy
 
-The bundled data comes from public records, including the City of Newark, the State of New Jersey, the US Census Bureau, the US Treasury, NJ TRANSIT, and OpenStreetMap. Property owner names, staff contact details, and applicant mailing addresses have been removed. [Data sources](docs/data-sources.md) lists each file, its limits, and what was removed.
+The bundled data comes from public records, including the City of Newark, the State of New Jersey, the US Census Bureau, the US Treasury, NJ TRANSIT, and OpenStreetMap. Property owner names, staff contact details, and applicant mailing addresses have been removed or were never collected. Permit locations and addresses come from the NJOGIS parcel layer. [Data sources](docs/data-sources.md) lists each file, its limits, and what was removed.
 
 When you screen a site, the browser sends that location to public map services run by the state and some cities. Shortlists stay in your browser, and imported files stay in the open tab.
 

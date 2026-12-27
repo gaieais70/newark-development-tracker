@@ -520,13 +520,13 @@ test('source panel reports actual normalized counts, source caveats, and lazy bu
     const panel = root.querySelector('[data-source-panel]');
     assert.ok(panel, 'the source inventory disclosure is mounted in Controls');
     panel.open = true;
-    assert.match(panel.textContent, /11,554/);
+    assert.match(panel.textContent, /16,784/);
     assert.match(panel.textContent, /841/);
     assert.match(panel.textContent, /Publisher and source vintage were not supplied/);
     assert.match(panel.textContent, /Essex County census tract polygons/);
     assert.match(panel.textContent, /geography and units unverified/i);
     assert.match(panel.querySelector('[data-source-key="permits.json"]').textContent,
-      /Observed record-date range: 2022-01-03 to 2026-01-30/);
+      /Publisher: New Jersey Department of Community Affairs.*Source vintage: 2026-12-09.*Observed record-date range: 2022-01-03 to 2026-11-24/);
     assert.match(panel.querySelector('[data-source-key="official"]').textContent, /Source vintage: 2026-01-01/);
     assert.match(panel.querySelector('[data-source-key="official"]').textContent, /Retrieved: 2026-10-01/);
     assert.match(panel.querySelector('[data-source-key="boundary.json"]').textContent, /Integrity captured: 2026-09-30/);
@@ -1186,7 +1186,7 @@ test('downloads contain only the active permit filter and invalid filters cannot
     const csv = await readBlob(downloads[0]);
     const exportedAt = csv.split('\r\n')[1].split(',')[13];
     const activeExport = createPermitExport([...records.values()].filter((item) => item.kind === 'permit'), filter, {
-      format: 'csv', latestDate: '2026-01-30', exportedAt,
+      format: 'csv', latestDate: '2026-11-24', exportedAt,
     });
     assert.equal(csv, activeExport.body);
     assert.match(root.querySelector('[data-export-status="permits"]').textContent, /filtered permit/);
@@ -1200,7 +1200,7 @@ test('downloads contain only the active permit filter and invalid filters cannot
     root.querySelector('[data-export-kind="permits"][data-export-format="geojson"]').click();
     const geojson = JSON.parse(await readBlob(downloads[1]));
     const geojsonExport = createPermitExport([...records.values()].filter((item) => item.kind === 'permit'), filter, {
-      format: 'geojson', latestDate: '2026-01-30', exportedAt,
+      format: 'geojson', latestDate: '2026-11-24', exportedAt,
     });
     assert.deepEqual(geojson.features.map((feature) => feature.geometry.coordinates),
       JSON.parse(geojsonExport.body).features.map((feature) => feature.geometry.coordinates));
@@ -1275,7 +1275,7 @@ test('activity and housing CSV downloads use their exact record scopes and persi
     const exportedAt = activityCsv.split('\r\n')[1].split(',')[16];
     const observed = permits.map((record) => record.date).sort();
     assert.equal(activityCsv, createPermitActivityCsv(permits, filter, {
-      available: true, sourceRange: { from: observed[0], to: observed.at(-1) }, latestDate: '2026-01-30', exportedAt,
+      available: true, sourceRange: { from: observed[0], to: observed.at(-1) }, latestDate: '2026-11-24', exportedAt,
     }).body, 'activity download body matches the normalized permit selector and current filter');
     assert.match(activityCsv, new RegExp(`\\nmetadata,,,,,,,${permits.filter((record) => record.type === filter.type && record.date === filter.from).length},`));
     assert.match(root.querySelector('[data-export-status="permit-activity"]').textContent, /1 month/i);

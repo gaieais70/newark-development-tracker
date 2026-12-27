@@ -104,9 +104,10 @@ test('Git does not apply text conversion to the official response bytes', () => 
   assert.equal(filteredBlob, literalBlob, 'Git clean conversion must preserve the response bytes');
 });
 
-test('all eight original raw file byte hashes remain unchanged', async () => {
+test('original raw files not since refreshed keep their byte hashes', async () => {
   const snapshot = JSON.parse(await readFile('data/manifests/source-snapshot.json', 'utf8'));
-  for (const { file, bytes: expectedBytes, sha256: expectedHash } of snapshot.datasets) {
+  for (const { file, bytes: expectedBytes, sha256: expectedHash, superseded_by: supersededBy } of snapshot.datasets) {
+    if (supersededBy) continue;
     const raw = await readFile(file.replace('src/data/', 'public/data/raw/'));
     assert.equal(raw.length, expectedBytes, `${file} byte size`);
     assert.equal(createHash('sha256').update(raw).digest('hex'), expectedHash, `${file} SHA-256`);

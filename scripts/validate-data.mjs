@@ -9,6 +9,7 @@ import { normalizeMunicipalAcs } from '../src/features/municipal-acs/data.js';
 import { CATALOG_FILES, composeCatalogs, readCandidateSteps, referentialIssues } from './lib/compose-verified.mjs';
 import { AFFORDABILITY_ASSET, AFFORDABILITY_TITLES, composeAffordability } from './lib/affordability-catalog.mjs';
 import { privacyIssues } from './lib/privacy.mjs';
+import { PERMIT_ASSET, PERMIT_FIELDS, PERMIT_MANIFEST, describePermits } from './fetch-permits.mjs';
 import { validateRegional } from '../src/features/desk/data.js';
 
 const root = process.cwd();
@@ -25,6 +26,7 @@ assert.equal(manifest.datasets.length, 8, 'source snapshot must list eight basel
 
 const parsed = new Map();
 for (const entry of manifest.datasets) {
+  if (entry.superseded_by) continue;
   const filename = entry.file.split('/').at(-1);
   const copyPath = resolve(root, 'public/data/raw', filename);
   const bytes = await readFile(copyPath);
@@ -140,9 +142,21 @@ assert.equal(recomposedAffordability.rows, verifiedManifest.files.pilotAgreement
 assert.deepEqual(recomposedAffordability.counts, affordabilityEntry.status_counts, `${AFFORDABILITY_ASSET} status counts differ from its manifest`);
 console.log(`OK bundled affordable-unit counts: ${affordabilityBytes.length} bytes sha256=${affordabilityDigest}; ${JSON.stringify(recomposedAffordability.counts)}`);
 
-const permits = parsed.get('permits.json').features;
-const permitDates = permits.map(({ properties }) => properties.permitdate).filter(Boolean).sort();
-const duplicatePermitCount = permits.filter(({ properties }) => properties.permitno === 'NJ-25-111').length;
+const permitsManifest = JSON.parse(await readFile(resolve(root, PERMIT_MANIFEST), 'utf8'));
+const permitBytes = await readFile(resolve(root, PERMIT_ASSET));
+assert.equal(permitBytes.length, permitsManifest.bytes, 'permits byte length differs from their manifest');
+assert.equal(createHash('sha256').update(permitBytes).digest('hex'), permitsManifest.sha256, 'permits SHA-256 differs from their manifest');
+const permitData = JSON.parse(permitBytes.toString('utf8'));
+assert.deepEqual([permitData.source_url, permitData.as_of], [permitsManifest.source_url, permitsManifest.received_through], 'permits must name their source and date');
+assert.ok(permitsManifest.publisher && permitsManifest.license && permitsManifest.retrieved_at, 'permits manifest must record the publisher, license, and retrieval date');
+const permits = permitData.features;
+for (const { properties } of permits) {
+  const extra = Object.keys(properties).filter((key) => !PERMIT_FIELDS.includes(key));
+  assert.deepEqual(extra, [], `permit ${properties.permitno} has fields outside the allowed list, which excludes owners and contacts`);
+}
+assert.doesNotMatch(permitBytes.toString('utf8'), /[\w.+-]+@[\w-]+\.\w+|\(\d{3}\) ?\d{3}-\d{4}/, 'permits hold an email address or phone number');
+for (const [key, value] of Object.entries(describePermits(permits))) assert.deepEqual(value, permitsManifest[key], `permits ${key} differs from their manifest`);
+assert.equal(permits.length + permitsManifest.unlocated_count, permitsManifest.source_record_count, 'permits and unmatched permits must add up to the source count');
 const rent = parsed.get('zillow_rent.json');
 const rentDates = rent.map(({ date }) => date).sort();
 const tractFeatures = parsed.get('tracts.geojson').features;
@@ -151,16 +165,13 @@ const censusKeys = new Set(censusRows.map(({ tract }) => String(tract).padStart(
 const geoTracts = new Set(tractFeatures.map(({ properties }) => String(properties.TRACT).padStart(6, '0')));
 const unmatched = [...censusKeys].filter((tract) => !geoTracts.has(tract)).sort();
 
-assert.equal(permits.length, 11554, 'unexpected permit record count');
-assert.deepEqual([permitDates[0], permitDates.at(-1)], ['2022-01-03', '2026-01-30']);
-assert.equal(duplicatePermitCount, 2, 'expected the known duplicate permit number twice');
 assert.equal(rent.length, 134, 'unexpected rent observation count');
 assert.deepEqual([rentDates[0], rentDates.at(-1)], ['2015-01-31', '2026-02-28']);
 assert.equal(tractFeatures.length, 211, 'unexpected supplied Essex tract polygon count');
 assert.equal(censusKeys.size, 212, 'unexpected distinct census tract key count');
 assert.deepEqual(unmatched, ['002201'], 'unexpected tract crosswalk mismatch');
 
-console.log(`Permits: ${permits.length}; dates ${permitDates[0]}..${permitDates.at(-1)}; NJ-25-111 records ${duplicatePermitCount}`);
+console.log(`OK permits: ${permits.length}; dates ${permitsManifest.permit_date_range.join('..')}; received by the state through ${permitsManifest.received_through}`);
 console.log(`Rent observations: ${rent.length}; months ${rentDates[0].slice(0, 7)}..${rentDates.at(-1).slice(0, 7)}`);
 console.log(`Tracts: ${tractFeatures.length} supplied Essex polygons; ${censusKeys.size} census tract keys; unmatched ${unmatched.join(', ')}`);
 

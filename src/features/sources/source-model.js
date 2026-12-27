@@ -3,6 +3,7 @@ import officialManifest from '../../../data/manifests/official-boundary-source.j
 import housingManifest from '../../../data/manifests/city-housing-sites-source.json' with { type: 'json' };
 import municipalAcsManifest from '../../../data/manifests/municipal-acs-source.json' with { type: 'json' };
 import verifiedManifest from '../../../data/manifests/verified-catalogs-source.json' with { type: 'json' };
+import permitsManifest from '../../../data/manifests/permits-source.json' with { type: 'json' };
 import regionalManifest from '../../../data/manifests/regional-source.json' with { type: 'json' };
 
 const RUNTIME_STATUSES = new Set(['loaded', 'not-yet-loaded', 'loading', 'unavailable']);
@@ -13,7 +14,7 @@ const RAW_SCOPE = {
   'buildings.json': 'Building footprints; publisher, vintage, height units, and height derivation are unverified.',
   'census_data.json': 'Essex County census tracts and tract/year estimates; these are not Newark totals.',
   'oz-fallback.json': 'Opportunity Zone fallback polygons; publisher, source URL, and vintage are unknown.',
-  'permits.json': 'Supplied permit records; source agency and extract date are unknown.',
+  'permits.json': 'Newark construction permits issued since 2022, open and completed, that match a mapped parcel.',
   'tracts.geojson': 'Essex County census tract polygons; they are not a Newark boundary and no vintage crosswalk is supplied.',
   'uez.json': 'Supplied Newark UEZ polygon; publisher, source URL, and vintage are unknown.',
   'zillow_rent.json': 'Supplied monthly rent-index series; geography and units unverified.',
@@ -72,9 +73,38 @@ function appendOutcomeNote(note, outcome, status) {
   return parts.filter((part) => typeof part === 'string' && part.length).join(' ');
 }
 
+function permitsRow(outcomes) {
+  const key = 'permits.json';
+  const outcome = outcomes?.[key];
+  const status = runtimeStatus(outcomes, key);
+  const issueCount = safeCount(outcome?.issueCount);
+  const notes = [
+    `License: ${permitsManifest.license}. ${permitsManifest.unlocated_count.toLocaleString('en-US')} of ${permitsManifest.source_record_count.toLocaleString('en-US')} permits match no parcel and are left out.`,
+    ...permitsManifest.limits,
+    `Map points and addresses: ${permitsManifest.location_source.publisher}.`,
+    permitsManifest.ward_note,
+  ];
+  if (issueCount) notes.push(`${issueCount} validation or normalization notices were reported.`);
+  return {
+    key,
+    label: RAW_LABELS[key],
+    status,
+    count: status === 'loaded' ? safeCount(outcome?.count) : null,
+    scope: RAW_SCOPE[key],
+    publisher: permitsManifest.publisher,
+    vintage: permitsManifest.received_through,
+    retrievedOn: permitsManifest.retrieved_at.slice(0, 10),
+    integrityCapturedOn: null,
+    sha256: permitsManifest.sha256,
+    sourceUrl: safeSourceUrl(permitsManifest.source_url),
+    note: appendOutcomeNote(notes.join(' '), outcome, status),
+  };
+}
+
 function rawRows(outcomes) {
   return rawManifest.datasets.map((dataset) => {
     const key = dataset.file.split('/').at(-1);
+    if (key === 'permits.json') return permitsRow(outcomes);
     const outcome = outcomes?.[key];
     const status = runtimeStatus(outcomes, key);
     const count = status === 'loaded' ? safeCount(outcome?.count) : null;
