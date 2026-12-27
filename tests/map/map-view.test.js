@@ -347,9 +347,11 @@ test('stalled basemap tiles do not block startup once the style is ready, and th
   const dom = new JSDOM('<div id="map"></div>', { pretendToBeVisual: true });
   const container = dom.window.document.querySelector('#map');
   const pending = createMapView({ container, store: storeStub(), loadBuildings: async () => empty,
-    maplibreglImpl: stalledMapLibre(map), loadTimeoutMs: 2 });
+    maplibreglImpl: stalledMapLibre(map), loadTimeoutMs: 1000, tileNoticeMs: 5 });
   map.emit('style.load');
   const view = await pending;
+  assert.equal(container.querySelector('[data-map-status]'), null, 'a short wait shows no notice');
+  await new Promise((resolve) => setTimeout(resolve, 20));
   assert.equal(map.removed, false);
   assert.match(container.querySelector('[data-map-status]').textContent, /tiles are still loading/i);
   map.emit('load');

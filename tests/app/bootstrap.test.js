@@ -301,20 +301,19 @@ test('central map selection dispatches one topmost permit selection over the rea
   } finally { app.destroy(); dom.window.close(); }
 });
 
-test('early Map startup failure detaches a safe fallback before the optional housing loader can run', async () => {
+test('early Map startup failure leaves a safe fallback that late sources cannot change', async () => {
   const dom = new JSDOM('<main id="app"></main>');
   let housingLoaderCalls = 0;
   let municipalAcsLoaderCalls = 0;
   const deps = dependencies({ loadJson: async () => empty });
   deps.loadHousingSites = async () => { housingLoaderCalls += 1; return noIssues({ records: [], geojson: empty }); };
-  deps.loadMunicipalAcs = async () => { municipalAcsLoaderCalls += 1; throw new Error('must not run before Map startup'); };
+  deps.loadMunicipalAcs = async () => { municipalAcsLoaderCalls += 1; throw new Error('offline'); };
   deps.createMapView = async () => { throw new Error('MapLibre unavailable'); };
   const root = dom.window.document.getElementById('app');
   const app = await startApp({ root, deps });
   const detachedRootText = root.textContent;
   assert.match(detachedRootText, /Map unavailable/);
-  assert.equal(housingLoaderCalls, 0, 'optional data is not requested after the primary Map renderer fails');
-  assert.equal(municipalAcsLoaderCalls, 0, 'the optional ACS reference is not requested after Map startup fails');
+  assert.ok(housingLoaderCalls <= 1 && municipalAcsLoaderCalls <= 1, 'sources start beside the map and are not requested again');
   assert.equal(root.querySelector('[data-map-startup-error]')?.getAttribute('role'), 'alert');
   await new Promise((resolve) => setTimeout(resolve, 0));
   assert.equal(root.textContent, detachedRootText, 'no async source completion mutates the detached-root fallback');
@@ -501,7 +500,7 @@ test('bundled ordinance catalogs load by default into the map, search, agreement
     assert.equal(app.store.getState().selectedId, nearby.dataset.selectRecord);
   }
   const abatementPanel = document.querySelector('[data-abatement-summary]');
-  assert.match(abatementPanel.querySelector('.abatement-summary__figures').textContent, new RegExp(`Ordinances adopted${agreementCount}`));
+  assert.match(abatementPanel.querySelector('.abatement-summary__figures').textContent, new RegExp(`${agreementCount} ordinances adopted`));
   assert.equal(abatementPanel.querySelectorAll('table[data-abatement-table]').length, 4);
   assert.equal(abatementPanel.querySelector('[data-export-kind="abatement-register"]').disabled, false);
   assert.match(document.querySelector('[data-source-panel]').textContent, /Newark ordinance project catalog/);
@@ -528,6 +527,49 @@ test('an unavailable bundled catalog is reported and the app still mounts with i
   assert.deepEqual(catalogBundle.projects, []);
   assert.match(document.getElementById('app-status').textContent, /Bundled ordinance catalog unavailable: Newark ordinance project catalog: HTTP 404/);
   assert.match(document.querySelector('[data-catalog-status="projects"]').textContent, /Import a projects CSV/);
+  app.destroy();
+  dom.window.close();
+});
+
+test('large sources load once, and only when a section or layer needs them', async () => {
+  const dom = new JSDOM('<main id="app"></main>', { url: 'https://example.test/' });
+  const requested = [];
+  let housingCalls = 0;
+  const deps = dependencies({ loadJson: async (name) => { requested.push(name); return empty; } });
+  deps.loadHousingSites = async () => { housingCalls += 1; return noIssues({ records: [], geojson: empty }); };
+  const root = dom.window.document.getElementById('app');
+  const app = await startApp({ root, deps, deferSources: true });
+  const settle = () => new Promise((resolve) => setTimeout(resolve, 20));
+  const count = (name) => requested.filter((item) => item === name).length;
+  assert.deepEqual([...requested].sort(), ['boundary.json', 'oz-fallback.json', 'uez.json'], 'startup asks only for small files');
+  assert.equal(housingCalls, 0);
+
+  root.querySelector('button[data-map-theme="census"]').click();
+  await settle();
+  assert.equal(count('tracts.geojson'), 1);
+  assert.equal(count('permits.json'), 0, 'one subject does not load another');
+  root.querySelector('button[data-section="newark"]').click();
+  root.querySelector('button[data-section="sources"]').click();
+  await settle();
+  root.querySelector('button[data-section="newark"]').click();
+  await settle();
+  assert.deepEqual([count('permits.json'), count('tracts.geojson'), housingCalls], [1, 1, 1]);
+  app.destroy();
+  dom.window.close();
+});
+
+test('opening a section shows its subject, but keeps layers mixed by hand', async () => {
+  const dom = new JSDOM('<main id="app"></main>', { url: 'https://example.test/' });
+  const root = dom.window.document.getElementById('app');
+  const app = await startApp({ root, deps: dependencies({ loadJson: async () => empty }), deferSources: true });
+  const visible = () => app.store.getState().visible;
+  root.querySelector('button[data-map-theme="zones"]').click();
+  assert.deepEqual([visible().oz, visible().uez, visible().projects], [true, true, false]);
+  root.querySelector('button[data-section="projects"]').click();
+  assert.deepEqual([visible().oz, visible().projects], [false, true]);
+  app.store.dispatch({ type: 'SET_LAYER', layer: 'oz', visible: true });
+  root.querySelector('button[data-section="newark"]').click();
+  assert.deepEqual([visible().oz, visible().projects, visible().permits], [true, true, false]);
   app.destroy();
   dom.window.close();
 });

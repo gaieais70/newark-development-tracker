@@ -29,6 +29,12 @@ function totalCell(document, total, projects) {
   return td;
 }
 
+function disclosure(document, title, ...children) {
+  const node = el(document, 'details', null, { class: 'abatement-summary__more' });
+  node.append(el(document, 'summary', title), ...children);
+  return node;
+}
+
 function breakdownTable(document, caption, groupLabel, groups, { bars = false } = {}) {
   const wrap = el(document, 'div', null, { class: 'abatement-summary__scroll', tabindex: '0', role: 'region', 'aria-label': caption });
   const table = el(document, 'table', null, { class: 'abatement-summary__table', 'data-abatement-table': groupLabel.toLowerCase() });
@@ -65,23 +71,25 @@ function breakdownTable(document, caption, groupLabel, groups, { bars = false } 
   return wrap;
 }
 
-/** Policy summary of adopted tax abatement ordinances, mounted at the top of the Analytics panel. */
+/** Policy summary of adopted tax abatement ordinances, mounted in the Projects section. */
 export function mountAbatementSummary(container) {
   const document = container.ownerDocument;
   const section = el(document, 'section', null, { class: 'abatement-summary', 'data-abatement-summary': '', 'aria-labelledby': 'abatement-summary-title' });
-  const heading = el(document, 'h3', 'Tax abatement pipeline', { id: 'abatement-summary-title' });
+  const heading = el(document, 'h3', 'Newark tax abatements', { id: 'abatement-summary-title' });
   const content = el(document, 'div', null, { class: 'abatement-summary__content' });
   const actions = el(document, 'div', null, { class: 'abatement-summary__actions' });
-  const registerButton = el(document, 'button', 'Download ordinance register CSV', {
+  const registerButton = el(document, 'button', 'Download ordinances (CSV)', {
     type: 'button', 'data-export-kind': 'abatement-register', 'data-export-format': 'csv', disabled: '',
   });
-  const summaryButton = el(document, 'button', 'Download summary CSV', {
+  const summaryButton = el(document, 'button', 'Download summary (CSV)', {
     type: 'button', 'data-export-kind': 'abatement-summary', 'data-export-format': 'csv', disabled: '',
   });
-  const tableButton = el(document, 'button', 'Open sortable project table', { type: 'button', 'data-open-project-table': '', disabled: '' });
+  const tableButton = el(document, 'button', 'Open the project table', { type: 'button', 'data-open-project-table': '', disabled: '' });
   const status = el(document, 'p', null, { class: 'analytics-export-status', role: 'status', 'aria-live': 'polite', 'data-export-status': 'abatements' });
-  actions.append(tableButton, registerButton, summaryButton);
-  section.append(heading, content, actions, status);
+  const primary = el(document, 'div', null, { class: 'abatement-summary__actions' });
+  primary.append(tableButton);
+  actions.append(registerButton, summaryButton);
+  section.append(heading, primary, content, actions, status);
   container.append(section);
 
   function render(register, { available = true, note = '' } = {}) {
@@ -96,25 +104,31 @@ export function mountAbatementSummary(container) {
     const summary = summarizeAbatements(rows);
     const figures = el(document, 'dl', null, { class: 'abatement-summary__figures' });
     figures.append(
-      figure(document, 'Ordinances adopted', count(summary.agreements), `${summary.adoptedFrom} to ${summary.adoptedTo}`),
-      figure(document, 'Projects', count(summary.projects), summary.agreementsWithoutProject ? `${summary.agreementsWithoutProject} ordinances not mapped` : null),
+      figure(document, 'Projects', count(summary.projects), `${count(summary.agreements)} ordinances adopted, ${summary.adoptedFrom} to ${summary.adoptedTo}`),
       figure(document, 'Proposed units*', count(summary.units), `stated for ${summary.projectsWithUnits} of ${summary.projects} projects`),
-      figure(document, 'Median term', years(summary.medianTerm), null),
       figure(document, 'Affordable units†', count(summary.affordableUnits), `stated for ${summary.projectsWithAffordable} of ${summary.projects} projects`),
       figure(document, 'Affordable share†', percent(summary.affordableShare.share),
         summary.affordableShare.projects ? `${count(summary.affordableShare.affordable)} of ${count(summary.affordableShare.units)} units in ${summary.affordableShare.projects} projects` : 'no project states both counts'),
+    );
+    const zones = el(document, 'dl', null, { class: 'abatement-summary__figures' });
+    zones.append(
+      figure(document, 'Median term', years(summary.medianTerm), summary.agreementsWithoutProject ? `${summary.agreementsWithoutProject} ordinances not mapped` : null),
       figure(document, 'In a 2018 Opportunity Zone tract', count(summary.zones.opportunityZone), `of ${summary.zones.located} mapped projects`),
       figure(document, 'In the Urban Enterprise Zone', count(summary.zones.uez), `${summary.zones.both} in both`),
     );
+    const open = [...content.querySelectorAll('details')].map((node) => node.open);
     content.replaceChildren(
       figures,
-      breakdownTable(document, 'Ordinances by ward · Units and Affordable: totals (projects stating one) · Term: median', 'Ward', summary.byWard),
-      breakdownTable(document, 'Ordinances by adoption year', 'Year', summary.byYear, { bars: true }),
-      breakdownTable(document, 'Ordinances by abatement term (Term column: median)', 'Band', summary.byTerm),
-      breakdownTable(document, 'Ordinances by project type', 'Type', summary.byType),
-      el(document, 'p', `* ${ABATEMENT_NOTE}`, { class: 'municipal-acs__note' }),
-      el(document, 'p', `† ${AFFORDABLE_NOTE}`, { class: 'municipal-acs__note' }),
+      disclosure(document, 'By ward', breakdownTable(document, 'Units and Affordable show totals, with the number of projects stating one in brackets. Term is the median.', 'Ward', summary.byWard)),
+      disclosure(document, 'By adoption year', breakdownTable(document, 'Ordinances by adoption year', 'Year', summary.byYear, { bars: true })),
+      disclosure(document, 'By abatement term', breakdownTable(document, 'Ordinances by abatement term (Term column: median)', 'Band', summary.byTerm)),
+      disclosure(document, 'By project type', breakdownTable(document, 'Ordinances by project type', 'Type', summary.byType)),
+      disclosure(document, 'Terms and incentive zones', zones),
+      disclosure(document, 'How these are counted',
+        el(document, 'p', `* ${ABATEMENT_NOTE}`, { class: 'municipal-acs__note' }),
+        el(document, 'p', `† ${AFFORDABLE_NOTE}`, { class: 'municipal-acs__note' })),
     );
+    content.querySelectorAll('details').forEach((node, index) => { node.open = open[index] ?? false; });
   }
 
   return {

@@ -1,12 +1,16 @@
 import { showDetails } from './details.js';
 import { filterPermits } from '../../features/permits/filter.js';
 import { mergeCatalog } from '../catalog-merge.js';
+import { MAP_THEMES, showTheme, themeOf } from '../../features/map/themes.js';
 
 const BUNDLED_CATALOG_TEXT = {
   projects: 'Newark projects from adopted tax abatement ordinances',
   pilot: 'parcel outlines named in those ordinances (turn on the PILOT layer to see them)',
   pilotAgreements: 'tax abatement agreements, status unknown',
 };
+
+export const SECTIONS = Object.freeze([['map', 'Map'], ['sites', 'Sites'], ['projects', 'Projects'], ['policy', 'Policy'], ['newark', 'Newark data'], ['sources', 'Sources']]);
+const LOADING_TEXT = { permits: 'Loading building permits.', census: 'Loading census tracts and rents.' };
 
 const create = (document, tag, text, attrs = {}) => {
   const el = document.createElement(tag);
@@ -24,43 +28,45 @@ export function mountShell(root, store) {
   const document = root.ownerDocument;
   root.replaceChildren();
   root.classList.add('tracker-shell');
-  const sidebar = create(document, 'aside', null, { id: 'sidebar', 'aria-label': 'Map controls' });
-  const header = create(document, 'header', null, { className: 'brand-block' });
-  header.append(create(document, 'h1', 'North Jersey Housing Tracker'),
-    create(document, 'p', 'Housing policy for the seven counties that draw the most New Yorkers, with site tools for Newark and Hudson County.', { className: 'brand-summary' }));
-  const viewportControls = create(document, 'nav', null, { className: 'view-switch', 'aria-label': 'Workspace view' });
+  const header = create(document, 'header', null, { className: 'app-header' });
+  const brand = create(document, 'div', null, { className: 'brand-block' });
+  brand.append(create(document, 'h1', 'North Jersey Housing Tracker'));
+  const nav = create(document, 'nav', null, { className: 'section-nav', 'aria-label': 'Sections' });
+  for (const [key, label] of SECTIONS) nav.append(create(document, 'button', label, { type: 'button', 'data-section': key, 'aria-pressed': 'false' }));
+  const sidebar = create(document, 'aside', null, { id: 'sidebar', 'aria-label': 'Section controls' });
   const mapButton = create(document, 'button', 'Map', { type: 'button', 'data-renderer': 'map', 'aria-pressed': 'true' });
-  const isoButton = create(document, 'button', 'Isometric', { type: 'button', 'data-renderer': 'isometric', 'aria-pressed': 'false' });
-  viewportControls.append(mapButton, isoButton);
-  const mobileTabs = create(document, 'nav', null, { className: 'mobile-tabs', 'aria-label': 'Mobile panels' });
-  for (const [tab, label] of [['map', 'Map'], ['controls', 'Controls'], ['details', 'Details'], ['analytics', 'Analytics']]) {
-    mobileTabs.append(create(document, 'button', label, { type: 'button', 'data-mobile-tab': tab, 'aria-pressed': String(tab === 'map') }));
-  }
+  const isoButton = create(document, 'button', '3D blocks', { type: 'button', 'data-renderer': 'isometric', 'aria-pressed': 'false' });
   const controls = create(document, 'div', null, { className: 'sidebar-content' });
   const fieldset = (legendText, className = '') => {
     const field = create(document, 'fieldset', null, { className });
     field.append(create(document, 'legend', legendText));
     return field;
   };
-  const rendererField = fieldset('Map style');
+  const segmented = (label, ...buttons) => {
+    const row = create(document, 'div', null, { className: 'segmented', role: 'group', 'aria-label': label });
+    row.append(...buttons);
+    return row;
+  };
+  const rendererField = fieldset('View', 'view-options');
   const street = create(document, 'button', 'Street', { type: 'button', 'data-basemap': 'street', 'aria-pressed': 'true' });
   const satellite = create(document, 'button', 'Satellite', { type: 'button', 'data-basemap': 'satellite', 'aria-pressed': 'false' });
-  rendererField.append(street, satellite);
   const pitchLabel = create(document, 'label', null, { className: 'check-row' });
   const pitch = create(document, 'input', null, { type: 'checkbox', id: 'map-pitch-3d' });
-  pitchLabel.append(pitch, create(document, 'span', 'Tilt the 2D map'));
-  rendererField.append(pitchLabel);
-  const searchField = fieldset('Find a record', 'search-tools');
-  const searchLabel = create(document, 'label', 'Permit, project, vacant-site, or housing-site ID, name, or address', { for: 'record-search' });
+  pitchLabel.append(pitch, create(document, 'span', 'Tilt the map and show buildings'));
+  rendererField.append(segmented('View', mapButton, isoButton), segmented('Background', street, satellite), pitchLabel);
+  const searchField = create(document, 'div', null, { className: 'search-tools', role: 'search' });
+  const searchLabel = create(document, 'label', 'Permit, project, vacant-site, or housing-site ID, name, or address', { for: 'record-search', className: 'visually-hidden' });
   const searchInput = create(document, 'input', null, { id: 'record-search', type: 'search', 'data-search-input': '',
-    autocomplete: 'off', placeholder: 'Name, address, permit, or ID' });
+    autocomplete: 'off', placeholder: 'Search by name, address, or permit' });
   const searchCount = create(document, 'p', '0 matches', { 'data-search-count': '', 'aria-live': 'polite' });
   const searchGuidance = create(document, 'p', 'Search projects, loaded permits, City-linked housing tracker points, and imported catalogs by ID, name, or address.', {
     'data-search-guidance': '', className: 'control-note' });
   const searchAnnouncement = create(document, 'p', '', { 'data-search-announcement': '', role: 'status', 'aria-live': 'polite' });
   const searchResults = create(document, 'ol', null, { className: 'search-results', 'data-search-results': '', 'aria-label': 'Search results' });
-  searchField.append(searchLabel, searchInput, searchCount, searchGuidance, searchResults, searchAnnouncement);
-  const layerField = fieldset('Visible layers', 'layer-list');
+  const searchPopover = create(document, 'div', null, { className: 'search-popover', hidden: '' });
+  searchPopover.append(searchCount, searchGuidance, searchResults);
+  searchField.append(searchLabel, searchInput, searchPopover, searchAnnouncement);
+  const layerField = fieldset('Newark and Essex County', 'layer-list');
   const layerNames = [
     ['boundary', 'Newark boundary'], ['oz', 'Newark Opportunity Zones (2018 list)'], ['uez', 'Urban Enterprise Zone'],
     ['pilot', 'PILOT parcels'], ['municipalities', 'Municipal boundaries'], ['permits', 'Building permits'],
@@ -80,8 +86,9 @@ export function mountShell(root, store) {
     type: 'button', 'data-export-kind': 'housing-sites', 'data-export-format': 'csv', disabled: '',
   });
   const housingExportStatus = create(document, 'p', '', { className: 'control-note', 'data-export-status': 'housing-sites', role: 'status', 'aria-live': 'polite' });
-  layerField.append(housingSitesStatus, housingSitesExport, housingExportStatus);
-  const permitField = fieldset('Permit records');
+  const housingField = fieldset('City-linked housing tracker');
+  housingField.append(housingSitesStatus, housingSitesExport, housingExportStatus);
+  const permitField = fieldset('Filter permits');
   const typeLabel = create(document, 'label', 'Permit type', { for: 'permit-type-filter' });
   const type = create(document, 'select', null, { id: 'permit-type-filter' });
   for (const value of ['All', 'New', 'Alteration', 'Demolition', 'Addition']) type.append(create(document, 'option', value, { value }));
@@ -104,15 +111,15 @@ export function mountShell(root, store) {
   const exportStatus = create(document, 'p', '', { 'data-export-status': 'permits', role: 'status', 'aria-live': 'polite' });
   exportRow.append(exportCsv, exportGeoJson);
   permitField.append(typeLabel, type, dates, presetRow, filterError, permitHint, permitActivityHost, exportRow, exportStatus);
-  const projectField = fieldset('Project status');
+  const projectField = fieldset('Newark project status');
   const projectStatus = create(document, 'select', null, { id: 'project-status-filter', 'aria-label': 'Filter projects by status' });
   for (const value of ['all', 'proposed', 'approved', 'under_construction', 'completed', 'on_hold', 'cancelled', 'unknown']) {
     const label = value === 'all' ? 'All statuses' : value.replaceAll('_', ' ');
     projectStatus.append(create(document, 'option', label, { value }));
   }
-  projectField.append(create(document, 'label', 'Filter projects', { for: 'project-status-filter' }), projectStatus,
+  projectField.append(create(document, 'label', 'Show projects that are', { for: 'project-status-filter' }), projectStatus,
     create(document, 'p', '"Approved" on a bundled project means a Newark tax abatement ordinance was adopted, not that construction has begun.', { className: 'control-note' }));
-  const censusField = fieldset('Census map and panel');
+  const censusField = fieldset('Shade tracts by');
   const censusMetric = create(document, 'select', null, { id: 'census-metric-filter', 'aria-label': 'Census measure' });
   for (const [value, label] of [['median_hh_income', 'Median household income'], ['median_gross_rent', 'Median gross rent'],
     ['total_pop', 'Total population'], ['renter_share', 'Renter share']]) {
@@ -123,6 +130,8 @@ export function mountShell(root, store) {
   censusField.append(create(document, 'label', 'Measure', { for: 'census-metric-filter' }), censusMetric,
     create(document, 'label', 'Year', { for: 'census-year-filter' }), censusYear,
     create(document, 'p', 'Geography: Essex County census tracts. Tract values are not Newark totals.', { className: 'control-note' }));
+  const censusLegendHost = create(document, 'div');
+  censusField.append(censusLegendHost);
   const importField = fieldset('Import your own files');
   const importNames = [['projects', 'Project catalog · CSV', '.csv,text/csv'],
     ['vacancies', 'Vacant sites · CSV or GeoJSON', '.csv,.json,.geojson,text/csv,application/json,application/geo+json'],
@@ -158,8 +167,9 @@ export function mountShell(root, store) {
     create(document, 'p', 'Files are validated locally and remain in this tab session. Refresh to clear them.', { className: 'control-note' }));
   const requestLink = create(document, 'a', 'See the file formats', { href: `${import.meta.env?.BASE_URL ?? '/'}import-formats.md` });
   importField.append(requestLink, agreementList);
-  const shareField = fieldset('Share this view', 'view-link-tools');
-  const copyViewLink = create(document, 'button', 'Copy view link', { type: 'button', 'data-copy-view-link': '' });
+  const shareField = create(document, 'div', null, { className: 'view-link-tools' });
+  const copyViewLink = create(document, 'button', 'Copy link', { type: 'button', 'data-copy-view-link': '' });
+  const sharePopover = create(document, 'div', null, { className: 'share-popover', hidden: '' });
   const viewLinkPrivacy = create(document, 'p', 'The link includes map and filter settings only. It leaves out your search, selection, and files imported in this tab.', {
     className: 'control-note', 'data-view-link-privacy': '',
   });
@@ -167,17 +177,49 @@ export function mountShell(root, store) {
   const viewLinkIssues = create(document, 'ul', null, { 'data-view-link-issues': '', 'aria-label': 'View link notices', 'aria-live': 'polite' });
   const viewLinkFallbackLabel = create(document, 'label', 'Copy this address manually', { for: 'view-link-fallback', hidden: '', 'data-view-link-fallback-label': '' });
   const viewLinkFallback = create(document, 'input', null, { id: 'view-link-fallback', type: 'url', readonly: '', hidden: '', 'data-view-link-fallback': '' });
-  shareField.append(copyViewLink, viewLinkPrivacy, viewLinkStatus, viewLinkIssues, viewLinkFallbackLabel, viewLinkFallback);
+  sharePopover.append(viewLinkStatus, viewLinkIssues, viewLinkFallbackLabel, viewLinkFallback, viewLinkPrivacy);
+  shareField.append(copyViewLink, sharePopover);
   const sourcePanelHost = create(document, 'div', null, { className: 'source-panel-host', 'data-source-panel-host': '' });
   const group = (title, key, ...children) => {
     const node = create(document, 'details', null, { className: 'sidebar-group', 'data-sidebar-group': key });
     node.append(create(document, 'summary', title), ...children);
     return node;
   };
-  controls.append(searchField, group('Map layers and style', 'layers', rendererField, layerField), group('Newark permits, projects, and census', 'newark', permitField, projectField, censusField),
-    shareField, group('Sources and your own files', 'sources', sourcePanelHost, catalogStatus, importField));
-  controls.append(create(document, 'p', 'An independent research tool built from public records. Not affiliated with any government. Not legal, tax, or investment advice.', { className: 'site-disclaimer' }));
-  sidebar.append(header, viewportControls, controls);
+  const loadingNote = (key) => create(document, 'p', LOADING_TEXT[key], { className: 'loading-note', 'data-loading-note': key, role: 'status', hidden: '' });
+
+  const themeList = create(document, 'div', null, { className: 'theme-list', role: 'group', 'aria-label': 'What the map shows' });
+  for (const { key, label, hint } of MAP_THEMES) {
+    const button = create(document, 'button', null, { type: 'button', 'data-map-theme': key, 'aria-pressed': 'false' });
+    button.append(create(document, 'strong', label), create(document, 'span', hint));
+    themeList.append(button);
+  }
+  const regionalLayersHost = create(document, 'div', null, { 'data-regional-layers-host': '' });
+  const permitShortcut = create(document, 'button', 'Filter or download permits', { type: 'button', className: 'text-button', 'data-open-section': 'newark', hidden: '' });
+  const abatementSummaryHost = create(document, 'div', null, { 'data-abatement-summary-host': '' });
+  const analyticsEl = create(document, 'div', null, { id: 'analytics-panel', className: 'analytics-panel' });
+  const municipalAcsHost = create(document, 'div', null, { 'data-municipal-acs-panel-host': '' });
+  const analyticsTractHost = create(document, 'div', null, { 'data-analytics-tract-host': '' });
+  analyticsEl.append(municipalAcsHost, loadingNote('census'), analyticsTractHost);
+  const toolHosts = {};
+  for (const key of ['sites', 'projects', 'policy']) toolHosts[key] = create(document, 'div', null, { 'data-tools-host': key });
+
+  const contents = {
+    map: ['What to show', themeList, permitShortcut, loadingNote('permits'), censusField, group('Choose layers one by one', 'layers', regionalLayersHost, layerField), rendererField],
+    sites: ['Evaluate a site', toolHosts.sites],
+    projects: ['Projects', toolHosts.projects, abatementSummaryHost, projectField],
+    policy: ['Housing policy', toolHosts.policy],
+    newark: ['Newark permits and census', loadingNote('permits'), permitField, analyticsEl],
+    sources: ['Sources and your files', create(document, 'p', 'An independent research tool built from public records. Not affiliated with any government. Not legal, tax, or investment advice.', { className: 'site-disclaimer' }),
+      sourcePanelHost, housingField, group('Import your own files', 'imports', catalogStatus, importField)],
+  };
+  const sectionPanels = new Map(Object.entries(contents).map(([key, [title, ...children]]) => {
+    const node = create(document, 'section', null, { className: 'section-panel', 'data-section-panel': key, 'aria-label': title, hidden: '' });
+    node.append(create(document, 'h2', title), ...children);
+    controls.append(node);
+    return [key, node];
+  }));
+  sidebar.append(controls);
+  header.append(brand, nav, searchField, shareField);
 
   const workspace = create(document, 'main', null, { className: 'workspace' });
   const mapEl = create(document, 'section', null, { id: 'map-view', className: 'map-view', 'aria-label': 'Map view' });
@@ -195,54 +237,59 @@ export function mountShell(root, store) {
     legendBody.hidden = !expanded;
     legend.dataset.collapsed = String(!expanded);
   };
-  // The expanded legend covers much of the map, so it starts collapsed.
-  setLegendExpanded(false);
+  // On a phone the open key covers much of the map, so it starts closed there.
+  setLegendExpanded(!(document.defaultView.matchMedia?.('(max-width: 790px)').matches ?? false));
+  // Each entry names the layer it explains; the key lists only what is on the map. "regional:" layers belong to the desk.
   const mapLegend = [
-    ['New permit', '#1f78b4', 'dot'], ['Alteration permit', '#33a02c', 'dot'],
-    ['Demolition permit', '#e31a1c', 'dot'], ['Addition permit', '#ff7f00', 'dot'],
-    ['Project', '#7c3aed', 'dot'], ['Vacant site', '#eab308', 'dot'],
-    ['City-linked housing tracker site', '#db2777', 'dot'],
-    ['Building footprint', '#94a3b8', 'area'], ['Newark boundary', '#202a44', 'line'],
-    ['Opportunity Zone (2018)', '#15803d', 'line'], ['UEZ', '#7c3aed', 'line'],
-    ['PILOT parcel', '#d97706', 'line'], ['Municipal boundary', '#334155', 'line'],
+    ['Large project, proposed', '#d39a2d', 'dot', 'regional:pipeline'], ['Large project, approved', '#2f62b3', 'dot', 'regional:pipeline'],
+    ['Large project, under construction', '#c2461e', 'dot', 'regional:pipeline'], ['Large project, completed', '#5b6675', 'dot', 'regional:pipeline'],
+    ['Large project, denied', '#1b2433', 'dot', 'regional:pipeline'], ['Newark tax abatement project', '#8064ad', 'dot', 'projects'],
+    ['Rail or ferry station', '#0f766e', 'ring', 'regional:stations'], ['Opportunity Zone from 2027', '#0369a1', 'line', 'regional:zones'],
+    ['New permit', '#2f62b3', 'dot', 'permits'], ['Alteration permit', '#7f9a86', 'dot', 'permits'],
+    ['Demolition permit', '#b8432f', 'dot', 'permits'], ['Addition permit', '#d39a2d', 'dot', 'permits'],
+    ['City-linked housing tracker site', '#db2777', 'dot', 'housingSites'],
+    ['Newark boundary', '#202a44', 'line', 'boundary'],
+    ['Opportunity Zone (2018, Newark only)', '#15803d', 'line', 'oz'], ['Urban Enterprise Zone (Newark only)', '#7c3aed', 'line', 'uez'],
+    ['PILOT parcel', '#d97706', 'line', 'pilot'], ['Municipal boundary', '#334155', 'line', 'municipalities'], ['Municipal boundary', '#334155', 'line', 'regional:areas'],
   ];
   const isoLegend = [
-    ['Permit', '#38bdf8', 'dot'], ['Project', '#a78bfa', 'dot'], ['Vacant site', '#fb923c', 'dot'],
-    ['City-linked housing tracker point', '#f472b6', 'dot'],
-    ['Building footprint', '#94a3b8', 'area'], ['Newark boundary', '#cbd5e1', 'line'],
-    ['Opportunity Zone (2018)', '#22c55e', 'line'], ['UEZ', '#f59e0b', 'line'],
-    ['PILOT parcel', '#06b6d4', 'line'], ['Municipal boundary', '#e879f9', 'line'],
+    ['Permit', '#38bdf8', 'dot', 'permits'], ['Project', '#a78bfa', 'dot', 'projects'], ['Vacant site', '#fb923c', 'dot', 'vacancies'],
+    ['City-linked housing tracker point', '#f472b6', 'dot', 'housingSites'],
+    ['Building footprint', '#94a3b8', 'area', 'buildings'], ['Newark boundary', '#cbd5e1', 'line', 'boundary'],
+    ['Opportunity Zone (2018)', '#22c55e', 'line', 'oz'], ['UEZ', '#f59e0b', 'line', 'uez'],
+    ['PILOT parcel', '#06b6d4', 'line', 'pilot'], ['Municipal boundary', '#e879f9', 'line', 'municipalities'],
   ];
-  const renderLegend = (renderer) => {
+  let regionalLayers = {};
+  const renderLegend = (renderer, visible = store.getState().visible) => {
     legend.dataset.legendRenderer = renderer;
-    legendTitle.textContent = renderer === 'map' ? 'Map symbols' : 'Isometric features';
+    legendTitle.textContent = renderer === 'map' ? 'Map key' : 'Isometric features';
     legendItems.replaceChildren();
-    for (const [label, color, shape] of renderer === 'map' ? mapLegend : isoLegend) {
+    for (const [label, color, shape, layer] of renderer === 'map' ? mapLegend : isoLegend) {
       const item = create(document, 'span', null, { className: 'legend-item' });
+      item.hidden = layer.startsWith('regional:') ? !regionalLayers[layer.slice(9)] : !visible[layer];
       const swatch = create(document, 'span', null, { className: `legend-swatch legend-swatch--${shape}`, 'aria-hidden': 'true' });
-      swatch.style.backgroundColor = color;
+      swatch.style[shape === 'ring' ? 'borderColor' : 'backgroundColor'] = color;
       item.append(swatch, create(document, 'span', label));
       legendItems.append(item);
     }
   };
   renderLegend('map');
   legend.append(legendHeading, legendBody);
-  legendBody.append(legendItems,
-    create(document, 'p', 'OSM tiles are attributed on the map. City-linked housing tracker sites are source points; underlying attribution, reuse license, and record vintage are unknown. Other supplied layers have the source limits listed in Sources and data status.', { className: 'source-note' }));
-  const analyticsEl = create(document, 'aside', null, { id: 'analytics-panel', className: 'analytics-panel', 'aria-label': 'Area data' });
-  const municipalAcsHost = create(document, 'div', null, { 'data-municipal-acs-panel-host': '' });
-  const analyticsTractHost = create(document, 'div', null, { 'data-analytics-tract-host': '' });
-  const abatementSummaryHost = create(document, 'div', null, { 'data-abatement-summary-host': '' });
-  analyticsEl.append(abatementSummaryHost, municipalAcsHost, analyticsTractHost);
+  legendBody.append(legendItems);
   const detailsEl = create(document, 'aside', null, { id: 'details-panel', className: 'details-panel', 'aria-label': 'Selected feature' });
+  const detailsDrawer = create(document, 'div', null, { className: 'details-drawer', 'data-details-drawer': '' });
+  const closeDetails = create(document, 'button', 'Close', { type: 'button', className: 'details-close', 'data-close-details': '' });
+  detailsDrawer.append(closeDetails, detailsEl);
   showDetails(detailsEl, null);
+  const loading = create(document, 'p', 'Loading the map and projects.', { className: 'map-loading', 'data-map-loading': '', role: 'status' });
+  const layersButton = create(document, 'button', 'Layers', { type: 'button', className: 'layers-button', 'data-open-section': 'map' });
   const statusEl = create(document, 'div', '', { id: 'app-status', role: 'status', 'aria-live': 'polite' });
   const dismissStatus = create(document, 'button', 'Dismiss', { type: 'button', 'data-dismiss-status': '',
     'aria-label': 'Dismiss status notice' });
   const appNotice = create(document, 'div', null, { className: 'app-notice', 'data-app-notice': '', 'data-state': 'empty' });
   appNotice.append(statusEl, dismissStatus);
-  workspace.append(mapEl, isoEl, legend, analyticsEl, detailsEl);
-  root.append(sidebar, mobileTabs, workspace, appNotice);
+  workspace.append(mapEl, isoEl, legend, layersButton, loading, detailsDrawer);
+  root.append(header, sidebar, workspace, appNotice);
   // Status text is written by many modules; watch it so a dismissed notice returns only for a new message.
   let dismissedStatusText = null;
   const syncNotice = () => {
@@ -289,9 +336,47 @@ export function mountShell(root, store) {
     end.setUTCDate(end.getUTCDate() - (days - 1));
     store.dispatch({ type: 'SET_PERMIT_FILTER', filter: { type: type.value, from: end.toISOString().slice(0, 10), to: latestPermitDate } });
   });
-  for (const button of mobileTabs.querySelectorAll('button')) listen(button, 'click', () => {
-    root.dataset.mobilePanel = button.dataset.mobileTab;
-    for (const item of mobileTabs.querySelectorAll('button')) item.setAttribute('aria-pressed', String(item === button));
+  // Phones show either the map or the section panel. The Map tab shows the map; its layer choices open from the Layers button.
+  const setMobilePanel = (panel) => {
+    root.dataset.mobilePanel = panel;
+  };
+  let sectionListener = null;
+  const setSection = (key) => {
+    if (!sectionPanels.has(key)) return;
+    root.dataset.section = key;
+    for (const [name, node] of sectionPanels) node.hidden = name !== key;
+    for (const button of nav.children) button.setAttribute('aria-pressed', String(button.dataset.section === key));
+    root.dataset.mobilePanel ??= 'map';
+    controls.scrollTop = 0;
+    sectionListener?.(key);
+  };
+  listen(root, 'click', (event) => {
+    const target = event.target.closest('button[data-section], button[data-open-section]');
+    if (!target) return;
+    setSection(target.dataset.section ?? target.dataset.openSection);
+    setMobilePanel(target.dataset.section === 'map' ? 'map' : 'controls');
+  });
+  listen(themeList, 'click', (event) => {
+    const key = event.target.closest('button[data-map-theme]')?.dataset.mapTheme;
+    if (!key) return;
+    showTheme(store, key);
+    setMobilePanel('map');
+  });
+  listen(closeDetails, 'click', () => {
+    store.dispatch({ type: 'SELECT', id: null });
+    mapEl.querySelector('canvas')?.focus?.({ preventScroll: true });
+  });
+  const setSearchOpen = (open) => { searchPopover.hidden = !open; };
+  const setShareOpen = (open) => { sharePopover.hidden = !open; };
+  listen(searchInput, 'focus', () => setSearchOpen(true));
+  listen(searchInput, 'input', () => setSearchOpen(true));
+  listen(searchResults, 'click', (event) => { if (event.target.closest('button')) setSearchOpen(false); });
+  listen(document, 'pointerdown', (event) => {
+    if (!searchField.contains(event.target)) { setSearchOpen(false); searchAnnouncement.textContent = ''; }
+    if (!shareField.contains(event.target)) setShareOpen(false);
+  });
+  listen(header, 'keydown', (event) => {
+    if (event.key === 'Escape') { setSearchOpen(false); setShareOpen(false); }
   });
   const sync = (state) => {
     mapEl.hidden = state.renderer !== 'map';
@@ -305,6 +390,10 @@ export function mountShell(root, store) {
     type.value = state.permitFilter.type;
     from.value = state.permitFilter.from ?? '';
     to.value = state.permitFilter.to ?? '';
+    const theme = themeOf(state.visible)?.key;
+    for (const button of themeList.children) button.setAttribute('aria-pressed', String(button.dataset.mapTheme === theme));
+    censusField.hidden = !state.visible.census;
+    permitShortcut.hidden = !state.visible.permits;
     projectStatus.value = state.projectStatus;
     censusMetric.value = state.censusView.metric;
     if ([...censusYear.options].some((option) => Number(option.value) === state.censusView.year)) censusYear.value = String(state.censusView.year);
@@ -340,13 +429,24 @@ export function mountShell(root, store) {
     to.setAttribute('aria-invalid', String(invalid));
     exportCsv.disabled = !permitExportsAvailable || invalid;
     exportGeoJson.disabled = !permitExportsAvailable || invalid;
-    renderLegend(state.renderer);
+    renderLegend(state.renderer, state.visible);
   };
   const unsubscribe = store.subscribe(sync);
   sync(store.getState());
+  setSection('map');
   return {
-    toolsHost: controls,
-    mapEl, isoEl, analyticsEl, abatementSummaryHost, municipalAcsHost, analyticsTractHost, statusEl, detailsEl, controlsEl: controls, sourcePanelHost, permitActivityHost,
+    toolHosts, regionalLayersHost, censusLegendHost, setSection, setMobilePanel,
+    onSection(listener) { sectionListener = listener; },
+    /** Ends the first-load message once the map and the core records are on screen. */
+    setReady() { loading.remove(); },
+    setLoading(group, active) {
+      for (const note of root.querySelectorAll(`[data-loading-note="${group}"]`)) note.hidden = !active;
+    },
+    setRegionalLayers(visible) {
+      regionalLayers = { ...visible };
+      renderLegend(store.getState().renderer);
+    },
+    mapEl, isoEl, workspace, analyticsEl, abatementSummaryHost, municipalAcsHost, analyticsTractHost, statusEl, detailsEl, controlsEl: controls, sourcePanelHost, permitActivityHost,
     setBundledCatalogs(catalogs = {}) {
       bundledCatalogs = { projects: catalogs.projects ?? [], pilot: catalogs.pilot ?? [], pilotAgreements: catalogs.pilotAgreements ?? [] };
       sync(store.getState());
@@ -354,13 +454,16 @@ export function mountShell(root, store) {
     setViewLink(url) { viewLinkFallback.value = url; },
     setViewLinkIssues(issues = []) {
       viewLinkIssues.replaceChildren(...issues.map((issue) => create(document, 'li', issue)));
+      if (issues.length) setShareOpen(true);
     },
     setCopyStatus(message) {
+      setShareOpen(true);
       viewLinkFallback.hidden = true;
       viewLinkFallbackLabel.hidden = true;
       viewLinkStatus.textContent = message;
     },
     showViewLinkFallback(url, message) {
+      setShareOpen(true);
       viewLinkFallback.value = url;
       viewLinkFallback.hidden = false;
       viewLinkFallbackLabel.hidden = false;
@@ -368,18 +471,14 @@ export function mountShell(root, store) {
       viewLinkFallback.select();
       viewLinkStatus.textContent = message;
     },
-    setMobilePanel(panel) {
-      root.dataset.mobilePanel = panel;
-      for (const item of mobileTabs.querySelectorAll('button')) item.setAttribute('aria-pressed', String(item.dataset.mobileTab === panel));
-    },
     renderSearch(query, { total = 0, results = [] } = {}) {
       const hasQuery = Boolean(String(query ?? '').trim());
       searchGuidance.hidden = hasQuery;
       searchCount.textContent = hasQuery ? `${total.toLocaleString('en-US')} ${total === 1 ? 'match' : 'matches'}${total > results.length ? ` · showing ${results.length}` : ''}` : '0 matches';
       searchResults.replaceChildren(...results.map((result) => {
         const item = create(document, 'li', null, { className: 'search-result' });
-        const title = result.number && result.title && result.title !== result.number
-          ? `${result.number} · ${result.title}` : result.number || result.title || result.id;
+        const title = result.number && !String(result.number).startsWith('regional:') && result.title && result.title !== result.number
+          ? `${result.number} · ${result.title}` : result.title || result.number || result.id;
         const kindLabel = result.kind === 'housing_site' ? 'Housing site' : result.kind;
         const context = [kindLabel, result.status, result.date, result.address].filter(Boolean).join(' · ');
         item.append(create(document, 'p', title), create(document, 'p', context, { className: 'search-result-context' }),
@@ -435,10 +534,11 @@ export function mountShell(root, store) {
       exportCsv.disabled = !permitExportsAvailable || !filterResult.ok;
       exportGeoJson.disabled = !permitExportsAvailable || !filterResult.ok;
     },
-    setHousingSitesAvailability({ available = false, count = null, note = '' } = {}) {
+    setHousingSitesAvailability({ available = false, pending = false, count = null, note = '' } = {}) {
       const toggle = layerField.querySelector('[data-layer="housingSites"]');
       if (toggle) toggle.disabled = !available;
-      housingSitesExport.disabled = !available;
+      housingSitesExport.disabled = !available || pending;
+      if (pending) { housingSitesStatus.textContent = 'The housing tracker points load when you open this section or turn on their layer.'; return; }
       housingSitesStatus.textContent = available
         ? (Number.isSafeInteger(count) ? count.toLocaleString('en-US') : 0) + ' City-linked housing tracker site points loaded. Project status is not inferred.'
         : 'City-linked housing tracker sites unavailable' + (note ? ': ' + note : '.');

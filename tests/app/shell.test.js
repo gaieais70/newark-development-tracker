@@ -207,9 +207,7 @@ test('the map legend collapses and expands, and keeps that state across renderer
   const shell = mountShell(root, store);
   const toggle = root.querySelector('.map-legend button[data-legend-toggle]');
   const body = root.querySelector('.map-legend [data-legend-body]');
-  assert.equal(toggle.getAttribute('aria-expanded'), 'false', 'it starts collapsed');
-  toggle.click();
-  assert.equal(toggle.getAttribute('aria-expanded'), 'true');
+  assert.equal(toggle.getAttribute('aria-expanded'), 'true', 'it starts open on a wide screen');
   assert.equal(toggle.getAttribute('aria-controls'), body.id);
   assert.equal(body.hidden, false);
   toggle.click();
@@ -259,6 +257,23 @@ test('the status notice can be dismissed and reappears when its message changes'
   shell.statusEl.textContent = '';
   await settle();
   assert.equal(notice.dataset.state, 'empty');
+  shell.destroy();
+  dom.window.close();
+});
+
+test('one section shows at a time, and phones switch between the map and the section', () => {
+  const dom = new JSDOM('<main id="app"></main>');
+  const root = dom.window.document.getElementById('app');
+  const shell = mountShell(root, createStore(initialState));
+  const open = () => [...root.querySelectorAll('[data-section-panel]')].filter((panel) => !panel.hidden).map((panel) => panel.dataset.sectionPanel);
+  assert.deepEqual(open(), ['map']);
+  assert.equal(root.dataset.mobilePanel, 'map');
+  root.querySelector('button[data-section="policy"]').click();
+  assert.deepEqual(open(), ['policy']);
+  assert.equal(root.querySelector('button[data-section="policy"]').getAttribute('aria-pressed'), 'true');
+  assert.equal(root.dataset.mobilePanel, 'controls');
+  root.querySelector('button[data-section="map"]').click();
+  assert.equal(root.dataset.mobilePanel, 'map');
   shell.destroy();
   dom.window.close();
 });

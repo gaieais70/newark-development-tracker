@@ -21,7 +21,7 @@
     "check:sources": "node scripts/check-sources.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/inter": "6.0.0",
+    "@fontsource-variable/public-sans": "6.0.0",
     "maplibre-gl": "6.4.1",
     "three": "0.186.1"
   },

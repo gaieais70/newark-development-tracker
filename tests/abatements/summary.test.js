@@ -105,7 +105,7 @@ test('panel renders headline figures, breakdown tables, and enables downloads on
   panel.render(register, { available: true });
   assert.ok(buttons().every((button) => !button.disabled));
   assert.deepEqual([...host.querySelectorAll('table[data-abatement-table]')].map((table) => table.dataset.abatementTable), ['ward', 'year', 'band', 'type']);
-  assert.match(host.querySelector('.abatement-summary__figures').textContent, /Ordinances adopted1/);
+  assert.match(host.querySelector('.abatement-summary__figures').textContent, /Projects11 ordinance(s)? adopted/);
   assert.match(host.textContent, /stated for 1 of 1 projects/);
   panel.destroy();
   assert.equal(host.children.length, 0);

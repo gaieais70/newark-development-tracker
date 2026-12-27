@@ -1,14 +1,14 @@
 // Regional map layers: municipal areas, rail and ferry stations, pipeline projects, and the screening pin.
 
-const STATUS_COLORS = { proposed: '#a16207', approved: '#1d4ed8', under_construction: '#b91c1c', completed: '#475569', denied: '#111827' };
+const STATUS_COLORS = { proposed: '#d39a2d', approved: '#2f62b3', under_construction: '#c2461e', completed: '#5b6675', denied: '#1b2433' };
 export const DESK_LAYERS = Object.freeze({
   zones: { label: 'Opportunity Zones from 2027', ids: ['desk-zones-fill', 'desk-zones-line'] },
-  areas: { label: 'Regional municipal outlines', ids: ['desk-areas-line'] },
+  areas: { label: 'Municipal outlines, Newark and Hudson', ids: ['desk-areas-line'] },
   stations: { label: 'Rail and ferry stations', ids: ['desk-stations'] },
-  pipeline: { label: 'Regional pipeline', ids: ['desk-pipeline'] },
+  pipeline: { label: 'Large regional projects', ids: ['desk-pipeline'] },
 });
-export const DESK_LEGEND = [['Opportunity Zone from 2027', '#0369a1'], ['Regional pipeline: proposed', STATUS_COLORS.proposed], ['Approved', STATUS_COLORS.approved],
-  ['Under construction', STATUS_COLORS.under_construction], ['Completed', STATUS_COLORS.completed], ['Denied', STATUS_COLORS.denied], ['Rail or ferry station', '#0f766e'], ['Site search result', '#f2bd55']];
+/** What the map opens with; a map theme or a layer checkbox changes it. */
+const OPENING_LAYERS = ['areas', 'pipeline'];
 
 export function mountDeskLayers(map, regional, records) {
   const collection = (features) => ({ type: 'FeatureCollection', features });
@@ -28,7 +28,7 @@ export function mountDeskLayers(map, regional, records) {
   for (const [id, data] of Object.entries(sources)) map.addSource(id, { type: 'geojson', data, ...(attribution[id] && { attribution: attribution[id] }) });
   map.addLayer({ id: 'desk-zones-fill', type: 'fill', source: 'desk-zones', paint: { 'fill-color': '#0369a1', 'fill-opacity': 0.14 } });
   map.addLayer({ id: 'desk-zones-line', type: 'line', source: 'desk-zones', paint: { 'line-color': '#0369a1', 'line-width': 1.8 } });
-  map.addLayer({ id: 'desk-areas-line', type: 'line', source: 'desk-areas', paint: { 'line-color': '#334155', 'line-width': 1.6, 'line-dasharray': [3, 2] } });
+  map.addLayer({ id: 'desk-areas-line', type: 'line', source: 'desk-areas', paint: { 'line-color': '#334155', 'line-width': 1.3, 'line-opacity': 0.75 } });
   map.addLayer({ id: 'desk-stations', type: 'circle', source: 'desk-stations', paint: {
     'circle-radius': ['match', ['get', 'mode'], 'path', 6, 'commuter_rail', 6, 4], 'circle-color': '#ffffff', 'circle-stroke-color': '#0f766e', 'circle-stroke-width': 2.5 } });
   map.addLayer({ id: 'desk-pipeline', type: 'circle', source: 'desk-pipeline', paint: {
@@ -40,10 +40,15 @@ export function mountDeskLayers(map, regional, records) {
   map.addLayer({ id: 'desk-lot-line', type: 'line', source: 'desk-lot', paint: { 'line-color': '#b45309', 'line-width': 3 } });
   map.addLayer({ id: 'desk-pin', type: 'circle', source: 'desk-pin', paint: {
     'circle-radius': 9, 'circle-color': '#f2bd55', 'circle-stroke-color': '#202a31', 'circle-stroke-width': 3 } });
+  const shown = {};
+  const setVisible = (key, visible) => {
+    shown[key] = visible;
+    for (const id of DESK_LAYERS[key].ids) map.setLayoutProperty(id, 'visibility', visible ? 'visible' : 'none');
+  };
+  for (const key of Object.keys(DESK_LAYERS)) setVisible(key, OPENING_LAYERS.includes(key));
   return {
-    setVisible(key, visible) {
-      for (const id of DESK_LAYERS[key].ids) map.setLayoutProperty(id, 'visibility', visible ? 'visible' : 'none');
-    },
+    setVisible,
+    visible: () => ({ ...shown }),
     setPin(point) {
       map.getSource('desk-pin')?.setData(collection(point ? [{ type: 'Feature', geometry: { type: 'Point', coordinates: point }, properties: {} }] : []));
     },

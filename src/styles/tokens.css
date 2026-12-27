@@ -1,28 +1,27 @@
+/* Jersey blue and buff are New Jersey's state colors: blue for anything you can use, buff for where you are. */
 :root {
   color-scheme: light;
-  font-family: "Inter Variable", "Segoe UI", system-ui, sans-serif;
+  font-family: "Public Sans Variable", "Segoe UI", system-ui, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  --ink: #14202e;
-  --ink-soft: #475569;
-  --rail: #ffffff;
-  --rail-text: #14202e;
-  --rail-muted: #5b6878;
-  --paper: #f6f8fa;
+  --jersey: #1f3a6e;
+  --buff: #e6bf83;
+  --accent: #2b4f94;
+  --accent-soft: #e9eef8;
+  --ink: #1b2433;
+  --ink-soft: #55607a;
+  --paper: #f4f6fa;
   --surface: #ffffff;
-  --line: #dfe5ec;
-  --accent: #0f4c81;
-  --accent-soft: #e6eef7;
-  --amber: #d99a1c;
+  --line: #dce1ea;
+  --control: #b9c2d2;
+  --amber: #d39a2d;
+  --caution: #86560b;
   --danger: #a53f32;
-  --map-blue: #1f78b4;
-  --map-green: #33a02c;
-  --map-red: #e31a1c;
-  --map-orange: #ff7f00;
-  --iso-cyan: #38bdf8;
-  --iso-violet: #a78bfa;
-  --iso-orange: #fb923c;
-  --focus: #2f7fd1;
-  --navy: #10243a;
-  --radius: 8px;
+  --focus: #d08a1d;
+  --rail: var(--jersey);
+  --rail-text: var(--ink);
+  --rail-muted: var(--ink-soft);
+  --radius: 6px;
+  --header: 56px;
+  --drawer: 380px;
 }

@@ -63,7 +63,7 @@ function makeTable(document, label, headers, rows, dataAttribute, rowAttributes)
   return table;
 }
 
-export function mountAnalytics({ map, container, census, rent, store }) {
+export function mountAnalytics({ map, container, legendHost = null, census, rent, store }) {
   const document = container.ownerDocument;
   const contentHost = document.createElement('div');
   const exportRow = element(document, 'div', null, { class: 'export-actions', 'aria-label': 'Export analytics data' });
@@ -152,7 +152,8 @@ export function mountAnalytics({ map, container, census, rent, store }) {
         legend.append(element(document, 'span', 'No data'));
       }
       legend.append(element(document, 'span', `Units: ${metric.unit}`, { class: 'analytics-legend-units' }));
-      children.push(legend);
+      if (legendHost) legendHost.replaceChildren(legend);
+      else children.push(legend);
     }
 
     if (!rent) {
@@ -179,9 +180,11 @@ export function mountAnalytics({ map, container, census, rent, store }) {
           ],
         };
       });
-      children.push(element(document, 'h3', 'Supplied monthly rent history'));
-      children.push(makeTable(document, 'Supplied rent index observations', ['Month', 'Observation date', 'Rent index (units unverified)', 'Year-over-year change'], rentRows,
+      const history = element(document, 'details', null, { class: 'analytics-history' });
+      history.open = contentHost.querySelector('.analytics-history')?.open ?? false;
+      history.append(element(document, 'summary', 'Supplied monthly rent history'), makeTable(document, 'Supplied rent index observations', ['Month', 'Observation date', 'Rent index (units unverified)', 'Year-over-year change'], rentRows,
         'data-rent-history', (row) => ({ 'data-month': row.month })));
+      children.push(history);
     }
     contentHost.replaceChildren(...children);
     overlay?.setState(state);

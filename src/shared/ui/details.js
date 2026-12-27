@@ -64,6 +64,9 @@ function appendHousingSiteDetails(container, record) {
   container.replaceChildren(...children);
 }
 
+// The facts a reader checks first; the rest of the record stays one click away.
+const MAIN_FIELDS = ['status', 'asOf', 'permitNo', 'type', 'date', 'address', 'constructionCost', 'units', 'affordable_units', 'proposed_units', 'stories', 'ward', 'municipality', 'developer', 'certificateDate', 'catalogNote'];
+
 export function showDetails(container, item) {
   const document = container.ownerDocument;
   const record = item ?? {};
@@ -86,7 +89,10 @@ export function showDetails(container, item) {
   // These source fields repeat the normalized ones.
   if (record.kind === 'permit') for (const key of ['permitno', 'permittype', 'permitdate', 'certdate', 'constcost', 'permitfee']) skip.add(key);
   const shown = new Set();
-  for (const [key, value] of Object.entries(detail)) {
+  const more = [];
+  const entries = Object.entries(detail);
+  const rank = ([key]) => (MAIN_FIELDS.includes(key) ? MAIN_FIELDS.indexOf(key) : MAIN_FIELDS.length);
+  for (const [key, value] of entries.sort((a, b) => rank(a) - rank(b))) {
     if (skip.has(key) || value == null || value === '' || typeof value === 'object' || shown.has(key)) continue;
     shown.add(key);
     const row = document.createElement('p');
@@ -95,7 +101,7 @@ export function showDetails(container, item) {
     const text = document.createElement('span');
     text.textContent = String(value);
     row.append(label, text);
-    children.push(row);
+    (MAIN_FIELDS.includes(key) ? children : more).push(row);
   }
   if (record.sourceUrl) {
     const row = document.createElement('p');
@@ -116,5 +122,14 @@ export function showDetails(container, item) {
     }
     children.push(row);
   }
+  // A record with only a few other fields shows them all; a disclosure would hide more than it saves.
+  if (more.length > 3) {
+    const rest = document.createElement('details');
+    rest.className = 'details-more';
+    const summary = document.createElement('summary');
+    summary.textContent = `Full record (${more.length} more fields)`;
+    rest.append(summary, ...more);
+    children.push(rest);
+  } else children.push(...more);
   container.replaceChildren(...children);
 }

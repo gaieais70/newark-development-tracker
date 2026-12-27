@@ -2,10 +2,10 @@ import { filterPermits } from './filter.js';
 import { hasCentralMapSelection } from '../../shared/map-selection.js';
 
 const COLORS = {
-  New: '#1f78b4',
-  Alteration: '#33a02c',
-  Demolition: '#e31a1c',
-  Addition: '#ff7f00',
+  New: '#2f62b3',
+  Alteration: '#7f9a86',
+  Demolition: '#b8432f',
+  Addition: '#d39a2d',
 };
 const colorExpression = ['match', ['get', 'permitType'],
   ...Object.entries(COLORS).flatMap(([type, color]) => [type, color]),
@@ -23,7 +23,7 @@ const collection = (records) => ({
 });
 
 export function mountPermits(map, permitData, store) {
-  const records = permitData?.records ?? [];
+  const records = () => permitData?.records ?? []; // the records can arrive after the layer is mounted
   let viewModel = { error: null, records: [] };
   const onClick = (event) => {
     if (hasCentralMapSelection(map)) return;
@@ -44,7 +44,7 @@ export function mountPermits(map, permitData, store) {
     const filter = state.permitFilter ?? {};
     const filterKey = JSON.stringify([filter.type, filter.from, filter.to]);
     if (filterKey !== lastFilterKey) {
-      const result = filterPermits(records, filter);
+      const result = filterPermits(records(), filter);
       viewModel = result.ok ? { error: null, records: result.records } : { error: result.error, records: [] };
       map.getSource('permit-points').setData(collection(viewModel.records));
       lastFilterKey = filterKey;
@@ -57,6 +57,8 @@ export function mountPermits(map, permitData, store) {
 
   return {
     setState,
+    /** Redraws after the permit records arrive. */
+    refresh() { lastFilterKey = null; return setState(); },
     getViewModel: () => viewModel,
     destroy() {
       unsubscribe?.();

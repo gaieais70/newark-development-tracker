@@ -3,7 +3,7 @@ export const initialState = Object.freeze({
   basemap: 'street',
   selectedId: null,
   mapPitch3d: false,
-  visible: Object.freeze({ boundary: true, oz: true, uez: true, pilot: false, municipalities: false,
+  visible: Object.freeze({ boundary: true, oz: false, uez: false, pilot: false, municipalities: false,
     permits: false, projects: true, vacancies: true, buildings: true, census: false, housingSites: false }),
   permitFilter: Object.freeze({ type: 'All', from: null, to: null }),
   projectStatus: 'all',

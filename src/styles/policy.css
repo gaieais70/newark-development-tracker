@@ -1,4 +1,5 @@
-.desk-tools__grid button[data-desk-tool="policy"] { grid-column: 1 / -1; }
+/* On wide screens the section panel lists the views. */
+@media (min-width: 791px) { .policy-tabs { display: none !important; } }
 .policy-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
 .policy-dates { margin-bottom: 14px; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
 .policy-dates ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px 20px; margin: 0; padding: 0; list-style: none; }
@@ -24,8 +25,8 @@
 .policy-bars caption { padding-bottom: 4px; font-weight: 680; text-align: left; }
 .policy-bars th { width: 92px; padding: 2px 8px 2px 0; color: var(--ink-soft); font-weight: 450; text-align: left; white-space: nowrap; }
 .policy-bars td:last-child { width: 84px; padding-left: 8px; text-align: right; white-space: nowrap; }
-.policy-bar { display: block; min-width: 1px; height: 12px; border-radius: 0 3px 3px 0; background: #2f74b5; }
-.policy-bar[data-estimated] { background: repeating-linear-gradient(135deg, #2f74b5 0 2px, #cfe0f0 2px 5px); }
+.policy-bar { display: block; min-width: 1px; height: 12px; border-radius: 0 3px 3px 0; background: #3f6fb0; }
+.policy-bar[data-estimated] { background: repeating-linear-gradient(135deg, #3f6fb0 0 2px, #cfe0f0 2px 5px); }
 .policy-bar-cell { display: grid; grid-template-columns: minmax(90px, 1fr) 56px; align-items: center; gap: 8px; }
 .policy-rule { margin: 8px 0; }
 .policy-rule summary { padding: 6px 0; font-weight: 600; cursor: pointer; }

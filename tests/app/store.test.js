@@ -12,17 +12,17 @@ test('store actions preserve unrelated state and notify immutable snapshots', ()
     assert.equal(state, store.getState());
   });
   store.dispatch({ type: 'SELECT', id: 'permit:one' });
-  store.dispatch({ type: 'SET_LAYER', layer: 'oz', visible: false });
+  store.dispatch({ type: 'SET_LAYER', layer: 'oz', visible: true });
   store.dispatch({ type: 'SET_LAYER', layer: 'housingSites', visible: true });
   store.dispatch({ type: 'SET_RENDERER', renderer: 'isometric' });
   const after = store.getState();
   assert.equal(after.selectedId, 'permit:one');
-  assert.equal(after.visible.oz, false);
+  assert.equal(after.visible.oz, true);
   assert.equal(after.visible.housingSites, true);
   assert.equal(after.renderer, 'isometric');
   assert.deepEqual(after.permitFilter, before.permitFilter);
   assert.equal(before.selectedId, null);
-  assert.equal(before.visible.oz, true);
+  assert.equal(before.visible.oz, false, 'the map opens on projects, without zone shading');
   assert.equal(notifications, 4);
   unsubscribe();
   store.dispatch({ type: 'SET_BASEMAP', basemap: 'satellite' });
@@ -32,10 +32,10 @@ test('store actions preserve unrelated state and notify immutable snapshots', ()
 test('state snapshots are deeply read-only', () => {
   const store = createStore(initialState);
   const original = store.getState();
-  assert.throws(() => { original.visible.oz = false; }, TypeError);
+  assert.throws(() => { original.visible.oz = true; }, TypeError);
   assert.throws(() => { original.imports.projects.push({ id: 'local' }); }, TypeError);
-  store.dispatch({ type: 'SET_LAYER', layer: 'oz', visible: false });
-  assert.equal(store.getState().visible.oz, false);
+  store.dispatch({ type: 'SET_LAYER', layer: 'oz', visible: true });
+  assert.equal(store.getState().visible.oz, true);
 });
 
 test('store validates actions and imports use the locked state keys', () => {

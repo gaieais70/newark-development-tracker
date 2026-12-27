@@ -3,37 +3,29 @@ import { makeRasterStyle, setBasemapVisibility } from './basemaps.js';
 import { hasCentralMapSelection } from '../../shared/map-selection.js';
 
 const MAP_LOAD_TIMEOUT_MS = 20000;
-const TILE_WAIT_MS = 4000; // once the style is ready, blocked or slow tiles may hold startup only this long
+const TILE_NOTICE_MS = 4000; // basemap tiles slower than this get a notice
 
-// MapLibre's load event also waits on basemap tiles, so slow tiles must not fail a map whose style is ready.
+// Overlays can be drawn as soon as the style is ready, so startup never waits for basemap tiles.
 // Browsers pause startup frames in hidden tabs, so the timeout only applies while the page is visible.
-function waitForLoad(map, container, timeoutMs) {
+function waitForStyle(map, container, timeoutMs) {
   return new Promise((resolve, reject) => {
-    let styleReady = false;
     let timer;
-    let tileTimer;
     const stopListening = () => {
       clearTimeout(timer);
-      clearTimeout(tileTimer);
-      map.off('load', onLoad);
-      map.off('style.load', onStyleLoad);
+      map.off('load', onReady);
+      map.off('style.load', onReady);
     };
-    const onStyleLoad = () => {
-      styleReady = true;
-      tileTimer = setTimeout(() => { stopListening(); resolve(false); }, Math.min(TILE_WAIT_MS, timeoutMs));
-    };
-    const onLoad = () => { stopListening(); resolve(true); };
+    const onReady = () => { stopListening(); resolve(); };
     const onTimeout = () => {
-      if (!styleReady && container?.ownerDocument?.hidden) {
+      if (container?.ownerDocument?.hidden) {
         timer = setTimeout(onTimeout, timeoutMs);
         return;
       }
       stopListening();
-      if (styleReady) resolve(false);
-      else reject(new Error(`The map style did not load within ${timeoutMs} ms.`));
+      reject(new Error(`The map style did not load within ${timeoutMs} ms.`));
     };
-    map.on('load', onLoad);
-    map.on('style.load', onStyleLoad);
+    map.on('load', onReady);
+    map.on('style.load', onReady);
     timer = setTimeout(onTimeout, timeoutMs);
   });
 }
@@ -90,7 +82,7 @@ function restorationEventData(restoreToken) {
   return Number.isSafeInteger(restoreToken) ? { newarkViewRestoreToken: restoreToken } : undefined;
 }
 
-export async function createMapView({ container, store, loadBuildings, maplibreglImpl = maplibregl, loadTimeoutMs = MAP_LOAD_TIMEOUT_MS }) {
+export async function createMapView({ container, store, loadBuildings, maplibreglImpl = maplibregl, loadTimeoutMs = MAP_LOAD_TIMEOUT_MS, tileNoticeMs = TILE_NOTICE_MS }) {
   const map = new maplibreglImpl.Map({
     container,
     style: makeRasterStyle(),
@@ -135,18 +127,20 @@ export async function createMapView({ container, store, loadBuildings, maplibreg
   };
   map.on('error', onMapError);
   map.on('sourcedata', onSourceData);
-  let fullyLoaded;
+  let tileTimer = null;
+  const onTilesLoaded = () => { clearTimeout(tileTimer); status.clear('tiles-pending'); };
+  map.on('load', onTilesLoaded);
   try {
-    fullyLoaded = await waitForLoad(map, container, loadTimeoutMs);
+    await waitForStyle(map, container, loadTimeoutMs);
   } catch (error) {
+    map.off('load', onTilesLoaded);
     map.off('error', onMapError);
     map.off('sourcedata', onSourceData);
     map.remove();
     throw error;
   }
-  if (!fullyLoaded) {
-    status.set('tiles-pending', 'Basemap tiles are still loading. Map overlays and controls are available.');
-    map.once('load', () => status.clear('tiles-pending'));
+  if (!map.loaded?.()) {
+    tileTimer = setTimeout(() => status.set('tiles-pending', 'Basemap tiles are still loading. Map overlays and controls are available.'), tileNoticeMs);
   }
 
   const onMoveEnd = (event) => {
@@ -275,6 +269,8 @@ export async function createMapView({ container, store, loadBuildings, maplibreg
     destroy() {
       if (destroyed) return;
       destroyed = true;
+      clearTimeout(tileTimer);
+      map.off('load', onTilesLoaded);
       map.off('moveend', onMoveEnd);
       map.off('error', onMapError);
       map.off('sourcedata', onSourceData);

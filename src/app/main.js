@@ -30,12 +30,18 @@ import { createAbatementProjectsCsv, createAbatementRegisterCsv, createAbatement
 import { recordPoint, siteContext } from '../features/site-context/context.js';
 import { appendSiteContext } from '../features/site-context/panel.js';
 import { pipelineRecords } from '../features/desk/data.js';
+import { markSelection } from '../features/map/selection.js';
+import { showTheme, themeOf } from '../features/map/themes.js';
 import { POLICY_KEY, parsePolicyParam } from '../features/policy/policy-view.js';
 
 const SITE_CONTEXT_KINDS = new Set(['project', 'vacancy', 'pilot', 'pilot-agreement', 'housing_site', 'permit']);
 
 const EMPTY = Object.freeze({ type: 'FeatureCollection', features: [] });
 const FILES = ['boundary.json', 'oz-fallback.json', 'uez.json', 'permits.json', 'tracts.geojson', 'census_data.json', 'zillow_rent.json'];
+// Large or specialist sources. With `deferSources` each group loads when a view first needs it, so the map opens sooner.
+const DEFERRED = Object.freeze({ permits: ['permits.json'], census: ['tracts.geojson', 'census_data.json', 'zillow_rent.json'], housing: ['housingSites'] });
+const DEFERRED_KEYS = new Set(Object.values(DEFERRED).flat());
+const DEFERRED_TIMEOUT_FACTOR = 6; // the permit file is several megabytes
 const EXCLUSION_ISSUES = new Set(['invalid-geometry', 'invalid-permit', 'invalid-tract-feature', 'duplicate-tract',
   'invalid-census-row', 'duplicate-census-key', 'invalid-rent-date']);
 const CAMERA_STATE_ACTIONS = new Set(['SET_RENDERER', 'SET_MAP_PITCH_3D', 'SET_VIEW_BOUNDS']);
@@ -157,12 +163,12 @@ function isValidMunicipalAcsResult(result) {
   return seen.size === MUNICIPAL_ACS_IDENTITIES.size && [...MUNICIPAL_ACS_IDENTITIES.keys()].every((id) => seen.has(id));
 }
 
-export async function startApp({ root, deps, fetchImpl = globalThis.fetch, sourceTimeoutMs = 10000 }) {
+export async function startApp({ root, deps, fetchImpl = globalThis.fetch, sourceTimeoutMs = 10000, deferSources = false }) {
   const store = createStore(deps.initialState);
   const shell = mountShell(root, store);
   let destroyed = false;
   const sourceOutcomes = Object.fromEntries(SOURCE_KEYS.map((key) => [key,
-    { status: key === 'buildings.json' ? 'not-yet-loaded'
+    { status: key === 'buildings.json' || (deferSources && DEFERRED_KEYS.has(key)) ? 'not-yet-loaded'
       : OPTIONAL_LOADERS[key] && typeof deps[OPTIONAL_LOADERS[key]] !== 'function' ? 'unavailable' : 'loading' }]));
   const regionalConfigured = typeof deps.loadRegional === 'function' && typeof deps.mountDesk === 'function';
   if (regionalConfigured) sourceOutcomes.regional = { status: 'loading' };
@@ -227,6 +233,28 @@ export async function startApp({ root, deps, fetchImpl = globalThis.fetch, sourc
     return { store, destroy: () => unavailable.remove() };
   };
 
+  const startFiles = FILES.filter((name) => !deferSources || !DEFERRED_KEYS.has(name));
+  const settle = (label, load, timeoutMs = sourceTimeoutMs) => settleWithTimeout(Promise.resolve().then(load), { timeoutMs, label })
+    .then((value) => ({ status: 'fulfilled', value }), (reason) => ({ status: 'rejected', reason }));
+  const loadFile = (name, timeoutMs) => settle(name, () => deps.loadJson(name, { fetchImpl }), timeoutMs);
+  const loadHousing = (timeoutMs) => settle('Housing site source', () => {
+    if (typeof deps.loadHousingSites !== 'function') throw new Error('Housing site loader is not configured.');
+    return deps.loadHousingSites({ fetchImpl });
+  }, timeoutMs);
+  // The records download while the map starts, not after it.
+  const startupSources = Promise.all([
+    Promise.all(startFiles.map((name) => loadFile(name))),
+    deps.loadOfficialMunicipalities
+      ? settle('Official municipality source', () => deps.loadOfficialMunicipalities({ fetchImpl }))
+      : { status: 'rejected', reason: new Error('official municipality loader is not configured') },
+    deferSources ? null : loadHousing(),
+    settle('Municipal ACS source', () => {
+      if (typeof deps.loadMunicipalAcs !== 'function') throw new Error('Municipal ACS loader is not configured.');
+      return deps.loadMunicipalAcs({ fetchImpl });
+    }),
+    typeof deps.loadVerifiedCatalogs === 'function' ? settle('Bundled ordinance catalog', () => deps.loadVerifiedCatalogs({ fetchImpl })) : null,
+    regionalConfigured ? settle('Regional data', () => deps.loadRegional({ fetchImpl })) : null,
+  ]);
   let mapView;
   try {
     mapView = await deps.createMapView({ container: shell.mapEl, store, loadBuildings });
@@ -234,45 +262,15 @@ export async function startApp({ root, deps, fetchImpl = globalThis.fetch, sourc
     return showStartupFailure(error);
   }
 
-  const [settled, officialSettled, housingSettled, municipalAcsSettled, verifiedSettled, regionalSettled] = await Promise.all([
-    Promise.allSettled(FILES.map((name) => settleWithTimeout(
-      Promise.resolve().then(() => deps.loadJson(name, { fetchImpl })),
-      { timeoutMs: sourceTimeoutMs, label: name },
-    ))),
-    deps.loadOfficialMunicipalities
-      ? Promise.allSettled([settleWithTimeout(
-        Promise.resolve().then(() => deps.loadOfficialMunicipalities({ fetchImpl })),
-        { timeoutMs: sourceTimeoutMs, label: 'Official municipality source' },
-      )])
-      : Promise.resolve([{ status: 'rejected', reason: new Error('official municipality loader is not configured') }]),
-    Promise.allSettled([settleWithTimeout(Promise.resolve().then(() => {
-      if (typeof deps.loadHousingSites !== 'function') throw new Error('Housing site loader is not configured.');
-      return deps.loadHousingSites({ fetchImpl });
-    }), { timeoutMs: sourceTimeoutMs, label: 'Housing site source' })]),
-    Promise.allSettled([settleWithTimeout(Promise.resolve().then(() => {
-      if (typeof deps.loadMunicipalAcs !== 'function') throw new Error('Municipal ACS loader is not configured.');
-      return deps.loadMunicipalAcs({ fetchImpl });
-    }), { timeoutMs: sourceTimeoutMs, label: 'Municipal ACS source' })]),
-    typeof deps.loadVerifiedCatalogs === 'function'
-      ? Promise.allSettled([settleWithTimeout(Promise.resolve().then(() => deps.loadVerifiedCatalogs({ fetchImpl })),
-        { timeoutMs: sourceTimeoutMs, label: 'Bundled ordinance catalog' })])
-      : Promise.resolve([]),
-    regionalConfigured
-      ? Promise.allSettled([settleWithTimeout(Promise.resolve().then(() => deps.loadRegional({ fetchImpl })),
-        { timeoutMs: sourceTimeoutMs, label: 'Regional data' })])
-      : Promise.resolve([]),
-  ]);
+  const [settled, officialResult, housingSettled, municipalAcsResult, verifiedResult, regionalResult] = await startupSources;
   const loaded = new Map();
-  for (let index = 0; index < FILES.length; index += 1) {
-    const name = FILES[index];
-    const result = settled[index];
-    if (result.status === 'fulfilled') loaded.set(name, result.value);
-    else {
-      const detail = result.reason?.message;
-      updateSourceOutcome(name, { status: 'unavailable', count: null, note: detail ?? 'The source could not be loaded.' });
-      shell.statusEl.textContent += `${name} unavailable${detail ? `: ${detail}` : ''}. `;
-    }
-  }
+  const receiveFile = (name, result) => {
+    if (result.status === 'fulfilled') { loaded.set(name, result.value); return; }
+    const detail = result.reason?.message;
+    updateSourceOutcome(name, { status: 'unavailable', count: null, note: detail ?? 'The source could not be loaded.' });
+    shell.statusEl.textContent += `${name} unavailable${detail ? `: ${detail}` : ''}. `;
+  };
+  startFiles.forEach((name, index) => receiveFile(name, settled[index]));
   const normalize = (name, fn) => {
     if (!loaded.has(name)) return null;
     try {
@@ -293,26 +291,41 @@ export async function startApp({ root, deps, fetchImpl = globalThis.fetch, sourc
   const boundary = normalize('boundary.json', deps.normalizeBoundary) ?? EMPTY;
   const oz = normalize('oz-fallback.json', (raw) => deps.normalizeZone(raw, 'oz')) ?? EMPTY;
   const uez = normalize('uez.json', (raw) => deps.normalizeZone(raw, 'uez')) ?? EMPTY;
-  const permits = normalize('permits.json', deps.normalizePermits) ?? { records: [], geojson: EMPTY, latestDate: null };
-  const permitsAvailable = sourceOutcomes['permits.json'].status === 'loaded';
-  shell.setPermitExportAvailability?.(permitsAvailable);
-  const housingResult = housingSettled[0];
-  let housingSites = { records: [], geojson: EMPTY };
+  // These objects keep their identity: the map layers and search hold them, and a deferred load fills them in later.
+  const permits = { records: [], geojson: EMPTY, latestDate: null };
+  const housingSites = { records: [], geojson: EMPTY };
+  let permitsAvailable = false;
+  let permitSourceRange = null;
   let housingSitesAvailable = false;
-  if (housingResult?.status === 'fulfilled' && isValidHousingSitesResult(housingResult.value)) {
-    housingSites = housingResult.value.value;
-    housingSitesAvailable = true;
-    updateSourceOutcome('housingSites', { status: 'loaded', count: housingSites.records.length,
-      issueCount: housingResult.value.issues?.length ?? 0, note: '' });
-  } else {
-    const error = housingResult?.status === 'rejected' ? housingResult.reason : null;
-    const note = error?.message ?? 'The fulfilled housing snapshot did not contain matching normalized site records and point geometry.';
-    updateSourceOutcome('housingSites', { status: 'unavailable', count: null, note });
-    shell.statusEl.textContent += 'City-linked housing tracker sites unavailable: ' + note + ' ';
-  }
-  shell.setHousingSitesAvailability?.({ available: housingSitesAvailable, count: housingSites.records.length,
-    note: sourceOutcomes.housingSites.note });
-  const verifiedResult = verifiedSettled[0];
+  const permitFreshness = root.querySelector('[data-permit-freshness]');
+  const readPermits = () => {
+    Object.assign(permits, normalize('permits.json', deps.normalizePermits));
+    const { status, dateMin: from, dateMax: to } = sourceOutcomes['permits.json'];
+    permitsAvailable = status === 'loaded';
+    permitSourceRange = from && to ? { from, to } : null;
+    shell.setPermitExportAvailability?.(permitsAvailable);
+    shell.setPermitLatestDate(permits.latestDate);
+    if (permitFreshness) permitFreshness.textContent = permits.latestDate
+      ? `Includes both dates. Dataset spans ${permits.records?.reduce((a, record) => record.date < a ? record.date : a, permits.latestDate) ?? permits.latestDate} to ${permits.latestDate}; recent ranges use the latest supplied date.`
+      : 'Includes both dates. Permit source dates are unavailable until permit data loads.';
+  };
+  const readHousing = (result) => {
+    if (result?.status === 'fulfilled' && isValidHousingSitesResult(result.value)) {
+      Object.assign(housingSites, result.value.value);
+      housingSitesAvailable = true;
+      updateSourceOutcome('housingSites', { status: 'loaded', count: housingSites.records.length,
+        issueCount: result.value.issues?.length ?? 0, note: '' });
+    } else {
+      const error = result?.status === 'rejected' ? result.reason : null;
+      const note = error?.message ?? 'The fulfilled housing snapshot did not contain matching normalized site records and point geometry.';
+      updateSourceOutcome('housingSites', { status: 'unavailable', count: null, note });
+      shell.statusEl.textContent += 'City-linked housing tracker sites unavailable: ' + note + ' ';
+    }
+    shell.setHousingSitesAvailability?.({ available: housingSitesAvailable, count: housingSites.records.length,
+      note: sourceOutcomes.housingSites.note });
+  };
+  if (deferSources) shell.setHousingSitesAvailability?.({ available: true, pending: true });
+  else { readPermits(); readHousing(housingSettled); }
   let bundled = NO_BUNDLED_CATALOGS;
   if (verifiedResult?.status === 'fulfilled' && isValidVerifiedCatalogs(verifiedResult.value)) {
     const { projects, pilot, pilotAgreements } = verifiedResult.value.value;
@@ -328,17 +341,16 @@ export async function startApp({ root, deps, fetchImpl = globalThis.fetch, sourc
   }
   shell.setBundledCatalogs?.(bundled);
   let regional = null;
-  if (regionalSettled[0]?.status === 'fulfilled') {
-    regional = regionalSettled[0].value;
+  if (regionalResult?.status === 'fulfilled') {
+    regional = regionalResult.value;
     updateSourceOutcome('regional', { status: 'loaded', note: '', counts: { opportunityZones: regional.opportunityZones.features.length, areas: regional.areas.features.length,
       profiles: regional.municipalities.length, stations: regional.stations.length, pipeline: regional.pipeline.length } });
-  } else if (regionalSettled[0]) {
-    const note = regionalSettled[0].reason?.message ?? 'The regional files could not be loaded.';
+  } else if (regionalResult) {
+    const note = regionalResult.reason?.message ?? 'The regional files could not be loaded.';
     updateSourceOutcome('regional', { status: 'unavailable', note });
     shell.statusEl.textContent += `Site screening, feasibility, and the regional pipeline are unavailable: ${note} `;
   }
   const regionalRecords = regional ? pipelineRecords(regional) : [];
-  const municipalAcsResult = municipalAcsSettled[0];
   let municipalAcsView = { profile: null, status: 'unavailable', note: '' };
   if (municipalAcsResult?.status === 'fulfilled' && isValidMunicipalAcsResult(municipalAcsResult.value)) {
     municipalAcsView = { profile: municipalAcsResult.value.value, status: 'loaded', note: '' };
@@ -354,6 +366,8 @@ export async function startApp({ root, deps, fetchImpl = globalThis.fetch, sourc
   }
   const municipalAcsProfile = mountMunicipalAcsProfile(shell.municipalAcsHost, municipalAcsView);
   let census = null;
+  let rent = null;
+  const readCensus = () => {
   if (loaded.has('tracts.geojson') && loaded.has('census_data.json')) {
     try {
       const result = deps.normalizeCensus(loaded.get('tracts.geojson'), loaded.get('census_data.json'));
@@ -379,10 +393,11 @@ export async function startApp({ root, deps, fetchImpl = globalThis.fetch, sourc
     });
     shell.statusEl.textContent += `Census unavailable: ${missingPair.join(' and ')} unavailable; tract and row sources require each other for normalization. `;
   }
-  const rent = normalize('zillow_rent.json', deps.normalizeRent);
+  rent = normalize('zillow_rent.json', deps.normalizeRent);
+  };
+  if (!deferSources) readCensus();
   let municipalities = EMPTY;
   let officialMunicipalitiesAvailable = false;
-  const officialResult = officialSettled[0];
   if (officialResult?.status === 'fulfilled') {
     const officialValue = officialResult.value?.value ?? officialResult.value ?? EMPTY;
     municipalities = officialValue;
@@ -394,7 +409,8 @@ export async function startApp({ root, deps, fetchImpl = globalThis.fetch, sourc
       officialMunicipalitiesAvailable = true;
       updateSourceOutcome('official', { status: 'loaded', count: municipalities.features.length,
         issueCount: officialResult.value?.issues?.length ?? 0, note: '' });
-      store.dispatch({ type: 'SET_LAYER', layer: 'municipalities', visible: true });
+      // The regional outlines already cover Newark and Harrison; drawing both would double the line.
+      if (!regional) store.dispatch({ type: 'SET_LAYER', layer: 'municipalities', visible: true });
       store.dispatch({ type: 'SET_LAYER', layer: 'boundary', visible: false });
     }
   } else {
@@ -405,18 +421,45 @@ export async function startApp({ root, deps, fetchImpl = globalThis.fetch, sourc
     if (sourceNote) sourceNote.textContent = 'The bundled Census 2026 outline is unavailable. The older Newark outline has unknown vintage; other municipality boundaries are not available.';
   }
   shell.setMunicipalitySource(officialMunicipalitiesAvailable, store.getState().imports.municipalities);
-  const permitFreshness = root.querySelector('[data-permit-freshness]');
-  shell.setPermitLatestDate(permits.latestDate);
-  const availableYears = census?.rows?.map((row) => row.year) ?? [];
-  shell.setCensusYears(availableYears);
-  if (permitFreshness) permitFreshness.textContent = permits.latestDate
-    ? `Includes both dates. Dataset spans ${permits.records?.reduce((a, record) => record.date < a ? record.date : a, permits.latestDate) ?? permits.latestDate} to ${permits.latestDate}; recent ranges use the latest supplied date.`
-    : 'Includes both dates. Permit source dates are unavailable until permit data loads.';
+  // The link parser and the address bar share this list, and a deferred census load extends it.
+  const availableYears = [];
+  const readCensusYears = () => {
+    availableYears.splice(0, Infinity, ...(census?.rows?.map((row) => row.year) ?? []));
+    shell.setCensusYears(availableYears);
+  };
+  if (deferSources) availableYears.push(store.getState().censusView.year);
+  else readCensusYears();
+
+  // Deferred groups: `need(group)` loads one once, and `arrivals` puts it on a mounted app.
+  const ready = new Set(deferSources ? [] : Object.keys(DEFERRED));
+  const groupLoads = new Map();
+  const arrivals = {};
+  const readers = { permits: readPermits, census: () => { readCensus(); readCensusYears(); }, housing: (results) => readHousing(results[0]) };
+  const need = (group) => {
+    if (ready.has(group) || destroyed) return Promise.resolve();
+    if (!groupLoads.has(group)) {
+      shell.setLoading?.(group, true);
+      for (const key of DEFERRED[group]) updateSourceOutcome(key, { status: 'loading' });
+      const timeoutMs = sourceTimeoutMs * DEFERRED_TIMEOUT_FACTOR;
+      groupLoads.set(group, Promise.all(DEFERRED[group].map((key) => (key === 'housingSites' ? loadHousing(timeoutMs) : loadFile(key, timeoutMs)))).then((results) => {
+        if (destroyed) return;
+        if (group !== 'housing') DEFERRED[group].forEach((key, index) => receiveFile(key, results[index]));
+        readers[group](results);
+        ready.add(group);
+        shell.setLoading?.(group, false);
+        arrivals[group]?.();
+      }));
+    }
+    return groupLoads.get(group);
+  };
+  const housingUsable = () => housingSitesAvailable || !ready.has('housing');
 
   const appWindow = root.ownerDocument.defaultView;
   const viewDefaults = structuredClone(store.getState());
+  // A link can name a census year that only the census file can confirm.
+  if (deferSources && !availableYears.includes(Number(new URL(appWindow.location.href).searchParams.get('cy') ?? availableYears[0]))) await need('census');
   const initialView = parseViewUrl(appWindow.location.href, viewDefaults, { availableYears });
-  if (!housingSitesAvailable) initialView.view.visible.housingSites = false;
+  if (!housingUsable()) initialView.view.visible.housingSites = false;
   applyViewState(store, initialView.view);
   let currentViewIssues = [...initialView.issues];
   let cameraRestoreIssue = null;
@@ -473,21 +516,23 @@ export async function startApp({ root, deps, fetchImpl = globalThis.fetch, sourc
     if (view) startupCleanups.push(() => view.destroy());
     return view;
   };
-  let zones, permitView, catalog, housingView, analytics, permitActivity, unbindImports;
+  let zones, permitView, catalog, housingView, analytics, mountCensus, permitActivity, unbindImports;
   try {
     zones = mounted(deps.mountZones(mapView.map, { boundary, oz, uez, pilot: bundledPilot, municipalities,
       pilotAgreements: bundled.pilotAgreements }, store));
     permitView = mounted(deps.mountPermits(mapView.map, permits, store));
     catalog = mounted(deps.mountCatalog(mapView.map, store.getState().imports, store, { projects: bundled.projects }));
     housingView = typeof deps.mountHousingSites === 'function'
-      ? mounted(deps.mountHousingSites(mapView.map, housingSites, store)) : null;
+      && ready.has('housing') ? mounted(deps.mountHousingSites(mapView.map, housingSites, store)) : null;
     if (housingSites.geojson) registerCollection(registry, housingSites.geojson);
-    analytics = mounted(deps.mountAnalytics({ map: mapView.map, container: shell.analyticsTractHost, census, rent, store }));
+    mountCensus = () => { analytics = mounted(deps.mountAnalytics({ map: mapView.map, container: shell.analyticsTractHost, legendHost: shell.censusLegendHost, census, rent, store })); };
+    if (ready.has('census')) mountCensus();
     permitActivity = mounted(mountPermitActivity(shell.permitActivityHost));
     unbindImports = bindImports({ root, deps, store, statusEl: shell.statusEl });
     startupCleanups.push(unbindImports);
     if (regional) {
-      desk = mounted(deps.mountDesk({ root, toolsHost: shell.toolsHost, workspace: shell.mapEl.parentElement, map: mapView.map, regional, records: regionalRecords,
+      desk = mounted(deps.mountDesk({ root, toolHosts: shell.toolHosts, layersHost: shell.regionalLayersHost,
+        onOpen: (section) => shell.setSection(section), onLayers: (visible) => shell.setRegionalLayers(visible), workspace: shell.workspace, map: mapView.map, regional, records: regionalRecords,
         context: () => ({ oz, uez, register: currentAbatementRegister }),
         showMap: ({ pick = false } = {}) => {
           if (pick) store.dispatch({ type: 'SET_RENDERER', renderer: 'map' });
@@ -541,8 +586,6 @@ export async function startApp({ root, deps, fetchImpl = globalThis.fetch, sourc
     return showStartupFailure(error);
   }
 
-  const permitSourceRange = sourceOutcomes['permits.json'].dateMin && sourceOutcomes['permits.json'].dateMax
-    ? { from: sourceOutcomes['permits.json'].dateMin, to: sourceOutcomes['permits.json'].dateMax } : null;
   let lastPermitActivityKey = null;
   const renderPermitActivity = (state) => {
     const available = sourceOutcomes['permits.json'].status === 'loaded';
@@ -554,7 +597,10 @@ export async function startApp({ root, deps, fetchImpl = globalThis.fetch, sourc
       { available, sourceRange: permitSourceRange, wardSummary });
   };
 
+  let lastSyncedImports = null;
   const syncImports = (state) => {
+    if (state.imports === lastSyncedImports) return;
+    lastSyncedImports = state.imports;
     const defaultKinds = { projects: 'project', vacancies: 'vacancy', pilot: 'pilot',
       pilotAgreements: 'pilot-agreement', municipalities: 'municipality' };
     for (const [kind, records] of Object.entries(state.imports)) {
@@ -609,7 +655,9 @@ export async function startApp({ root, deps, fetchImpl = globalThis.fetch, sourc
     if (isoViewPromise) return;
 
     let pending;
-    pending = Promise.resolve().then(() => deps.createIsometricView({
+    // The 3D scene reads the records once, when it is built.
+    const records = deferSources ? Promise.all([need('permits'), need('housing')]) : Promise.resolve();
+    pending = records.then(() => deps.createIsometricView({
       container: shell.isoEl, loadBuildings, datasets: isoDatasets, store,
     })).then((view) => {
       if (destroyed || isoViewPromise !== pending || store.getState().renderer !== 'isometric') {
@@ -662,6 +710,52 @@ export async function startApp({ root, deps, fetchImpl = globalThis.fetch, sourc
     renderViewIssues();
     return fitted;
   };
+  /** Loads the deferred groups that this view shows. */
+  const requestSources = (state, selected) => {
+    if (!deferSources) return;
+    const surroundings = selected && SITE_CONTEXT_KINDS.has(selected.kind);
+    if (state.visible.permits || surroundings) void need('permits');
+    if (state.visible.census || surroundings) void need('census');
+    if (state.visible.housingSites) void need('housing');
+  };
+  let lastSelectionKey = [];
+  // Every pan updates the state; redraw the record only when something it shows has changed.
+  const renderSelection = (state, selected) => {
+    const surroundingsReady = ready.has('permits') && ready.has('census');
+    const key = [state.selectedId, selected, state.imports, surroundingsReady];
+    if (key.every((value, index) => value === lastSelectionKey[index]) && lastSelectionKey.length) return;
+    lastSelectionKey = key;
+    markSelection(mapView.map, selected);
+    showDetails(shell.detailsEl, selected ?? (state.selectedId ? { title: 'Selected record details unavailable' } : null));
+    if (selected && SITE_CONTEXT_KINDS.has(selected.kind) && !surroundingsReady) {
+      const note = root.ownerDocument.createElement('p');
+      note.className = 'loading-note';
+      note.textContent = 'Loading what surrounds this record.';
+      shell.detailsEl.append(note);
+    } else if (selected && SITE_CONTEXT_KINDS.has(selected.kind)) {
+      const linkedProject = selected.kind === 'pilot-agreement'
+        ? catalogProjects(state).find((project) => project.raw?.project_id === selected.raw?.project_id) : null;
+      const point = recordPoint(linkedProject ?? selected);
+      const ownProjectId = selected.kind === 'project' ? selected.raw?.project_id : (selected.raw?.project_id ?? null);
+      appendSiteContext(shell.detailsEl, siteContext(point, { oz, uez, census, register: currentAbatementRegister,
+        permits: permits.records, latestPermitDate: permits.latestDate, excludeProjectId: ownProjectId }));
+    }
+    if (selected?.kind === 'tract') {
+      const button = root.ownerDocument.createElement('button');
+      button.type = 'button';
+      button.className = 'text-button';
+      button.dataset.openSection = 'newark';
+      button.textContent = 'See income, rent, and history for this tract';
+      shell.detailsEl.append(button);
+    }
+    if (desk && selected) desk.offerScreen(shell.detailsEl, recordPoint(selected));
+  };
+  let lastTheme = null;
+  const syncTheme = (state) => {
+    const theme = themeOf(state.visible);
+    if (theme && theme !== lastTheme) desk?.showLayers(theme.regional);
+    lastTheme = theme;
+  };
   const synchronize = (state) => {
     const previousRenderer = lastRenderer;
     if (state.renderer !== lastRenderer || state.selectedId !== lastSelectedId) focusRequestSequence += 1;
@@ -674,17 +768,10 @@ export async function startApp({ root, deps, fetchImpl = globalThis.fetch, sourc
       return;
     }
     const selected = state.selectedId ? registry.get(state.selectedId) : null;
-    showDetails(shell.detailsEl, selected ?? (state.selectedId ? { title: 'Selected record details unavailable' } : null));
     renderAbatements(state);
-    if (selected && SITE_CONTEXT_KINDS.has(selected.kind)) {
-      const linkedProject = selected.kind === 'pilot-agreement'
-        ? catalogProjects(state).find((project) => project.raw?.project_id === selected.raw?.project_id) : null;
-      const point = recordPoint(linkedProject ?? selected);
-      const ownProjectId = selected.kind === 'project' ? selected.raw?.project_id : (selected.raw?.project_id ?? null);
-      appendSiteContext(shell.detailsEl, siteContext(point, { oz, uez, census, register: currentAbatementRegister,
-        permits: permits.records, latestPermitDate: permits.latestDate, excludeProjectId: ownProjectId }));
-    }
-    if (desk && selected) desk.offerScreen(shell.detailsEl, recordPoint(selected));
+    requestSources(state, selected);
+    renderSelection(state, selected);
+    syncTheme(state);
     housingView?.setState(state);
     renderPermitActivity(state);
     const restoreToken = activeViewRestore;
@@ -728,7 +815,43 @@ export async function startApp({ root, deps, fetchImpl = globalThis.fetch, sourc
     if (action?.type === 'SELECT' && state.selectedId) desk?.close({ restoreFocus: false });
     synchronize(state);
   });
+  const addRecords = (records, collection) => {
+    const fresh = new Map(records.map((record) => [record.id, record]));
+    registerCollection(fresh, collection);
+    for (const [id, record] of fresh) {
+      baseRegistry.set(id, record);
+      if (!importedRegistryOwner.has(id)) registry.set(id, record);
+    }
+  };
+  const showArrival = () => {
+    lastSearchQuery = null;
+    synchronize(store.getState());
+  };
+  arrivals.permits = () => {
+    addRecords(permits.records, permits.geojson);
+    permitView.refresh?.();
+    showArrival();
+  };
+  arrivals.census = () => {
+    addRecords([], census?.tracts);
+    mountCensus();
+    showArrival();
+  };
+  arrivals.housing = () => {
+    addRecords(housingSites.records, housingSites.geojson);
+    if (typeof deps.mountHousingSites === 'function') housingView = mounted(deps.mountHousingSites(mapView.map, housingSites, store));
+    if (!housingSitesAvailable && store.getState().visible.housingSites) store.dispatch({ type: 'SET_LAYER', layer: 'housingSites', visible: false });
+    showArrival();
+  };
+  shell.onSection?.((section) => {
+    // Show the section's own subject, unless the person mixed layers by hand.
+    const subject = { projects: 'projects', newark: 'permits' }[section];
+    if (subject && themeOf(store.getState().visible)) showTheme(store, subject);
+    if (section === 'newark') { void need('permits'); void need('census'); }
+    if (section === 'sources') void need('housing');
+  });
   synchronize(store.getState());
+  shell.setReady?.();
   // A shared link sets its own view; otherwise open on the whole region. The token keeps this move out of the address bar.
   if (regional && !pendingViewBounds && store.getState().renderer === 'map') mapView.fitViewBounds?.(REGIONAL_VIEW, { restoreToken: 0 });
   fitPendingViewBounds();
@@ -751,7 +874,7 @@ export async function startApp({ root, deps, fetchImpl = globalThis.fetch, sourc
     pendingViewBounds = parsed.view.viewBounds;
     applyingViewRestore = true;
     const restoredView = { ...parsed.view, visible: { ...parsed.view.visible } };
-    if (!housingSitesAvailable) restoredView.visible.housingSites = false;
+    if (!housingUsable()) restoredView.visible.housingSites = false;
     try { applyViewState(store, restoredView, { clearSelection: true }); }
     finally { applyingViewRestore = false; }
     if (store.getState().renderer === 'isometric') {
@@ -862,13 +985,15 @@ export async function startApp({ root, deps, fetchImpl = globalThis.fetch, sourc
     mapView.map.resize?.();
     mapView.map.getCanvas?.()?.focus?.();
     const target = focusTarget(record);
-    if (target?.point) mapView.map.flyTo?.({ center: target.point, zoom: 15 });
+    const phone = appWindow.matchMedia?.('(max-width: 790px)').matches; // the record covers the lower part of the map there
+    if (target?.point) mapView.map.flyTo?.({ center: target.point, zoom: 15, ...(phone && { offset: [0, -shell.workspace.clientHeight * 0.3] }) });
     else if (target?.bounds) mapView.map.fitBounds?.(target.bounds, { padding: 48, maxZoom: 15 });
     else filterAnnouncement = [filterAnnouncement, 'Record details are selected, but the location is unavailable for map focus.'].filter(Boolean).join(' ');
     if (filterAnnouncement) shell.setSearchAnnouncement(filterAnnouncement);
   };
   // Shared record actions: nearby projects in Site context, rows of the project table, and the button that opens it.
   const onSelectNearby = (event) => {
+    if (event.target.closest('button[data-section], button[data-map-theme], button[data-desk-tool]')) projectTable?.close();
     const opener = event.target.closest('button[data-open-project-table]');
     if (opener) {
       projectTable?.open(opener);
@@ -877,7 +1002,7 @@ export async function startApp({ root, deps, fetchImpl = globalThis.fetch, sourc
     const button = event.target.closest('button[data-select-record]');
     if (!button) return;
     // A row picked from the project table is shown on the map tab of the mobile layout.
-    if (button.closest('[data-project-table]') && registry.has(button.dataset.selectRecord)) root.querySelector('[data-mobile-tab="map"]')?.click();
+    if (button.closest('[data-project-table]') && registry.has(button.dataset.selectRecord)) { projectTable?.close?.(); shell.setMobilePanel('map'); }
     selectRecord(button.dataset.selectRecord);
   };
   function selectRecord(id) {
@@ -902,7 +1027,7 @@ export async function startApp({ root, deps, fetchImpl = globalThis.fetch, sourc
     if (kind === 'housing-sites') shell.setHousingExportStatus(message);
     else if (kind === 'permit-activity') permitActivity.setExportStatus(message);
     else if (kind === 'permit-ward') permitActivity.setWardExportStatus(message);
-    else if (kind === 'analytics') analytics.setExportStatus(message);
+    else if (kind === 'analytics') analytics?.setExportStatus(message);
     else if (kind === 'abatement-register' || kind === 'abatement-summary') abatementSummary?.setExportStatus(message);
     else if (kind === 'abatement-projects') projectTable?.setExportStatus(message);
     else if (kind === 'municipal-acs') {
@@ -1053,6 +1178,9 @@ export async function startApp({ root, deps, fetchImpl = globalThis.fetch, sourc
       shell.showViewLinkFallback(link.url, 'Clipboard access was unavailable. The address is selected so you can copy it manually.');
     }
   };
+  const loadSearchable = () => { void need('permits'); void need('housing'); };
+  searchInput?.addEventListener('focus', loadSearchable);
+  searchInput?.addEventListener('input', loadSearchable);
   searchInput?.addEventListener('input', onSearch);
   root.querySelector('[data-search-results]')?.addEventListener('click', onSearchResult);
   root.addEventListener('click', onSelectNearby);
@@ -1073,6 +1201,8 @@ export async function startApp({ root, deps, fetchImpl = globalThis.fetch, sourc
       unsubscribe();
       unbindMapSelection();
       unbindImports();
+      searchInput?.removeEventListener('focus', loadSearchable);
+      searchInput?.removeEventListener('input', loadSearchable);
       searchInput?.removeEventListener('input', onSearch);
       root.querySelector('[data-search-results]')?.removeEventListener('click', onSearchResult);
       root.removeEventListener('click', onSelectNearby);
@@ -1091,7 +1221,7 @@ export async function startApp({ root, deps, fetchImpl = globalThis.fetch, sourc
       for (const url of activeDownloadUrls) root.ownerDocument.defaultView.URL.revokeObjectURL(url);
       activeDownloadUrls.clear();
       housingView?.destroy();
-      analytics.destroy(); catalog.destroy(); permitView.destroy(); zones.destroy(); mapView.destroy(); shell.destroy();
+      analytics?.destroy(); catalog.destroy(); permitView.destroy(); zones.destroy(); mapView.destroy(); shell.destroy();
     },
   };
 }

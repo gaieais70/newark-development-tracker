@@ -31,7 +31,7 @@ export function mountCatalogOverlays(map, imports, store, makeViewModel, bundled
   if (!map.getSource('project-points')) map.addSource('project-points', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
   if (!map.getLayer('project-circles')) map.addLayer({
     id: 'project-circles', type: 'circle', source: 'project-points',
-    paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 3, 13, 7], 'circle-color': '#7c3aed', 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 1 },
+    paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 3, 13, 7], 'circle-color': '#8064ad', 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 1 },
   });
   if (!map.getSource('vacancy-sites')) map.addSource('vacancy-sites', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
 

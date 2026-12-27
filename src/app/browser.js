@@ -1,9 +1,9 @@
-import '@fontsource-variable/inter';
+import '@fontsource-variable/public-sans';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import '../styles/layout.css';
 import '../styles/controls.css';
 import '../styles/desk.css';
-import '../styles/theme.css';
+import '../styles/records.css';
 import '../styles/policy.css';
 import * as data from '../core/data/index.js';
 import { initialState } from './store.js';
@@ -48,4 +48,5 @@ void startApp({
     loadRegional, loadPolicy, mountDesk, lookupSite, nearbyLots, nearbySales, findLots,
     loadOfficialMunicipalities: data.loadOfficialMunicipalities,
     createMapView, mountZones, mountPermits, mountCatalog, mountAnalytics, mountHousingSites, createIsometricView },
+  deferSources: true,
 });
