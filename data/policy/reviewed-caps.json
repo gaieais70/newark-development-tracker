@@ -1,0 +1,221 @@
+{
+ "note": "Short form of the yearly limit for a tenant who stays, read by hand from the state survey text. max_pct is the highest routine yearly increase in percent; null means the rule follows inflation with no stated ceiling. text_sha is the first 12 characters of the SHA-256 of the survey text, so a changed survey row must be read again.",
+ "caps": {
+  "3401351000": {
+   "town": "Newark, Essex",
+   "summary": "CPI, up to 4%",
+   "max_pct": 4,
+   "text_sha": "10eb2072937f"
+  },
+  "3401736000": {
+   "town": "Jersey City, Hudson",
+   "summary": "CPI, up to 4%",
+   "max_pct": 4,
+   "text_sha": "839a33f366e7"
+  },
+  "3403157000": {
+   "town": "Paterson, Passaic",
+   "summary": "5%; 3.5% for seniors and disabled tenants",
+   "max_pct": 5,
+   "text_sha": "7db8e16fba5f"
+  },
+  "3403921000": {
+   "town": "Elizabeth, Union",
+   "summary": "3%",
+   "max_pct": 3,
+   "text_sha": "f0e8dedca1c8"
+  },
+  "3402320230": {
+   "town": "Edison, Middlesex",
+   "summary": "5%",
+   "max_pct": 5,
+   "text_sha": "c4fda079771f"
+  },
+  "3402382000": {
+   "town": "Woodbridge, Middlesex",
+   "summary": "5%",
+   "max_pct": 5,
+   "text_sha": "1f9906fe1c3b"
+  },
+  "3403113690": {
+   "town": "Clifton, Passaic",
+   "summary": "3%; 2% if the tenant pays for heat",
+   "max_pct": 3,
+   "text_sha": "6714534a8bb9"
+  },
+  "3401703580": {
+   "town": "Bayonne, Hudson",
+   "summary": "CPI, up to 5.5%",
+   "max_pct": 5.5,
+   "text_sha": "8a564f1f76cd"
+  },
+  "3403156550": {
+   "town": "Passaic, Passaic",
+   "summary": "CPI, up to 6%",
+   "max_pct": 6,
+   "text_sha": "bab5df736670"
+  },
+  "3401319390": {
+   "town": "East Orange, Essex",
+   "summary": "4%; new tenant 5% or CPI, whichever is less",
+   "max_pct": 4,
+   "text_sha": "4287cf13ebbe"
+  },
+  "3401774630": {
+   "town": "Union City, Hudson",
+   "summary": "CPI, up to 3%",
+   "max_pct": 3,
+   "text_sha": "c5ee34be5e0c"
+  },
+  "3402354705": {
+   "town": "Old Bridge, Middlesex",
+   "summary": "CPI, up to 3%",
+   "max_pct": 3,
+   "text_sha": "e4f9cf19c67f"
+  },
+  "3401752470": {
+   "town": "North Bergen, Hudson",
+   "summary": "CPI, up to 2.5%",
+   "max_pct": 2.5,
+   "text_sha": "4d04d50d6dda"
+  },
+  "3401334450": {
+   "town": "Irvington, Essex",
+   "summary": "4%; 3% if the tenant pays for heat; 2% for seniors",
+   "max_pct": 4,
+   "text_sha": "b69e7b29ad59"
+  },
+  "3402359010": {
+   "town": "Piscataway, Middlesex",
+   "summary": "CPI, up to 6%",
+   "max_pct": 6,
+   "text_sha": "3d6f527f14b3"
+  },
+  "3401732250": {
+   "town": "Hoboken, Hudson",
+   "summary": "CPI, up to 5%",
+   "max_pct": 5,
+   "text_sha": "8a053b0f70cc"
+  },
+  "3403974480": {
+   "town": "Union, Union",
+   "summary": "4%; 8% for some leases in complexes over 500 units",
+   "max_pct": 4,
+   "text_sha": "92c585b98d56"
+  },
+  "3402358200": {
+   "town": "Perth Amboy, Middlesex",
+   "summary": "3%; 2.5% if the tenant pays for water",
+   "max_pct": 3,
+   "text_sha": "b7888cd9e657"
+  },
+  "3402351210": {
+   "town": "New Brunswick, Middlesex",
+   "summary": "CPI, at least 2.5% and up to 5.5%",
+   "max_pct": 5.5,
+   "text_sha": "c025e9fadee0"
+  },
+  "3403177840": {
+   "town": "Wayne, Passaic",
+   "summary": "CPI, no stated ceiling",
+   "max_pct": null,
+   "text_sha": "fa4ae9edbfe9"
+  },
+  "3402533300": {
+   "town": "Howell, Monmouth",
+   "summary": "5%, mobile homes only",
+   "max_pct": 5,
+   "text_sha": "4672c200f333"
+  },
+  "3402544070": {
+   "town": "Marlboro, Monmouth",
+   "summary": "CPI, up to 5%, mobile homes only",
+   "max_pct": 5,
+   "text_sha": "99e700e91002"
+  },
+  "3401306260": {
+   "town": "Bloomfield, Essex",
+   "summary": "3% or CPI, whichever is more, up to 5%",
+   "max_pct": 5,
+   "text_sha": "4222caebf667"
+  },
+  "3401779610": {
+   "town": "West New York, Hudson",
+   "summary": "CPI, up to 5%",
+   "max_pct": 5,
+   "text_sha": "cda8e9d07bf9"
+  },
+  "3402319000": {
+   "town": "East Brunswick, Middlesex",
+   "summary": "CPI, no stated ceiling",
+   "max_pct": null,
+   "text_sha": "57ba03d6b5ae"
+  },
+  "3401379800": {
+   "town": "West Orange, Essex",
+   "summary": "3%; 2% if the tenant pays for heat",
+   "max_pct": 3,
+   "text_sha": "7c6bd2aaf314"
+  },
+  "3402368790": {
+   "town": "South Brunswick, Middlesex",
+   "summary": "Five-year CPI formula, no stated ceiling",
+   "max_pct": null,
+   "text_sha": "768fcaff407c"
+  },
+  "3400328680": {
+   "town": "Hackensack, Bergen",
+   "summary": "5%; 4.5% if the tenant pays; 1 point less for seniors",
+   "max_pct": 5,
+   "text_sha": "1e5a2109eb50"
+  },
+  "3402365790": {
+   "town": "Sayreville, Middlesex",
+   "summary": "CPI, at least 2% and up to 5%",
+   "max_pct": 5,
+   "text_sha": "e50ea1000506"
+  },
+  "3402352560": {
+   "town": "North Brunswick, Middlesex",
+   "summary": "CPI, no stated ceiling; 80% of CPI if the tenant heats",
+   "max_pct": null,
+   "text_sha": "fc41a2f6f45f"
+  },
+  "3403940350": {
+   "town": "Linden, Union",
+   "summary": "CPI, up to 5%",
+   "max_pct": 5,
+   "text_sha": "f27449c6c9c2"
+  },
+  "3400372360": {
+   "town": "Teaneck, Bergen",
+   "summary": "CPI, no stated ceiling",
+   "max_pct": null,
+   "text_sha": "fb188e153e8b"
+  },
+  "3401347500": {
+   "town": "Montclair, Essex",
+   "summary": "4%; 2.5% for seniors",
+   "max_pct": 4,
+   "text_sha": "fbc42b7120eb"
+  },
+  "3400324420": {
+   "town": "Fort Lee, Bergen",
+   "summary": "5%; formula for seniors and disabled tenants",
+   "max_pct": 5,
+   "text_sha": "9208fa36b80c"
+  },
+  "3401728650": {
+   "town": "Guttenberg, Hudson",
+   "summary": "3.5%; 3% if the tenant pays utilities",
+   "max_pct": 3.5,
+   "text_sha": "f805ff408cf0"
+  },
+  "3401777930": {
+   "town": "Weehawken, Hudson",
+   "summary": "4%",
+   "max_pct": 4,
+   "text_sha": "461a6b36b3af"
+  }
+ }
+}

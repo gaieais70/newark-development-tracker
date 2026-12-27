@@ -5,6 +5,7 @@ import municipalAcsManifest from '../../../data/manifests/municipal-acs-source.j
 import verifiedManifest from '../../../data/manifests/verified-catalogs-source.json' with { type: 'json' };
 import permitsManifest from '../../../data/manifests/permits-source.json' with { type: 'json' };
 import regionalManifest from '../../../data/manifests/regional-source.json' with { type: 'json' };
+import policyManifest from '../../../data/manifests/policy-source.json' with { type: 'json' };
 
 const RUNTIME_STATUSES = new Set(['loaded', 'not-yet-loaded', 'loading', 'unavailable']);
 const SUMMARY_STATUSES = ['loaded', 'not-yet-loaded', 'loading', 'unavailable', 'not-supplied', 'imported-this-session'];
@@ -250,15 +251,15 @@ function verifiedCatalogRows(outcomes) {
   });
 }
 
-// Listed only when the app is configured to load the regional files.
-function regionalRows(outcomes) {
-  const outcome = outcomes?.regional;
+// Listed only when the app is configured to load the files.
+function manifestRows(outcomes, group, manifest) {
+  const outcome = outcomes?.[group];
   if (!outcome) return [];
-  const status = runtimeStatus(outcomes, 'regional');
-  return Object.entries(regionalManifest.files).map(([key, entry]) => ({
-    key: `regional-${key}`, label: entry.label, status, count: status === 'loaded' ? safeCount(outcome.counts?.[key]) : null,
-    scope: entry.scope, publisher: entry.publisher, vintage: entry.vintage, retrievedOn: safeDate(regionalManifest.captured_on),
-    integrityCapturedOn: safeDate(regionalManifest.captured_on), sha256: entry.sha256, sourceUrl: safeSourceUrl(entry.source_url),
+  const status = runtimeStatus(outcomes, group);
+  return Object.entries(manifest.files).map(([key, entry]) => ({
+    key: `${group}-${key}`, label: entry.label, status, count: status === 'loaded' ? safeCount(outcome.counts?.[key]) : null,
+    scope: entry.scope, publisher: entry.publisher, vintage: entry.vintage, retrievedOn: safeDate(manifest.captured_on),
+    integrityCapturedOn: safeDate(manifest.captured_on), sha256: entry.sha256, sourceUrl: safeSourceUrl(entry.source_url),
     note: [entry.note, status === 'unavailable' ? outcome.note : null].filter(Boolean).join(' '),
   }));
 }
@@ -290,7 +291,7 @@ function catalogRows(imports) {
 
 export function buildSourceInventory({ outcomes = {}, imports = {} } = {}) {
   const rows = [...rawRows(outcomes), officialRow(outcomes), housingSiteRow(outcomes), municipalAcsRow(outcomes),
-    ...verifiedCatalogRows(outcomes), ...regionalRows(outcomes), ...catalogRows(imports)];
+    ...verifiedCatalogRows(outcomes), ...manifestRows(outcomes, 'regional', regionalManifest), ...manifestRows(outcomes, 'policy', policyManifest), ...catalogRows(imports)];
   const byStatus = Object.fromEntries(SUMMARY_STATUSES.map((status) => [status, 0]));
   for (const row of rows) byStatus[row.status] += 1;
   const issueCount = Object.keys(outcomes ?? {}).reduce((total, key) => total + (safeCount(outcomes[key]?.issueCount) ?? 0), 0);

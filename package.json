@@ -17,6 +17,7 @@
     "fetch:abatements": "node scripts/fetch-abatement-ordinances.mjs",
     "build:catalogs": "node scripts/build-verified-catalogs.mjs",
     "fetch:permits": "node scripts/fetch-permits.mjs",
+    "fetch:policy": "node scripts/fetch-policy-data.mjs",
     "check:sources": "node scripts/check-sources.mjs"
   },
   "dependencies": {

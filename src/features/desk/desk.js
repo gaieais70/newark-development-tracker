@@ -16,19 +16,21 @@ import { createShortlist } from './shortlist.js';
 import { mountShortlist } from './shortlist-view.js';
 import { modelParam } from './site-link.js';
 import { PIPELINE_STATUSES } from './data.js';
+import { mountPolicy } from '../policy/policy-view.js';
 
 const LOT_ZOOM = 18; // a 25 ft lot is about 13 pixels wide here
 
-const TOOLS = [['screen', 'Screen a site'], ['find', 'Find sites'], ['shortlist', 'Shortlist'], ['feasibility', 'Feasibility'], ['municipalities', 'Compare towns'], ['pipeline', 'Pipeline']];
+const TOOLS = [['policy', 'Housing policy'], ['screen', 'Screen a site'], ['find', 'Find sites'], ['shortlist', 'Shortlist'], ['feasibility', 'Feasibility'], ['municipalities', 'Compare towns'], ['pipeline', 'Pipeline']];
 
 /**
  * `context()` returns the live { oz, uez, register } used by the screen; `selectRecord(id)` shows a record on the map;
  * `download(file)` saves an export; optional `lookup(point, options)` checks live lot records and constraints,
  * and `neighbours(point, options)` returns the outlines of the lots around it,
  * `sales(point, options)` returns recorded sales nearby, and `publishSite(points)` puts the site in the page address;
- * `find(filters, options)` searches lots, and `publishModel(text)` puts changed model inputs in the address.
+ * `find(filters, options)` searches lots, and `publishModel(text)` puts changed model inputs in the address;
+ * `loadPolicy()` reads the housing policy files, and `publishPolicy(view)` puts the open policy view in the address.
  */
-export function mountDesk({ root, toolsHost, workspace, map, regional, records, context, selectRecord, showMap, download, lookup = null, neighbours = null, sales = null, find = null, publishSite = null, publishModel = null }) {
+export function mountDesk({ root, toolsHost, workspace, map, regional, records, context, selectRecord, showMap, download, lookup = null, neighbours = null, sales = null, find = null, publishSite = null, publishModel = null, loadPolicy = null, publishPolicy = null }) {
   const document = root.ownerDocument;
   const window = document.defaultView;
   const layers = mountDeskLayers(map, regional, records);
@@ -126,7 +128,10 @@ export function mountDesk({ root, toolsHost, workspace, map, regional, records, 
   const shortlistView = mountShortlist(document, { shortlist, onDownload: (items) => save(shortlistCsv(items, stamp())),
     onOpen: (item) => { void restore(item.points, { model: item.model && { town: item.townId, values: item.model.values } }); } });
   const finder = find ? mountFind(document, { municipalities: regional.municipalities, search: find, show: (found) => layers.setFound(found.map((row) => row.point)), download, stamp }) : null;
+  const policyHost = el(document, 'div');
+  const policyView = mountPolicy(policyHost, { load: loadPolicy ?? (() => Promise.reject(new Error('not configured'))), download, publish: publishPolicy });
   const panels = {
+    policy: panel('policy', 'Housing policy', [policyHost]),
     find: panel('find', 'Find sites', finder?.nodes ?? [el(document, 'p', 'Site search is unavailable.')]),
     shortlist: panel('shortlist', 'Shortlist', [shortlistView.node]),
     screen: panel('screen', 'Site screen', []),
@@ -153,6 +158,7 @@ export function mountDesk({ root, toolsHost, workspace, map, regional, records, 
     if (picking === 'lots') stopAdding();
     for (const { node } of Object.values(panels)) node.hidden = true;
     for (const button of buttons.values()) button.setAttribute('aria-pressed', 'false');
+    if (root.dataset.deskPanel === 'policy') publishPolicy?.(null);
     delete root.dataset.deskPanel;
     if (restoreFocus) opener?.focus?.();
     opener = null;
@@ -165,6 +171,7 @@ export function mountDesk({ root, toolsHost, workspace, map, regional, records, 
     buttons.get(name).setAttribute('aria-pressed', 'true');
     if (name === 'feasibility') { form.update(); backButton.hidden = !site?.covered; }
     if (name === 'shortlist') shortlistView.draw();
+    if (name === 'policy') void policyView.open();
     showMap();
     panels[name].node.focus({ preventScroll: true });
   };
@@ -455,6 +462,8 @@ export function mountDesk({ root, toolsHost, workspace, map, regional, records, 
     /** True when a map click belongs to the desk rather than to a record underneath. */
     claimsClick: (event) => Boolean(picking) || Boolean(event?.point && foundAt(event.point)),
     applyModel,
+    /** Opens the policy panel at a linked view or town. */
+    openPolicy(target) { open('policy', buttons.get('policy')); return policyView.open(target); },
     screenAt, open, close, restore,
     /** Puts the site on screen back in the address after the browser's Back or Forward button changes it. */
     publishCurrent() { if (site?.covered) publish(); },

@@ -26,8 +26,8 @@ export function mountShell(root, store) {
   root.classList.add('tracker-shell');
   const sidebar = create(document, 'aside', null, { id: 'sidebar', 'aria-label': 'Map controls' });
   const header = create(document, 'header', null, { className: 'brand-block' });
-  header.append(create(document, 'h1', 'Newark Development Tracker'),
-    create(document, 'p', 'Site screening, feasibility, and project data for Newark and Hudson County, New Jersey.', { className: 'brand-summary' }));
+  header.append(create(document, 'h1', 'North Jersey Housing Tracker'),
+    create(document, 'p', 'Housing policy for the seven counties that draw the most New Yorkers, with site tools for Newark and Hudson County.', { className: 'brand-summary' }));
   const viewportControls = create(document, 'nav', null, { className: 'view-switch', 'aria-label': 'Workspace view' });
   const mapButton = create(document, 'button', 'Map', { type: 'button', 'data-renderer': 'map', 'aria-pressed': 'true' });
   const isoButton = create(document, 'button', 'Isometric', { type: 'button', 'data-renderer': 'isometric', 'aria-pressed': 'false' });

@@ -30,6 +30,7 @@ import { createAbatementProjectsCsv, createAbatementRegisterCsv, createAbatement
 import { recordPoint, siteContext } from '../features/site-context/context.js';
 import { appendSiteContext } from '../features/site-context/panel.js';
 import { pipelineRecords } from '../features/desk/data.js';
+import { POLICY_KEY, parsePolicyParam } from '../features/policy/policy-view.js';
 
 const SITE_CONTEXT_KINDS = new Set(['project', 'vacancy', 'pilot', 'pilot-agreement', 'housing_site', 'permit']);
 
@@ -165,6 +166,7 @@ export async function startApp({ root, deps, fetchImpl = globalThis.fetch, sourc
       : OPTIONAL_LOADERS[key] && typeof deps[OPTIONAL_LOADERS[key]] !== 'function' ? 'unavailable' : 'loading' }]));
   const regionalConfigured = typeof deps.loadRegional === 'function' && typeof deps.mountDesk === 'function';
   if (regionalConfigured) sourceOutcomes.regional = { status: 'loading' };
+  if (regionalConfigured && deps.loadPolicy) sourceOutcomes.policy = { status: 'not-yet-loaded' };
   const sourcePanel = mountSourcePanel(shell.sourcePanelHost);
   let sourceInventory = null;
   const renderSourcePanel = () => {
@@ -497,6 +499,23 @@ export async function startApp({ root, deps, fetchImpl = globalThis.fetch, sourc
         neighbours: deps.nearbyLots ? (point, options) => deps.nearbyLots(point, { ...options, fetchImpl }) : null,
         sales: deps.nearbySales ? (point, options) => deps.nearbySales(point, { ...options, fetchImpl }) : null,
         find: deps.findLots ? (filters, options) => deps.findLots(filters, { ...options, regional, fetchImpl }) : null,
+        loadPolicy: deps.loadPolicy ? async () => {
+          try {
+            const policy = await deps.loadPolicy({ fetchImpl });
+            updateSourceOutcome('policy', { status: 'loaded', note: '', counts: { municipalities: policy.towns.length, migration: policy.migration.counties.length, areas: policy.areas.features.length, actions: policy.actions.length } });
+            return policy;
+          } catch (error) {
+            updateSourceOutcome('policy', { status: 'unavailable', note: error?.message ?? 'The policy files could not be loaded.' });
+            throw error;
+          }
+        } : null,
+        publishPolicy: (target) => {
+          try {
+            const url = new URL(appWindow.location.href);
+            if (target) url.searchParams.set(POLICY_KEY, target); else url.searchParams.delete(POLICY_KEY);
+            if (url.href !== appWindow.location.href) appWindow.history.replaceState(appWindow.history.state, '', url);
+          } catch { /* The panel still works; only the link is missing. */ }
+        },
         publishModel: (text) => {
           try {
             const url = new URL(appWindow.location.href);
@@ -714,9 +733,11 @@ export async function startApp({ root, deps, fetchImpl = globalThis.fetch, sourc
   if (regional && !pendingViewBounds && store.getState().renderer === 'map') mapView.fitViewBounds?.(REGIONAL_VIEW, { restoreToken: 0 });
   fitPendingViewBounds();
   const linkedSite = parseSiteParam(initialParams.get(SITE_KEY));
+  const linkedPolicy = parsePolicyParam(initialParams.get(POLICY_KEY));
   const linkedModel = parseModelParam(initialParams.get(MODEL_KEY), defaultInputs(), validateInputs);
   if (linkedSite) void desk?.restore(linkedSite, { model: linkedModel });
   else if (linkedModel) desk?.applyModel(linkedModel);
+  if (linkedPolicy) void desk?.openPolicy(linkedPolicy);
 
   const onViewRestore = (parsed) => {
     desk?.publishCurrent?.();

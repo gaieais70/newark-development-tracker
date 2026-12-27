@@ -85,6 +85,22 @@ Five files in `public/data/regional/`, captured December 24, 2026; the rules in 
 
 To update a file, change it, then update its `bytes` and `sha256` in `regional-source.json` and `checked_on` in the file. `validateRegional` in `src/features/desk/data.js` rejects facts without a source, repeated ids, and projects outside the region.
 
+## Housing policy files
+
+Four files in `public/data/policy/`, captured December 27, 2026, cover all 219 municipalities in Hudson, Bergen, Essex, Middlesex, Union, Monmouth, and Passaic counties. Those seven receive the most people from New York State in the IRS 2023-2024 data. `npm run fetch:policy` rebuilds the first three; [`policy-source.json`](../data/manifests/policy-source.json) records every input URL with its size and SHA-256.
+
+| File | Contents | Source and limits |
+| --- | --- | --- |
+| `municipalities.json` | Rent limits | NJ Department of Community Affairs 2026 rent control survey. The survey text is quoted. Short limits for 36 towns were read by hand and are in `data/policy/reviewed-caps.json`; the script prints `REVIEW` when the survey text behind one changes. Board contacts are left out. The survey can be behind a newer ordinance. |
+| `municipalities.json` | Affordable housing obligations, 2025 to 2035 | NJ Department of Community Affairs Fourth Round calculation, October 2024. A court settlement or town resolution can set a different number. |
+| `municipalities.json` | Permitted homes, 2019 to November 2026 | US Census Bureau Building Permits Survey. The Census Bureau estimates towns that do not report. The app marks those years "est." and does not treat them as town counts. |
+| `municipalities.json` | Rent, income, tenure, and rent burden | US Census Bureau ACS 2020-2024 five-year estimates. Only median rent carries its 90% margin of error. |
+| `migration.json` | Moves between New York State and New Jersey counties | IRS Statistics of Income, 2019-2020 to 2023-2024. Counts people on tax returns. Small county pairs are withheld, so totals are minimums. No town detail exists. |
+| `areas.geojson` | Municipal outlines | NJ Office of GIS, simplified to about 130 m for a small map. |
+| `actions.json` | Laws, bills, and local votes | Compiled by hand from the sources on each entry, which are marked as official, law firm, press, or third party. Not a complete list. Dates calculated from a law's text say so. |
+
+After editing `actions.json`, run `npm run fetch:policy` to update its hash. If your network needs a proxy, set `NODE_USE_ENV_PROXY=1`.
+
 ## Live lot lookup
 
 `src/features/desk/live.js` queries these services from the browser when a site is screened. Nothing is stored. Checked December 24, 2026.

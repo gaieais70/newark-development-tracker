@@ -1,4 +1,5 @@
 import { filterPermits } from '../features/permits/filter.js';
+import { POLICY_KEY, parsePolicyParam } from '../features/policy/policy-view.js';
 import { defaultInputs, validateInputs } from '../features/desk/feasibility.js';
 import { MODEL_KEY, parseModelParam, parseSiteParam, SITE_KEY, siteParam } from '../features/desk/site-link.js';
 
@@ -179,6 +180,7 @@ export function serializeViewUrl(input, state, { defaults, availableYears = [] }
   const url = urlFrom(input);
   const sitePoints = parseSiteParam(url.searchParams.get(SITE_KEY));
   const model = url.searchParams.get(MODEL_KEY);
+  const policyView = parsePolicyParam(url.searchParams.get(POLICY_KEY));
   // Credentials are outside the shareable view contract and can contain secrets.
   url.username = '';
   url.password = '';
@@ -206,6 +208,7 @@ export function serializeViewUrl(input, state, { defaults, availableYears = [] }
   }
   if (sitePoints) params.set(SITE_KEY, siteParam(sitePoints));
   if (parseModelParam(model, defaultInputs(), validateInputs)) params.set(MODEL_KEY, model);
+  if (policyView) params.set(POLICY_KEY, policyView);
   url.search = params.toString();
   return { url: url.toString(), issues };
 }

@@ -1,0 +1,186 @@
+{
+  "captured_on": "2026-12-27",
+  "files": {
+    "municipalities": {
+      "file": "public/data/policy/municipalities.json",
+      "bytes": 221513,
+      "sha256": "9fb048ae4e1a18f7307de281b3a1db0528a1db2fcb223640f55467a8eb49abbf",
+      "label": "Housing policy by municipality",
+      "scope": "219 municipalities in Hudson, Bergen, Essex, Middlesex, Union, Monmouth, and Passaic counties.",
+      "publisher": "NJ Department of Community Affairs; US Census Bureau",
+      "vintage": "2026 rent control survey; October 2024 obligations; permits to November 2026; ACS 2020-2024",
+      "source_url": "https://www.nj.gov/dca/home/misc/Rent_Control_Survey.xlsx",
+      "note": "State survey text is quoted as published. Obligations are the state calculation; a court settlement can set a different number."
+    },
+    "migration": {
+      "file": "public/data/policy/migration.json",
+      "bytes": 8904,
+      "sha256": "b26a861a35b6b5c9c108799eb95bbeec1f408fc7a536371c6198347072b87efd",
+      "label": "Moves between New York State and New Jersey counties",
+      "scope": "People on tax returns that changed county between filing years.",
+      "publisher": "IRS Statistics of Income",
+      "vintage": "2023-2024",
+      "source_url": "https://www.irs.gov/statistics/soi-tax-stats-migration-data",
+      "note": "Small county pairs are withheld by the IRS, so each total is a floor."
+    },
+    "areas": {
+      "file": "public/data/policy/areas.geojson",
+      "bytes": 108157,
+      "sha256": "063dd7df5bebf1f54224e95a97492fee430c68bed16470451f17407870dd4674",
+      "label": "Municipal outlines for the policy map",
+      "scope": "Simplified for a small map. Not a legal boundary.",
+      "publisher": "NJ Office of GIS",
+      "vintage": "2025-04-10",
+      "source_url": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/NJ_Municipalities_3857/FeatureServer/0",
+      "note": "Simplified to about 130 m."
+    },
+    "actions": {
+      "file": "public/data/policy/actions.json",
+      "bytes": 16191,
+      "sha256": "6a1d1f424613ca88ee0fe891d95cbedbb3d1a91c0cc20df13a1f6d650869c80f",
+      "label": "Housing laws, bills, and local votes",
+      "scope": "Federal, state, and local actions reviewed by hand. Not a complete list.",
+      "publisher": "Compiled from the source named on each entry",
+      "vintage": null,
+      "source_url": null,
+      "note": "Status is as of the review date in the file."
+    }
+  },
+  "inputs": [
+    {
+      "url": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/NJ_Municipalities_3857/FeatureServer/0/query?where=COUNTY+IN+%28%27BERGEN%27%2C%27ESSEX%27%2C%27HUDSON%27%2C%27MIDDLESEX%27%2C%27MONMOUTH%27%2C%27PASSAIC%27%2C%27UNION%27%29&outFields=GNIS_NAME%2CCOUNTY%2CPOP2020%2CSQ_MILES%2CCENSUS2020&orderByFields=CENSUS2020&maxAllowableOffset=0.0012&geometryPrecision=4&outSR=4326&f=geojson",
+      "bytes": 131819,
+      "sha256": "4a7bec5dd30d8dcc3b7f3d6cd2aada880966c4d3795cc8746d7c8faf510bb44d"
+    },
+    {
+      "url": "https://www.irs.gov/pub/irs-soi/countyinflow1920.csv",
+      "bytes": 4448418,
+      "sha256": "a6c85b3fbd187f861862c40b25508371e585e33ab4ab25768b9176c29defd53c"
+    },
+    {
+      "url": "https://www.irs.gov/pub/irs-soi/countyinflow2021.csv",
+      "bytes": 4442060,
+      "sha256": "37bfbf656cbbb953bb6cdaeea480ced653849456d49313c141b096b2e6aed495"
+    },
+    {
+      "url": "https://www.irs.gov/pub/irs-soi/countyinflow2122.csv",
+      "bytes": 4482703,
+      "sha256": "9c0778ed91553866820301bf1b9352c135c21cb27c2a73db0caac60502383f92"
+    },
+    {
+      "url": "https://www.irs.gov/pub/irs-soi/countyinflow2223.csv",
+      "bytes": 4571970,
+      "sha256": "813ba2ef550c6a598a5121ccf98edcc79f61f1af69eb495bf44cd830b1586745"
+    },
+    {
+      "url": "https://www.irs.gov/pub/irs-soi/countyinflow2324.csv",
+      "bytes": 4506475,
+      "sha256": "6b92738f43c96fe8c773486d0afb4dcb744e3e78456d499fc7bc7dea17c10b1b"
+    },
+    {
+      "url": "https://www.irs.gov/pub/irs-soi/countyoutflow1920.csv",
+      "bytes": 4429398,
+      "sha256": "79724ba660a3c64ebe3e98c0de54124bf77cf600d7cc85f8f4200470f7386a3f"
+    },
+    {
+      "url": "https://www.irs.gov/pub/irs-soi/countyoutflow2021.csv",
+      "bytes": 4414697,
+      "sha256": "ff4fb70dc4f4dee63ef0b2587c8df76c7bf75aa9cd8c3c29cd9297862dc79914"
+    },
+    {
+      "url": "https://www.irs.gov/pub/irs-soi/countyoutflow2122.csv",
+      "bytes": 4468798,
+      "sha256": "51b988a3b170e37a45f1598bfbe18e136ef3236dcda7227b458e6714cf0535e4"
+    },
+    {
+      "url": "https://www.irs.gov/pub/irs-soi/countyoutflow2223.csv",
+      "bytes": 4584439,
+      "sha256": "364dba518f0db092515ccde03dda987815f6e54bcc8859640001e9185d4c106e"
+    },
+    {
+      "url": "https://www.irs.gov/pub/irs-soi/countyoutflow2324.csv",
+      "bytes": 4520578,
+      "sha256": "1c9b2addef8c29b1b475dfdba8c7311448c9d52ffba73e4954f8c06f1b0b909e"
+    },
+    {
+      "url": "https://www.nj.gov/dca/dlps/pdf/FourthRoundCalculation_Workbook.xlsx",
+      "bytes": 35464111,
+      "sha256": "9a09462588b459d7c98079c451288d6f4ca86d619eee72be9fe7d4562ea7daa7"
+    },
+    {
+      "url": "https://www.nj.gov/dca/home/misc/Rent_Control_Survey.xlsx",
+      "bytes": 374121,
+      "sha256": "dccc017607d4440ca773d63504158655a38eec9203c3b7a7056bd93312c4ffe2"
+    },
+    {
+      "url": "https://www2.census.gov/econ/bps/Place/Northeast%20Region/ne2019a.txt",
+      "bytes": 845081,
+      "sha256": "474392792fc9f1ac2dd2bb76d31840391ddbbe6b2c5547212675f651f1d300f8"
+    },
+    {
+      "url": "https://www2.census.gov/econ/bps/Place/Northeast%20Region/ne2020a.txt",
+      "bytes": 844772,
+      "sha256": "4f53ac229eb89542df28f6f4df0ad49468b757b1f7ab99495a421c1cbc9ea818"
+    },
+    {
+      "url": "https://www2.census.gov/econ/bps/Place/Northeast%20Region/ne2021a.txt",
+      "bytes": 848063,
+      "sha256": "16d75cc7fc49b17a6e46f18e5419f70f76c6a0dedf344e263f1d686e2c6f4937"
+    },
+    {
+      "url": "https://www2.census.gov/econ/bps/Place/Northeast%20Region/ne2022a.txt",
+      "bytes": 850359,
+      "sha256": "fd363296c7b756e8c5a5b3c67f7e90fefff2a9b38210625ee5a986d7288515e9"
+    },
+    {
+      "url": "https://www2.census.gov/econ/bps/Place/Northeast%20Region/ne2023a.txt",
+      "bytes": 846858,
+      "sha256": "e5f34b2197ed420ab4de83c14b657a2406f7bf48286a5714f8130cb2e2423314"
+    },
+    {
+      "url": "https://www2.census.gov/econ/bps/Place/Northeast%20Region/ne2024a.txt",
+      "bytes": 847210,
+      "sha256": "51d71f93324975bc337422ad5d3c3b9860ccb3411ca1dafbe9f731de00f64cc0"
+    },
+    {
+      "url": "https://www2.census.gov/econ/bps/Place/Northeast%20Region/ne2025a.txt",
+      "bytes": 847668,
+      "sha256": "69d27190a552942370ef317a67918da3eae3c8d23ec8200229296f76434f4875"
+    },
+    {
+      "url": "https://www2.census.gov/econ/bps/Place/Northeast%20Region/ne2611y.txt",
+      "bytes": 842491,
+      "sha256": "9264301fce3cdaed455340ff20a2baa3cfd1f7cdaf14196a12c90be47c685cad"
+    },
+    {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat",
+      "bytes": 18313708,
+      "sha256": "38d1a992bb058d184009b10b9b34987279aee575e4323165cfb5706c69b6ca90"
+    },
+    {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013.dat",
+      "bytes": 17917916,
+      "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229"
+    },
+    {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25003.dat",
+      "bytes": 26901770,
+      "sha256": "68e963e1ed60fcf6b0658579cefc6498b7a9eb780b9f3e87fd1b9775c4d4ac6c"
+    },
+    {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25064.dat",
+      "bytes": 17272062,
+      "sha256": "b36e6dc1fcef36b8b307d31b37517b64c80d8b9c70d48c9b1894242860f42eb0"
+    },
+    {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25070.dat",
+      "bytes": 46466758,
+      "sha256": "862ccc17d913305d11e6f802ce4518d76b30585ea0b05b251cd8cf21f8661386"
+    },
+    {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25077.dat",
+      "bytes": 18496426,
+      "sha256": "89eb2153764a2330b23959d8bbc29b3a8f3016f087b990f2a8ea0d5096d9a816"
+    }
+  ]
+}

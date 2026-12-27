@@ -11,6 +11,7 @@ import { AFFORDABILITY_ASSET, AFFORDABILITY_TITLES, composeAffordability } from 
 import { privacyIssues } from './lib/privacy.mjs';
 import { PERMIT_ASSET, PERMIT_FIELDS, PERMIT_MANIFEST, describePermits } from './fetch-permits.mjs';
 import { validateRegional } from '../src/features/desk/data.js';
+import { validatePolicy } from '../src/features/policy/data.js';
 
 const root = process.cwd();
 
@@ -175,14 +176,21 @@ console.log(`OK permits: ${permits.length}; dates ${permitsManifest.permit_date_
 console.log(`Rent observations: ${rent.length}; months ${rentDates[0].slice(0, 7)}..${rentDates.at(-1).slice(0, 7)}`);
 console.log(`Tracts: ${tractFeatures.length} supplied Essex polygons; ${censusKeys.size} census tract keys; unmatched ${unmatched.join(', ')}`);
 
-const regionalManifest = JSON.parse(await readFile(resolve(root, 'data/manifests/regional-source.json'), 'utf8'));
-const regionalRaw = {};
-for (const [key, entry] of Object.entries(regionalManifest.files)) {
-  const bytes = await readFile(resolve(root, entry.file));
-  assert.equal(bytes.length, entry.bytes, `${entry.file} byte length differs from its manifest`);
-  assert.equal(createHash('sha256').update(bytes).digest('hex'), entry.sha256, `${entry.file} SHA-256 differs from its manifest`);
-  regionalRaw[key] = JSON.parse(bytes.toString('utf8'));
+async function readManifest(name) {
+  const manifest = JSON.parse(await readFile(resolve(root, `data/manifests/${name}`), 'utf8'));
+  const raw = {};
+  for (const [key, entry] of Object.entries(manifest.files)) {
+    const bytes = await readFile(resolve(root, entry.file));
+    assert.equal(bytes.length, entry.bytes, `${entry.file} byte length differs from its manifest`);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), entry.sha256, `${entry.file} SHA-256 differs from its manifest`);
+    raw[key] = JSON.parse(bytes.toString('utf8'));
+  }
+  return raw;
 }
-const regional = validateRegional(regionalRaw);
+const regional = validateRegional(await readManifest('regional-source.json'));
 assert.equal(regional.municipalities.length, 13, 'regional coverage must be Newark and the 12 Hudson County municipalities');
 console.log(`OK regional files: ${regional.municipalities.length} municipalities, ${regional.stations.length} stations, ${regional.pipeline.length} pipeline projects`);
+
+const policy = validatePolicy(await readManifest('policy-source.json'));
+assert.equal(policy.towns.length, 219, 'policy coverage must be every municipality in the seven counties');
+console.log(`OK policy files: ${policy.towns.length} municipalities, ${policy.actions.length} laws, bills, and votes reviewed ${policy.reviewedOn}`);

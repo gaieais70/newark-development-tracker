@@ -1,0 +1,463 @@
+{
+ "reviewed_on": "2026-12-27",
+ "note": "Compiled from the linked sources, most of them read through a page reader rather than in full. Not a complete list. Confirm status before relying on it.",
+ "actions": [
+  {
+   "id": "us-road-act",
+   "level": "federal",
+   "status": "enacted",
+   "topics": [
+    "investor_limits"
+   ],
+   "title": "21st Century ROAD to Housing Act: limit on large single-family investors",
+   "effect": "A for-profit investor with control of 350 or more single-family homes may not buy more of them. A single-family home here is a building with one or two units, so larger apartment buildings are outside the definition. Build-to-rent, renovate-to-rent, and purchases from other large investors are among the exceptions. Homes already owned do not have to be sold. Penalty: up to $1 million or three times the price per violation, whichever is greater.",
+   "date": "2026-07-11",
+   "effective": "2027-01-07",
+   "towns": [],
+   "sources": [
+    {
+     "name": "Mayer Brown",
+     "url": "https://www.mayerbrown.com/en/insights/publications/2026/07/housing-legislation-imposing-limitations-on-large-institutional-investors-from-purchasing-single-family-homes-becomes-law",
+     "basis": "legal"
+    },
+    {
+     "name": "Goodwin",
+     "url": "https://www.goodwinlaw.com/en/insights/publications/2026/07/alerts-realestate-21st-century-road-to-housing-act-impact-institutional-investment-sfr-rental-market",
+     "basis": "legal"
+    }
+   ],
+   "effective_basis": "180 days after enactment, as stated by Goodwin"
+  },
+  {
+   "id": "us-oz-2027",
+   "level": "federal",
+   "status": "enacted",
+   "topics": [
+    "incentives"
+   ],
+   "title": "New Opportunity Zone map",
+   "effect": "The new list of zones takes effect for ten years. The Screen a site tool shows the new tracts in Newark and Hudson County.",
+   "date": "2026-11-05",
+   "effective": "2027-01-01",
+   "towns": [],
+   "sources": [
+    {
+     "name": "US Treasury, CDFI Fund",
+     "url": "https://www.cdfifund.gov/system/files/2026-11/final_oz2_designations.xlsx",
+     "basis": "official"
+    }
+   ]
+  },
+  {
+   "id": "nj-fourth-round",
+   "level": "state",
+   "status": "in_force",
+   "topics": [
+    "affordable_obligation"
+   ],
+   "title": "Fourth Round affordable housing obligations, 2025 to 2035",
+   "effect": "Each town must plan for its share of affordable homes. Qualified urban aid towns have no new-construction share, but still have a rehabilitation share. The town table shows the state calculation, which a town or a court settlement can replace.",
+   "date": "2024-10-18",
+   "effective": null,
+   "towns": [],
+   "sources": [
+    {
+     "name": "NJ Department of Community Affairs",
+     "url": "https://www.nj.gov/dca/dlps/4th_Round_Numbers.shtml",
+     "basis": "official"
+    }
+   ]
+  },
+  {
+   "id": "nj-new-building-exemption",
+   "level": "state",
+   "status": "in_force",
+   "topics": [
+    "rent_control"
+   ],
+   "title": "New apartment buildings are exempt from local rent control",
+   "effect": "State law keeps local rent control off homes finished after June 25, 1987 for 30 years after construction. The first buildings in this group are now reaching the end of that period.",
+   "date": null,
+   "effective": null,
+   "towns": [],
+   "sources": [
+    {
+     "name": "NJ Department of Community Affairs, 2026 Rent Control Survey",
+     "url": "https://www.nj.gov/dca/home/misc/Rent_Control_Survey.xlsx",
+     "basis": "official"
+    }
+   ],
+   "caution": "The statute text cited elsewhere in this app gives the shorter of the first mortgage term or 30 years, and requires a filing before occupancy."
+  },
+  {
+   "id": "nj-c43",
+   "level": "state",
+   "status": "enacted",
+   "topics": [
+    "rent_setting"
+   ],
+   "title": "FAIR Act: ban on shared rent-setting software (P.L. 2026, c.43)",
+   "effect": "Makes it an antitrust violation for landlords to use or pay for a service that coordinates rents. The Attorney General enforces it. Towns may not pass conflicting ordinances.",
+   "date": "2026-07-20",
+   "effective": "2027-07-01",
+   "towns": [],
+   "sources": [
+    {
+     "name": "NJ Legislature, law text",
+     "url": "https://pub.njleg.gov/Bills/2026/AL26/43_.HTM",
+     "basis": "official"
+    },
+    {
+     "name": "NJ League of Municipalities",
+     "url": "https://njlm.org/1247/Affordable-Housing-News-Flash",
+     "basis": "third-party"
+    }
+   ],
+   "effective_basis": "first day of the twelfth month after enactment, as stated by the League of Municipalities"
+  },
+  {
+   "id": "nj-c78",
+   "level": "state",
+   "status": "enacted",
+   "topics": [
+    "zoning_reform",
+    "incentives"
+   ],
+   "title": "State funding preference for towns that allow more housing (P.L. 2026, c.78)",
+   "effect": "Towns that adopt listed measures get preference for competitive state grants, may get preference for transportation aid, and their school projects may get up to 10 percent more state support. Measures include accessory units, two- and three-unit homes in single-family zones, lower parking and lot-size minimums, and denser housing near transit. The state will publish a three-tier list of qualifying towns each quarter. Nothing is mandatory.",
+   "date": "2026-08-27",
+   "effective": "2027-05-01",
+   "towns": [],
+   "sources": [
+    {
+     "name": "NJ Legislature, law text",
+     "url": "https://pub.njleg.gov/Bills/2026/AL26/78_.HTM",
+     "basis": "official"
+    }
+   ],
+   "effective_basis": "calculated from the law: first day of the ninth month after enactment"
+  },
+  {
+   "id": "nj-transfer-fee",
+   "level": "state",
+   "status": "in_force",
+   "topics": [
+    "transaction_tax"
+   ],
+   "title": "Higher transfer fee on sales over $2 million, paid by the seller",
+   "effect": "The fee is 1% of the price from $1 million to $2 million and rises in steps to 3.5% above $3.5 million. It covers homes of one to four units, cooperative units, and commercial property. The state says apartment and industrial buildings are outside the commercial class it covers. A matching tax applies when control of a company that owns commercial property is sold.",
+   "date": "2025-06-30",
+   "effective": "2025-07-10",
+   "towns": [],
+   "sources": [
+    {
+     "name": "NJ Division of Taxation, general information",
+     "url": "https://www.nj.gov/treasury/taxation/pdf/other_forms/graduated-percent-fee-exemptions.pdf",
+     "basis": "official"
+    },
+    {
+     "name": "NJ Division of Taxation, July 2, 2025 notice",
+     "url": "https://www.nj.gov/treasury/taxation/pdf/lpt/GraduatedPercentFeeNotice.pdf",
+     "basis": "official"
+    }
+   ],
+   "caution": "Mixed-use buildings can be classed as commercial. Check the class on the tax list."
+  },
+  {
+   "id": "nj-uhac",
+   "level": "state",
+   "status": "in_force",
+   "topics": [
+    "affordable_obligation"
+   ],
+   "title": "Revised rules for income-restricted homes (UHAC)",
+   "effect": "The state changed controls on affordable rentals and sales, marketing, and occupancy preferences. Towns with Fourth Round ordinances were told to check them against the new rules.",
+   "date": "2026-01-07",
+   "effective": "2025-12-15",
+   "towns": [],
+   "sources": [
+    {
+     "name": "NJ League of Municipalities",
+     "url": "https://njlm.org/1247/Affordable-Housing-News-Flash",
+     "basis": "third-party"
+    }
+   ]
+  },
+  {
+   "id": "nj-s1786",
+   "level": "state",
+   "status": "pending",
+   "topics": [
+    "zoning_reform"
+   ],
+   "title": "S1786 / A3488: accessory dwelling units allowed statewide",
+   "effect": "Towns with fewer than 9,000 people per square mile could not block a qualifying accessory unit on a one- or two-family lot. A Senate committee approved it 3-2 on June 1, 2026 and sent it to the Budget and Appropriations Committee.",
+   "date": "2026-06-01",
+   "effective": null,
+   "towns": [],
+   "sources": [
+    {
+     "name": "LegiScan",
+     "url": "https://legiscan.com/NJ/bill/S1786/2026",
+     "basis": "third-party"
+    }
+   ]
+  },
+  {
+   "id": "nj-s1836",
+   "level": "state",
+   "status": "pending",
+   "topics": [
+    "zoning_reform"
+   ],
+   "title": "S1836: affordable housing on religious and nonprofit land",
+   "effect": "Would let these owners convert property to housing with an affordable share, with $250 million in bonds. A Senate committee approved it 3-2 on June 1, 2026 and sent it to a second committee.",
+   "date": "2026-06-01",
+   "effective": null,
+   "towns": [],
+   "sources": [
+    {
+     "name": "LegiScan",
+     "url": "https://legiscan.com/NJ/bill/S1836/2026",
+     "basis": "third-party"
+    }
+   ]
+  },
+  {
+   "id": "nj-s452",
+   "level": "state",
+   "status": "pending",
+   "topics": [
+    "rent_control"
+   ],
+   "title": "S452 / A751: statewide cap on rent increases",
+   "effect": "Would limit yearly increases to 5% plus inflation, or 10%, whichever is lower. Buildings certified in the last 15 years would be exempt, and stricter local caps would stay. No action since introduction on January 13, 2026.",
+   "date": "2026-01-13",
+   "effective": null,
+   "towns": [],
+   "sources": [
+    {
+     "name": "NJ Legislature, S452 text",
+     "url": "https://pub.njleg.state.nj.us/Bills/2026/S0500/452_I1.HTM",
+     "basis": "official"
+    },
+    {
+     "name": "LegiScan",
+     "url": "https://legiscan.com/NJ/bill/S452/2026",
+     "basis": "third-party"
+    }
+   ],
+   "caution": "As introduced it would reach back to increases since September 1, 2024 (S452) or February 1, 2022 (A751)."
+  },
+  {
+   "id": "nj-a4524",
+   "level": "state",
+   "status": "pending",
+   "topics": [
+    "investor_limits"
+   ],
+   "title": "A4524: limits and a yearly tax on investor-owned single-family homes",
+   "effect": "Would bar investors with more than 20 homes from buying in the first 45 days on the market and tax each home $2,000 to $25,000 a year. In the Assembly Housing Committee since March 9, 2026.",
+   "date": "2026-03-09",
+   "effective": null,
+   "towns": [],
+   "sources": [
+    {
+     "name": "NJ Legislature, bill text",
+     "url": "https://pub.njleg.gov/Bills/2026/A5000/4524_I1.HTM",
+     "basis": "official"
+    },
+    {
+     "name": "LegiScan",
+     "url": "https://legiscan.com/NJ/bill/A4524/2026",
+     "basis": "third-party"
+    }
+   ]
+  },
+  {
+   "id": "nj-a5143",
+   "level": "state",
+   "status": "pending",
+   "topics": [
+    "investor_limits"
+   ],
+   "title": "A5143: 75-day waiting period for investors buying single-family homes",
+   "effect": "Would bar investors with more than 20 homes from bidding in the first 75 days on the market, with a forced sale for violations. Introduced May 28, 2026. S3942, introduced March 12, 2026, has a similar aim.",
+   "date": "2026-05-28",
+   "effective": null,
+   "towns": [],
+   "sources": [
+    {
+     "name": "NJ Legislature, bill text",
+     "url": "https://pub.njleg.gov/Bills/2026/A5500/5143_I1.HTM",
+     "basis": "official"
+    }
+   ]
+  },
+  {
+   "id": "newark-iz-2026",
+   "level": "local",
+   "status": "pending",
+   "topics": [
+    "inclusionary"
+   ],
+   "title": "Newark: rewrite of the affordable set-aside",
+   "effect": "The Central Planning Board approved changes on November 23, 2026. Projects of 15 or more units could choose 20% affordable, or 30% to 50% aimed mostly at higher incomes, with larger density bonuses. Income limits would use the city median ($58,490) in place of the regional figure (about $138,000). The council must still vote.",
+   "date": "2026-11-23",
+   "effective": null,
+   "towns": [
+    "3401351000"
+   ],
+   "sources": [
+    {
+     "name": "Souder Law Group",
+     "url": "https://www.souderlawgroup.com/post/client-advisory-newark-s-revised-inclusionary-zoning-proposal",
+     "basis": "legal"
+    },
+    {
+     "name": "Memesita",
+     "url": "https://www.memesita.com/newark-planning-board-approves-inclusionary-zoning-amendments-with-local-income-benchmark-density-bonuses/",
+     "basis": "press"
+    },
+    {
+     "name": "The Week in TOD News",
+     "url": "https://www.njtod.org/news-dec-4-2026/",
+     "basis": "press"
+    }
+   ],
+   "caution": "No council vote was found as of December 27, 2026. Until one passes, the current 20% rule applies."
+  },
+  {
+   "id": "jersey-city-26-089",
+   "level": "local",
+   "status": "rejected",
+   "topics": [
+    "rent_control"
+   ],
+   "title": "Jersey City: end of the permanent rent control exemption in redevelopment areas",
+   "effect": "Ordinance 26-089 would have replaced the permanent exemption with the 30-year state period. It failed 2-5, with 2 abstentions, on November 12, 2026.",
+   "date": "2026-11-12",
+   "effective": null,
+   "towns": [
+    "3401736000"
+   ],
+   "sources": [
+    {
+     "name": "Hudson County View",
+     "url": "https://hudsoncountyview.com/jersey-city-council-rejects-proposal-to-expand-rent-control-to-luxury-housing/",
+     "basis": "press"
+    }
+   ]
+  },
+  {
+   "id": "elizabeth-20-cap",
+   "level": "local",
+   "status": "adopted",
+   "topics": [
+    "rent_control"
+   ],
+   "title": "Elizabeth: voters restored the $20 cap on rent increases",
+   "effect": "Increases on covered apartments are limited to 3% or $20 a month, whichever is less. The unofficial count was 8,814 to 4,003 on November 3, 2026. The rent control ordinance runs through December 31, 2027 unless the council renews it.",
+   "date": "2026-11-03",
+   "effective": null,
+   "towns": [
+    "3403921000"
+   ],
+   "sources": [
+    {
+     "name": "Yahoo News",
+     "url": "https://www.yahoo.com/news/politics/articles/jersey-voters-overrule-landlord-opposition-113003066.html",
+     "basis": "press"
+    },
+    {
+     "name": "Gothamist",
+     "url": "https://gothamist.com/news/20-rent-control-cap-coming-to-elizabeth-new-jersey",
+     "basis": "press"
+    }
+   ],
+   "caution": "The start date was not confirmed. Press reports say the cap applies in 2027.",
+   "rent_cap": {
+    "summary": "3% or $20 a month, whichever is less",
+    "max_pct": 3
+   }
+  },
+  {
+   "id": "passaic-3-cap",
+   "level": "local",
+   "status": "adopted",
+   "topics": [
+    "rent_control"
+   ],
+   "title": "Passaic: 3% cap and an end to resets between tenants",
+   "effect": "The council voted unanimously for a 3% yearly cap and ended vacancy decontrol, which had let landlords reset rents between tenants.",
+   "date": "2025-09-02",
+   "effective": "2025-09-22",
+   "towns": [
+    "3403156550"
+   ],
+   "sources": [
+    {
+     "name": "NJ Urban News",
+     "url": "https://njurbannews.com/2025/09/04/passaic-enacts-sweeping-rent-control-ordinance-capping-increases-at-3/",
+     "basis": "press"
+    }
+   ],
+   "caution": "The 2026 state survey still shows the older rule. Confirm with the city.",
+   "rent_cap": {
+    "summary": "3%",
+    "max_pct": 3
+   }
+  },
+  {
+   "id": "hackensack-fair-share",
+   "level": "local",
+   "status": "adopted",
+   "topics": [
+    "affordable_obligation"
+   ],
+   "title": "Hackensack: affordable housing code updated",
+   "effect": "The council updated Chapter 45A to match the amended Fair Housing Act and the revised state rules on March 3, 2026.",
+   "date": "2026-03-03",
+   "effective": null,
+   "towns": [
+    "3400328680"
+   ],
+   "sources": [
+    {
+     "name": "Citizen Portal",
+     "url": "https://citizenportal.ai/articles/7718713/New-Jersey/Bergen-County/Hackensack-City/Hackensack-council-adopts-ordinance-updating-affordable-housing-rules-approves-implementation-package",
+     "basis": "press"
+    }
+   ]
+  },
+  {
+   "id": "teaneck-15-2026",
+   "level": "local",
+   "status": "adopted",
+   "topics": [
+    "affordable_obligation"
+   ],
+   "title": "Teaneck: development rules changed for the Fourth Round",
+   "effect": "Ordinance 15-2026 amended the development regulations to meet Fourth Round obligations. It passed 7-0 on March 16, 2026.",
+   "date": "2026-03-16",
+   "effective": null,
+   "towns": [
+    "3400372360"
+   ],
+   "sources": [
+    {
+     "name": "Citizen Portal",
+     "url": "https://citizenportal.ai/articles/12601358/new-jersey/bergen-county/teaneck/teaneck-adopts-housing-code-amendment-tied-to-fourth-round-obligations",
+     "basis": "press"
+    }
+   ]
+  }
+ ],
+ "deadlines": [
+  {
+   "date": "2027-12-31",
+   "title": "Elizabeth rent control ordinance expires unless renewed",
+   "action": "elizabeth-20-cap"
+  }
+ ]
+}

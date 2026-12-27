@@ -4,6 +4,7 @@ import '../styles/layout.css';
 import '../styles/controls.css';
 import '../styles/desk.css';
 import '../styles/theme.css';
+import '../styles/policy.css';
 import * as data from '../core/data/index.js';
 import { initialState } from './store.js';
 import { startApp } from './main.js';
@@ -13,6 +14,7 @@ import { mountCatalog } from '../features/projects/catalog.js';
 import { mountAnalytics } from '../features/analytics/panel.js';
 import { mountHousingSites } from '../features/housing/map-layer.js';
 import { loadRegional } from '../features/desk/data.js';
+import { loadPolicy } from '../features/policy/data.js';
 import { mountDesk } from '../features/desk/desk.js';
 import { lookupSite, nearbyLots } from '../features/desk/live.js';
 import { findLots } from '../features/desk/find.js';
@@ -43,7 +45,7 @@ void startApp({
     loadHousingSites: data.loadHousingSites,
     loadMunicipalAcs: data.loadMunicipalAcs,
     loadVerifiedCatalogs: data.loadVerifiedCatalogs,
-    loadRegional, mountDesk, lookupSite, nearbyLots, nearbySales, findLots,
+    loadRegional, loadPolicy, mountDesk, lookupSite, nearbyLots, nearbySales, findLots,
     loadOfficialMunicipalities: data.loadOfficialMunicipalities,
     createMapView, mountZones, mountPermits, mountCatalog, mountAnalytics, mountHousingSites, createIsometricView },
 });
