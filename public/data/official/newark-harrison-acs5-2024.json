@@ -1,0 +1,50 @@
+{
+  "schema": "acs5-2024-cousub-v1",
+  "period": "2020-2024",
+  "releaseDate": "2026-01-29",
+  "geography": "county subdivision",
+  "rows": [
+    {
+      "geoId": "0600000US3401351000",
+      "name": "Newark city, Essex County, New Jersey",
+      "state": "34",
+      "county": "013",
+      "countySubdivision": "51000",
+      "metrics": {
+        "B01003": {
+          "estimate": 310178,
+          "moe": 77
+        },
+        "B19013": {
+          "estimate": 52060,
+          "moe": 1772
+        },
+        "B25064": {
+          "estimate": 1392,
+          "moe": 21
+        }
+      }
+    },
+    {
+      "geoId": "0600000US3401730210",
+      "name": "Harrison town, Hudson County, New Jersey",
+      "state": "34",
+      "county": "017",
+      "countySubdivision": "30210",
+      "metrics": {
+        "B01003": {
+          "estimate": 20369,
+          "moe": 49
+        },
+        "B19013": {
+          "estimate": 93013,
+          "moe": 12460
+        },
+        "B25064": {
+          "estimate": 2226,
+          "moe": 94
+        }
+      }
+    }
+  ]
+}

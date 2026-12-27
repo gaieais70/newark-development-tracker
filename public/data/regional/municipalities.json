@@ -1,0 +1,685 @@
+{
+ "checked_on": "2026-12-24",
+ "method": "Compiled from web search extracts of the linked documents, not from a full reading of each document. Confirm every figure at its source before relying on it.",
+ "statewide": [
+  {
+   "topic": "tax abatement",
+   "text": "Long Term Tax Exemption Law: the annual service charge is at least 10% of annual gross revenue for most projects (at most 15% for low- and moderate-income housing), and never below the taxes last levied on the site. The first stage lasts 6 to 15 years; later stages step up to the greater of the charge or 20%, 40%, 60% and then 80% of conventional taxes. The 60% fourth stage is from the statute's known structure and was not in the text retrieved.",
+   "source_url": "https://law.justia.com/codes/new-jersey/title-40a/section-40a-20-12/",
+   "basis": "official",
+   "as_of": "2025"
+  },
+  {
+   "topic": "incentives",
+   "text": "New Opportunity Zones take effect on January 1, 2027 and last ten years. Treasury designated 130 New Jersey tracts, 30 of them in the area this map covers. By law the 2018 zones also run through December 31, 2028.",
+   "source_url": "https://www.cdfifund.gov/system/files/2026-11/final_oz2_designations.xlsx",
+   "basis": "official",
+   "as_of": "2026-11-05"
+  },
+  {
+   "topic": "incentives",
+   "text": "Under IRS Notice 2026-40, property bought after December 31, 2026 for use in a 2018 zone generally does not qualify unless the tract was designated again or a transition exception applies. Confirm with tax counsel.",
+   "source_url": "https://www.opportunityzones.help/tract/34017004600/",
+   "basis": "third-party",
+   "as_of": "2026-11-05"
+  },
+  {
+   "topic": "flood",
+   "text": "NJDEP adopted the REAL rules on January 20, 2026, adding a climate adjusted flood elevation and an inundation risk zone. The legacy period for complete applications was extended to July 20, 2027. Most waterfront sites here are affected.",
+   "source_url": "https://dep.nj.gov/njreal/",
+   "basis": "official",
+   "as_of": "2026-09-21"
+  },
+  {
+   "topic": "rent control",
+   "text": "New multifamily buildings are exempt from local rent control for the initial mortgage amortization or 30 years, whichever is less. File the claim with the construction official at least 30 days before the certificate of occupancy: courts disagree on whether a missed filing forfeits the exemption.",
+   "source_url": "https://www.nj.gov/dca/codes/codreg/pdf_regs/2A_42_74_et_seq.pdf",
+   "basis": "official",
+   "as_of": null
+  },
+  {
+   "topic": "incentives",
+   "text": "NJEDA paused new Aspire applications in July 2026 and expected to reopen in the fall. Confirm it is open before including it in a capital stack. Residential projects need at least 20% affordable units.",
+   "source_url": "https://jerseydigs.com/new-jersey-pauses-aspire-tax-credits/",
+   "basis": "press",
+   "as_of": "2026-07"
+  },
+  {
+   "topic": "inclusionary",
+   "text": "Qualified urban aid municipalities have no Fourth Round (2025-2035) prospective need obligation, but local inclusionary ordinances still apply.",
+   "source_url": "https://law.justia.com/codes/new-jersey/title-52/section-52-27d-304-3/",
+   "basis": "official",
+   "as_of": "2025"
+  }
+ ],
+ "municipalities": [
+  {
+   "id": "newark",
+   "name": "Newark",
+   "county": "Essex",
+   "tax": {
+    "year": 2025,
+    "general_per_100": 3.999,
+    "effective_per_100": 1.845,
+    "source_url": "https://nj.gov/treasury//taxation/pdf/lpt/gtr/2025taxrates.pdf"
+   },
+   "inclusionary": {
+    "status": "mandatory",
+    "threshold_units": 15,
+    "set_aside_pct": 20,
+    "note": "20% of units, projects of 15 or more units. An amendment that would raise the set-aside to between 25% and 35% was referred to the Central Planning Board on August 5, 2026. Confirm the rule in force before pricing land.",
+    "source_url": "https://www.fairsharehousing.org/press-release/advocates-applaud-final-passage-of-strengthened-inclusionary-zoning-ordinance-in-newark/",
+    "basis": "press"
+   },
+   "zoning_code_url": "https://ecode360.com/36711298",
+   "approvals": "Central Planning Board or Zoning Board of Adjustment. Historic district sites also need Landmarks and Historic Preservation Commission review.",
+   "facts": [
+    {
+     "topic": "zoning",
+     "text": "Title XLI (Zoning and Land Use Regulations) was replaced in full by Ordinance 6PSF-E on November 1, 2023, and off-street parking rules (41:7-2) were amended in September 2024. Do not rely on pre-2023 zoning summaries.",
+     "source_url": "https://ecode360.com/36711298",
+     "basis": "official",
+     "as_of": "2023-11-01"
+    },
+    {
+     "topic": "height",
+     "text": "Multifamily height by building type: low-rise to 5 stories (R-3 to R-6), mid-rise 6 to 8 stories (R-5, R-6), high-rise 9 stories or more (R-6). C-2 and MX-2: 5 stories / 60 ft, up to 8 stories as a conditional use. MX-3: base of 12 stories / 145 ft.",
+     "source_url": "https://ecode360.com/36749295",
+     "basis": "official",
+     "as_of": null
+    },
+    {
+     "topic": "height",
+     "text": "Near Ferry Street in the Ironbound, no part of a building within 100 ft of Ferry Street may exceed 5 stories or 60 ft (2017 ordinance text; confirm it carried into the 2023 code).",
+     "source_url": "https://newark.legistar.com/LegislationDetail.aspx?ID=3114669&GUID=B1F2125C-7F52-4988-AF25-48987C2B8D75&FullText=1",
+     "basis": "official",
+     "as_of": "2017"
+    },
+    {
+     "topic": "inclusionary",
+     "text": "Payment in lieu is reported at $180,000 per unit short of the 20% requirement.",
+     "source_url": "https://www.fairsharehousing.org/press-release/advocates-applaud-final-passage-of-strengthened-inclusionary-zoning-ordinance-in-newark/",
+     "basis": "press",
+     "as_of": null
+    },
+    {
+     "topic": "inclusionary",
+     "text": "On August 5, 2026 the Municipal Council voted 7-2 to refer an inclusionary amendment to the Central Planning Board; its options set aside 25% to 35% of units.",
+     "source_url": "https://binje.com/op-eds/op-ed-newarks-affordable-housing-crisis-wont-be-solved-by-making-development-impossible/",
+     "basis": "press",
+     "as_of": "2026-08-05"
+    },
+    {
+     "topic": "risk",
+     "text": "Downtown towers are not automatic: the Central Planning Board denied the 27-story, 242-unit proposal at 56 Park Place 2-6.",
+     "source_url": "https://jerseydigs.com/56-park-place-tower-denied/",
+     "basis": "press",
+     "as_of": "2026"
+    },
+    {
+     "topic": "incentives",
+     "text": "NJEDA approved Aspire awards to Newark residential projects in October 2026, each capped at up to 60% of eligible project cost.",
+     "source_url": "https://www.njeda.gov/njeda-aspire-program-advances-affordable-residential-projects-in-newark/",
+     "basis": "official",
+     "as_of": "2026-10"
+    }
+   ]
+  },
+  {
+   "id": "jersey-city",
+   "name": "Jersey City",
+   "county": "Hudson",
+   "tax": {
+    "year": 2025,
+    "general_per_100": 2.335,
+    "effective_per_100": 1.847,
+    "source_url": "https://nj.gov/treasury//taxation/pdf/lpt/gtr/2025taxrates.pdf"
+   },
+   "inclusionary": {
+    "status": "conditional",
+    "threshold_units": 15,
+    "set_aside_pct": 15,
+    "note": "Triggered when a project of 15 or more units seeks more than 4 extra units or 5,000 sq ft of extra residential floor area through a variance or redevelopment plan amendment: 15% on site in census tracts above 120% AMI, 10% in tracts below. Projects built within existing rights may not trigger it.",
+    "source_url": "https://data.jerseycitynj.gov/api/datasets/1.0/inclusionary-zoning-ordinance-2021/attachments/ord_21_077_inclusionary_zoning_ordinance_and_tier_map_pdf/",
+    "basis": "official"
+   },
+   "zoning_code_url": "https://library.municode.com/nj/jersey_city/codes/code_of_ordinances",
+   "approvals": "Planning board for conforming site plans; zoning board of adjustment for use, height and density (\"d\") variances. The Jersey City Redevelopment Agency designates redevelopers in plan areas.",
+   "facts": [
+    {
+     "topic": "zoning",
+     "text": "Chapter 345 is the base code, but much of the city is governed by redevelopment plans that supersede it. Check for a redevelopment plan first.",
+     "source_url": "https://library.municode.com/nj/jersey_city/codes/code_of_ordinances?nodeId=CH345ZO_ARTVZODEST_S345-58HHIDI",
+     "basis": "official",
+     "as_of": null
+    },
+    {
+     "topic": "height",
+     "text": "Neighborhood zones are low: third-party summaries list RH-1 and RH-2 at 3 stories / 35 ft and R-2 at 4 stories / 40 ft. NC-2 is titled \"six stories or less\". Confirm in Chapter 345.",
+     "source_url": "https://buildability.us/zoning/jersey-city-nj/r-2",
+     "basis": "third-party",
+     "as_of": null
+    },
+    {
+     "topic": "tax abatement",
+     "text": "Mayor Solomon ordered an audit of all active long-term abatements on January 21, 2026 and said on December 4, 2026 that the city will not grant PILOTs for luxury-only housing. Do not underwrite a new PILOT here without a public-benefit package.",
+     "source_url": "https://hudsoncountyview.com/at-jersey-city-town-hall-solomon-promises-pilot-audit-release-this-month/",
+     "basis": "press",
+     "as_of": "2026-12-04"
+    },
+    {
+     "topic": "taxes",
+     "text": "The 2026 municipal budget proposed a 15.5% increase in the municipal property tax rate. The 2025 rates shown here predate it; adoption was not confirmed.",
+     "source_url": "https://www.skoloffwolfe.com/insights/jersey-city-pilot-audit/",
+     "basis": "legal",
+     "as_of": "2026"
+    },
+    {
+     "topic": "inclusionary",
+     "text": "Mandatory affordable units serve combined brackets at 30%, 50% and 80% of area median income (Ordinance 21-077).",
+     "source_url": "https://data.jerseycitynj.gov/api/datasets/1.0/inclusionary-zoning-ordinance-2021/attachments/ord_21_077_inclusionary_zoning_ordinance_and_tier_map_pdf/",
+     "basis": "official",
+     "as_of": "2021"
+    },
+    {
+     "topic": "market",
+     "text": "CoStar counted more than 10,000 apartments under construction across Journal Square and the waterfront. Test lease-up against that supply.",
+     "source_url": "https://jerseydigs.com/jersey-city-construction-map/",
+     "basis": "press",
+     "as_of": null
+    }
+   ]
+  },
+  {
+   "id": "hoboken",
+   "name": "Hoboken",
+   "county": "Hudson",
+   "tax": {
+    "year": 2025,
+    "general_per_100": 1.805,
+    "effective_per_100": 1.07,
+    "source_url": "https://nj.gov/treasury//taxation/pdf/lpt/gtr/2025taxrates.pdf"
+   },
+   "inclusionary": {
+    "status": "mandatory",
+    "threshold_units": 11,
+    "set_aside_pct": 10,
+    "note": "10% of units in buildings of more than 10 units (one source says over 11). The Appellate Division upheld the ordinance and a judge barred three buildings from leasing market-rate units until they complied.",
+    "source_url": "https://www.nj.com/realestate-news/2025/09/court-ruling-opens-door-to-affordable-housing-in-nj-citys-high-rent-buildings.html",
+    "basis": "press"
+   },
+   "zoning_code_url": "https://ecode360.com/15237439",
+   "approvals": "Planning board for conforming site plans; zoning board of adjustment for use, height and density (\"d\") variances. Redevelopment plan areas are negotiated with the City Council.",
+   "facts": [
+    {
+     "topic": "height",
+     "text": "R-1: 2,000 sq ft minimum lot, 60% lot coverage, 40 ft above design flood elevation or 3 stories. R-2: 2,000 sq ft, 60%, 40 ft above DFE. R-3: 2,500 sq ft, 60%, 40 ft above DFE.",
+     "source_url": "https://city-of-hoboken-zoning-guide-cityofhoboken.hub.arcgis.com/pages/residential-zones",
+     "basis": "official",
+     "as_of": null
+    },
+    {
+     "topic": "risk",
+     "text": "Height is measured from design flood elevation, so flood elevation sets the usable ground floor and the first finished level.",
+     "source_url": "https://ecode360.com/15237439",
+     "basis": "official",
+     "as_of": null
+    },
+    {
+     "topic": "risk",
+     "text": "Density is a separate cap from height in the residential districts. Zoning board cases seek density variances even where height conforms.",
+     "source_url": "https://hobokennj.gov/opportunity/hoboken-zoning-board-of-adjustment-scheduled-for-june-22-2026-at-7-00-pm-at-hoboken-city-hall",
+     "basis": "official",
+     "as_of": "2026-06-22"
+    }
+   ]
+  },
+  {
+   "id": "kearny",
+   "name": "Kearny",
+   "county": "Hudson",
+   "tax": {
+    "year": 2025,
+    "general_per_100": 10.848,
+    "effective_per_100": 1.985,
+    "source_url": "https://nj.gov/treasury//taxation/pdf/lpt/gtr/2025taxrates.pdf"
+   },
+   "inclusionary": {
+    "status": "verify",
+    "threshold_units": null,
+    "set_aside_pct": null,
+    "note": "Kearny adopted an affordable housing ordinance on March 10, 2026 under its court-approved housing plan. Read Chapter 16 for the set-aside that applies to the site.",
+    "source_url": "https://ecode360.com/36019202",
+    "basis": "official"
+   },
+   "zoning_code_url": "https://ecode360.com/36027729",
+   "approvals": "Planning board for conforming site plans; zoning board of adjustment for use, height and density (\"d\") variances. NJSEA for land in the Meadowlands District.",
+   "facts": [
+    {
+     "topic": "zoning",
+     "text": "Residential growth areas are redevelopment plans: the 2017 Passaic Avenue plan allows multifamily, townhouses and condominiums with accessory structured parking.",
+     "source_url": "https://www.kearnynj.org/wp-content/uploads/2020/06/Amended-Passaic-Avenue-Redevelopment-Plan_NEA_Adopted-00072597xD43F....pdf",
+     "basis": "official",
+     "as_of": "2020"
+    },
+    {
+     "topic": "density",
+     "text": "The amended Schuyler Redevelopment Plan caps residential density at 30 units per acre, with homes above permitted commercial uses in its mixed-use and transit-oriented districts.",
+     "source_url": "https://www.kearnynj.org/wp-content/uploads/2018/10/Amended-Schuyler-Redevelopment-Planemail.pdf",
+     "basis": "official",
+     "as_of": null
+    },
+    {
+     "topic": "jurisdiction",
+     "text": "Large parts of South Kearny and the meadows are in the Hackensack Meadowlands District, where NJSEA rather than the town controls zoning.",
+     "source_url": "https://www.njsea.com/redevelopment/",
+     "basis": "official",
+     "as_of": null
+    },
+    {
+     "topic": "taxes",
+     "text": "The 10.848 general rate looks extreme because assessments are far below market value. Compare towns on the effective rate.",
+     "source_url": "https://nj.gov/treasury//taxation/pdf/lpt/gtr/2025taxrates.pdf",
+     "basis": "official",
+     "as_of": "2025"
+    },
+    {
+     "topic": "zoning",
+     "text": "The Industrial Park Redevelopment Plan was the subject of an amending ordinance introduced February 24, 2026.",
+     "source_url": "https://www.kearnynj.org/wp-content/uploads/2026/02/BB-2026-O-12-1st-Reading-02.24.26.pdf",
+     "basis": "official",
+     "as_of": "2026-02-24"
+    }
+   ]
+  },
+  {
+   "id": "secaucus",
+   "name": "Secaucus",
+   "county": "Hudson",
+   "tax": {
+    "year": 2025,
+    "general_per_100": 4.268,
+    "effective_per_100": 1.549,
+    "source_url": "https://nj.gov/treasury//taxation/pdf/lpt/gtr/2025taxrates.pdf"
+   },
+   "inclusionary": {
+    "status": "verify",
+    "threshold_units": null,
+    "set_aside_pct": null,
+    "note": "The town adopted an amended Fourth Round housing plan on February 6, 2026. Inclusionary terms are set by the plan, the zone and any redevelopment agreement.",
+    "source_url": "https://secaucusnj.gov/add-public-notice/planning-board-notices/1716-amended-fourth-round-housing-element-and-fair-share-plan-2-2-1/file",
+    "basis": "official"
+   },
+   "zoning_code_url": "https://www.njsea.com/redevelopment/",
+   "approvals": "NJSEA for land in the Meadowlands District; otherwise the town planning and zoning boards.",
+   "facts": [
+    {
+     "topic": "jurisdiction",
+     "text": "Zoning jurisdiction is split: only part of Secaucus is inside the Hackensack Meadowlands District, where NJSEA is the zoning authority. Establish which applies lot by lot.",
+     "source_url": "https://www.njsea.com/redevelopment/",
+     "basis": "official",
+     "as_of": null
+    },
+    {
+     "topic": "zoning",
+     "text": "NJSEA designated about 231 acres around Secaucus Junction as the Secaucus Transit Village Redevelopment Area, divided into four zones.",
+     "source_url": "https://njmc.s3.us-east-2.amazonaws.com/pdfs/general/STV-amendment-230509.pdf",
+     "basis": "official",
+     "as_of": "2023-05"
+    },
+    {
+     "topic": "market",
+     "text": "The February 2026 housing plan projects 564 more units at XChange, but says redeveloping logistics buildings or building over the station would need a major change in development economics.",
+     "source_url": "https://secaucusnj.gov/add-public-notice/planning-board-notices/1717-amended-fourth-round-housing-element-and-fair-share-plan-2-2-2/file",
+     "basis": "official",
+     "as_of": "2026-02-06"
+    },
+    {
+     "topic": "zoning",
+     "text": "NJSEA scheduled a November 10, 2026 hearing on whether Block 227, Lot 9 (owner affiliated with Hartz Mountain) is in need of redevelopment.",
+     "source_url": "https://njmc.s3.us-east-2.amazonaws.com/pdfs/public/2026/10232026-PN.pdf",
+     "basis": "official",
+     "as_of": "2026-10-23"
+    }
+   ]
+  },
+  {
+   "id": "harrison",
+   "name": "Harrison",
+   "county": "Hudson",
+   "tax": {
+    "year": 2025,
+    "general_per_100": 2.384,
+    "effective_per_100": 1.704,
+    "source_url": "https://nj.gov/treasury//taxation/pdf/lpt/gtr/2025taxrates.pdf"
+   },
+   "inclusionary": {
+    "status": "verify",
+    "threshold_units": null,
+    "set_aside_pct": null,
+    "note": "No town-wide set-aside was confirmed. Terms are normally in the redevelopment agreement.",
+    "source_url": null,
+    "basis": null
+   },
+   "zoning_code_url": "https://www.townofharrison.com/DocumentCenter/View/151/Adopted-Amended-Harrison-Waterfront-Redevelopment-Plan-2012-PDF",
+   "approvals": "Planning board for conforming site plans; zoning board of adjustment for use, height and density (\"d\") variances. The Harrison Redevelopment Agency in the waterfront area.",
+   "facts": [
+    {
+     "topic": "zoning",
+     "text": "The Waterfront Redevelopment Plan controls the land around the PATH station. Heights follow the plan's Building Heights map, and nearly all parking must be in structures.",
+     "source_url": "https://www.townofharrison.com/DocumentCenter/View/151/Adopted-Amended-Harrison-Waterfront-Redevelopment-Plan-2012-PDF",
+     "basis": "official",
+     "as_of": "2012"
+    },
+    {
+     "topic": "height",
+     "text": "A plan amendment (Ordinance 1382) describes buildings from 5 to 25 stories.",
+     "source_url": "https://www.townofharrison.com/DocumentCenter/View/1264/1382---Redevelopment-Plan-Amendments-PDF",
+     "basis": "official",
+     "as_of": null
+    },
+    {
+     "topic": "market",
+     "text": "A February 2026 council agenda carried a development agreement for 1,998 units and 60,757 sq ft of retail on Riverbend Parcels A and B. One owner controls much of the near-station supply.",
+     "source_url": "https://townofharrison.com/AgendaCenter/ViewFile/ArchivedAgenda/_02032026-357",
+     "basis": "official",
+     "as_of": "2026-02"
+    }
+   ]
+  },
+  {
+   "id": "east-newark",
+   "name": "East Newark",
+   "county": "Hudson",
+   "tax": {
+    "year": 2025,
+    "general_per_100": 3.076,
+    "effective_per_100": 1.62,
+    "source_url": "https://nj.gov/treasury//taxation/pdf/lpt/gtr/2025taxrates.pdf"
+   },
+   "inclusionary": {
+    "status": "verify",
+    "threshold_units": null,
+    "set_aside_pct": null,
+    "note": "No borough-wide set-aside was confirmed. A May 2026 housing document lists 67 affordable rentals at Clark Mill.",
+    "source_url": "https://library.njcourts.gov/files/civil/affordable-housing/hudson/east-newark-boro/Resolution7926AdoptingUpdatedAffirmativeMarketingPlan5.13.26.pdf?VersionId=BMGzwMv0.R4Gpi9xNTP7YFcQyRe5q9rr",
+    "basis": "official"
+   },
+   "zoning_code_url": "https://ecode360.com/36266674",
+   "approvals": "Planning board for conforming site plans; zoning board of adjustment for use, height and density (\"d\") variances.",
+   "facts": [
+    {
+     "topic": "height",
+     "text": "Chapter 33 contains a four-story limit and a two-story / 30 ft limit under different use headings. Confirm which applies to the lot.",
+     "source_url": "https://ecode360.com/36266674",
+     "basis": "official",
+     "as_of": null
+    },
+    {
+     "topic": "market",
+     "text": "The borough is about 0.1 square mile. The Clark Mill conversion (616 units) is effectively its whole pipeline.",
+     "source_url": "https://hudsoncountyview.com/east-newark-planning-board-oks-616-unit-mixed-use-building-at-industrial-site/",
+     "basis": "press",
+     "as_of": null
+    }
+   ]
+  },
+  {
+   "id": "bayonne",
+   "name": "Bayonne",
+   "county": "Hudson",
+   "tax": {
+    "year": 2025,
+    "general_per_100": 2.88,
+    "effective_per_100": 1.987,
+    "source_url": "https://nj.gov/treasury//taxation/pdf/lpt/gtr/2025taxrates.pdf"
+   },
+   "inclusionary": {
+    "status": "verify",
+    "threshold_units": null,
+    "set_aside_pct": null,
+    "note": "No city-wide set-aside was confirmed. Check the Fourth Round housing plan and the redevelopment plan.",
+    "source_url": "https://library.njcourts.gov/files/civil/affordable-housing/hudson/bayonne-city/BayonneHEFSP.pdf?VersionId=aSGFq17ulWzbDTon1p8g.GoTZdbUoyQp",
+    "basis": "official"
+   },
+   "zoning_code_url": "https://www.bayonnenj.org/",
+   "approvals": "Planning board for conforming site plans; zoning board of adjustment for use, height and density (\"d\") variances.",
+   "facts": [
+    {
+     "topic": "zoning",
+     "text": "The former Military Ocean Terminal is governed by the Harbor Station redevelopment plans; the Planning Board endorsed a second amendment to the Harbor Station North plan on July 14, 2026.",
+     "source_url": "https://www.bayonnenj.org/_Content/pdf/P-25-024-HSN-Amended-RDP-FINAL-VERSION.pdf",
+     "basis": "official",
+     "as_of": "2026-07-14"
+    },
+    {
+     "topic": "tax abatement",
+     "text": "The council approved a financial agreement in February 2026 for a five-phase project on Memorial Boulevard, so long-term exemptions are still being granted.",
+     "source_url": "https://hudsoncountyview.com/bayonne-council-could-extend-closing-period-on-key-motby-redevelopment-site/",
+     "basis": "press",
+     "as_of": "2026-02"
+    },
+    {
+     "topic": "incentives",
+     "text": "Census tracts 109 and 110 were approved as federal Opportunity Zones effective January 1, 2027. Tract 111 was requested but not included.",
+     "source_url": "https://njtoday.news/2026/11/05/two-bayonne-census-tracts-approved-as-federal-opportunity-zones/",
+     "basis": "press",
+     "as_of": "2026-11-05"
+    },
+    {
+     "topic": "risk",
+     "text": "The sale of city-owned terminal land has been postponed, with closing moved from September 30 to December 30, 2026.",
+     "source_url": "https://hudsoncountyview.com/bayonne-council-could-extend-closing-period-on-key-motby-redevelopment-site/",
+     "basis": "press",
+     "as_of": "2026-09"
+    }
+   ]
+  },
+  {
+   "id": "union-city",
+   "name": "Union City",
+   "county": "Hudson",
+   "tax": {
+    "year": 2025,
+    "general_per_100": 1.848,
+    "effective_per_100": 1.859,
+    "source_url": "https://nj.gov/treasury//taxation/pdf/lpt/gtr/2025taxrates.pdf"
+   },
+   "inclusionary": {
+    "status": "verify",
+    "threshold_units": null,
+    "set_aside_pct": null,
+    "note": "Exempt from Fourth Round prospective need, with a present (rehabilitation) need of 2,088 units. No set-aside was confirmed.",
+    "source_url": "https://library.njcourts.gov/files/civil/affordable-housing/hudson/union-city/UnionCityFourthRoundHEFSPADOPTED62425compressed8x11Part1.pdf?VersionId=XZ.BISrtrKSYGk569OkrgouNd2Gwbkfr",
+    "basis": "official"
+   },
+   "zoning_code_url": "https://ecode360.com/45711623",
+   "approvals": "Planning board for conforming site plans; zoning board of adjustment for use, height and density (\"d\") variances.",
+   "facts": [
+    {
+     "topic": "market",
+     "text": "Recent approvals range from an 18-unit, four-story infill on Bergenline Avenue to an 11-story, 221-unit building at 1300 Manhattan Avenue.",
+     "source_url": "https://jerseydigs.com/1007-1011-bergenline-ave-union-city-development/",
+     "basis": "press",
+     "as_of": "2026-10-09"
+    },
+    {
+     "topic": "risk",
+     "text": "In the Willow Ridge case, involving the Union City rent board, owners who did not file for the new-construction rent control exemption at least 30 days before the certificate of occupancy lost it.",
+     "source_url": "https://pbnlaw.com/Compliance-with-NJNCMDL-Notice-Requirements-Lessons-from-Willow-Ridge-Apartments-Ruling",
+     "basis": "legal",
+     "as_of": null
+    }
+   ]
+  },
+  {
+   "id": "west-new-york",
+   "name": "West New York",
+   "county": "Hudson",
+   "tax": {
+    "year": 2025,
+    "general_per_100": 8.707,
+    "effective_per_100": 1.771,
+    "source_url": "https://nj.gov/treasury//taxation/pdf/lpt/gtr/2025taxrates.pdf"
+   },
+   "inclusionary": {
+    "status": "verify",
+    "threshold_units": null,
+    "set_aside_pct": null,
+    "note": "No town-wide set-aside was confirmed.",
+    "source_url": null,
+    "basis": null
+   },
+   "zoning_code_url": "https://www.westnewyorknj.org/",
+   "approvals": "Planning board for conforming site plans; zoning board of adjustment for use, height and density (\"d\") variances.",
+   "facts": [
+    {
+     "topic": "height",
+     "text": "The redevelopment plan for 5513 Madison Street sets a maximum of 72 ft / six stories, 90% lot coverage and a 4 ft side setback. A July 2026 zoning hearing cited a permitted height of 58 ft elsewhere in town.",
+     "source_url": "https://www.westnewyorknj.org/wp-content/uploads/2026/09/6.-mn072326-PB.pdf",
+     "basis": "official",
+     "as_of": "2026-07"
+    },
+    {
+     "topic": "zoning",
+     "text": "The Madison Street Redevelopment Area is the main route to height: a 17-story, 375-unit building was before the planning board in 2026.",
+     "source_url": "https://www.westnewyorknj.org/wp-content/uploads/2026/03/ag032326-PB-rev.pdf",
+     "basis": "official",
+     "as_of": "2026-03-23"
+    },
+    {
+     "topic": "taxes",
+     "text": "The 8.707 general rate reflects assessments far below market value. Compare towns on the effective rate.",
+     "source_url": "https://nj.gov/treasury//taxation/pdf/lpt/gtr/2025taxrates.pdf",
+     "basis": "official",
+     "as_of": "2025"
+    }
+   ]
+  },
+  {
+   "id": "weehawken",
+   "name": "Weehawken",
+   "county": "Hudson",
+   "tax": {
+    "year": 2025,
+    "general_per_100": 2.046,
+    "effective_per_100": 1.853,
+    "source_url": "https://nj.gov/treasury//taxation/pdf/lpt/gtr/2025taxrates.pdf"
+   },
+   "inclusionary": {
+    "status": "verify",
+    "threshold_units": null,
+    "set_aside_pct": null,
+    "note": "No township-wide set-aside was confirmed. Press coverage noted a 302-unit waterfront approval with no affordable units.",
+    "source_url": "https://jerseydigs.com/no-affordable-housing-planned-302-unit-weehawken-development/",
+    "basis": "press"
+   },
+   "zoning_code_url": "https://ecode360.com/34512416",
+   "approvals": "Planning board for conforming site plans; zoning board of adjustment for use, height and density (\"d\") variances.",
+   "facts": [
+    {
+     "topic": "height",
+     "text": "District heights are in Schedule A of Chapter 23, which was not retrieved. The code limits height to 130 ft in the PD Zone for the senior housing exception.",
+     "source_url": "https://ecode360.com/34512416",
+     "basis": "official",
+     "as_of": null
+    },
+    {
+     "topic": "risk",
+     "text": "Expect a long hearing: two 14-story waterfront towers were approved only after 16 planning board meetings.",
+     "source_url": "https://hudsoncountyview.com/after-16-meetings-weehawken-planning-board-approves-two-14-story-waterfront-towers/",
+     "basis": "press",
+     "as_of": null
+    },
+    {
+     "topic": "risk",
+     "text": "Hudson Tunnel Project construction traffic is expected to add delay at Willow and Park Avenues near 19th Street.",
+     "source_url": "https://railroads.dot.gov/sites/fra.dot.gov/files/2023-11/2023-09-12_HTP%20NEPA%20Re-Evaluation%20Statement%201%20-%20narrative.pdf",
+     "basis": "official",
+     "as_of": "2023-09"
+    }
+   ]
+  },
+  {
+   "id": "north-bergen",
+   "name": "North Bergen",
+   "county": "Hudson",
+   "tax": {
+    "year": 2025,
+    "general_per_100": 1.828,
+    "effective_per_100": 1.661,
+    "source_url": "https://nj.gov/treasury//taxation/pdf/lpt/gtr/2025taxrates.pdf"
+   },
+   "inclusionary": {
+    "status": "verify",
+    "threshold_units": null,
+    "set_aside_pct": null,
+    "note": "No township-wide set-aside was confirmed.",
+    "source_url": null,
+    "basis": null
+   },
+   "zoning_code_url": "https://www.northbergen.org/",
+   "approvals": "Planning board for conforming site plans; zoning board of adjustment for use, height and density (\"d\") variances. NJSEA for land in the Meadowlands District.",
+   "facts": [
+    {
+     "topic": "height",
+     "text": "The Tonnelle Avenue redevelopment plan (Blocks 167 and 168) limits multifamily and mixed-use buildings to 60 ft above Tonnelle Avenue, with a 75 ft cap above average grade in one provision.",
+     "source_url": "https://www.northbergen.org/_Content/pdf/ordinances/564-22-Redev-Tonnelle.pdf",
+     "basis": "official",
+     "as_of": "2022-10"
+    },
+    {
+     "topic": "tax abatement",
+     "text": "The township granted a 30-year PILOT to the 358-unit project at 8200 River Road, whose approvals took about 20 years.",
+     "source_url": "https://jerseydigs.com/revella-on-hudson-north-bergen-approved/",
+     "basis": "press",
+     "as_of": "2026-10-22"
+    },
+    {
+     "topic": "jurisdiction",
+     "text": "Western North Bergen includes Hackensack Meadowlands District land under NJSEA zoning.",
+     "source_url": "https://www.njsea.com/redevelopment/",
+     "basis": "official",
+     "as_of": null
+    }
+   ]
+  },
+  {
+   "id": "guttenberg",
+   "name": "Guttenberg",
+   "county": "Hudson",
+   "tax": {
+    "year": 2025,
+    "general_per_100": 4.181,
+    "effective_per_100": 2.435,
+    "source_url": "https://nj.gov/treasury//taxation/pdf/lpt/gtr/2025taxrates.pdf"
+   },
+   "inclusionary": {
+    "status": "verify",
+    "threshold_units": null,
+    "set_aside_pct": null,
+    "note": "No town-wide set-aside was confirmed.",
+    "source_url": null,
+    "basis": null
+   },
+   "zoning_code_url": "https://ecode360.com/35698545",
+   "approvals": "Planning board for conforming site plans; zoning board of adjustment for use, height and density (\"d\") variances.",
+   "facts": [
+    {
+     "topic": "height",
+     "text": "Chapter 28 lists limits from 3 stories / 35 ft and 5 stories / 55 ft up to 50 stories / 550 ft depending on the zone. Match the lot to its zone before assuming any of them.",
+     "source_url": "https://ecode360.com/35698545",
+     "basis": "official",
+     "as_of": null
+    },
+    {
+     "topic": "taxes",
+     "text": "Guttenberg has the highest 2025 effective tax rate of the 13 municipalities covered here.",
+     "source_url": "https://nj.gov/treasury//taxation/pdf/lpt/gtr/2025taxrates.pdf",
+     "basis": "official",
+     "as_of": "2025"
+    }
+   ]
+  }
+ ]
+}

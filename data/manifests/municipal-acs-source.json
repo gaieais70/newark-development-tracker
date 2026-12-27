@@ -1,0 +1,125 @@
+{
+  "source_title": "2020-2024 ACS 5-year county subdivision reference",
+  "publisher": "U.S. Census Bureau",
+  "period": "2020-2024",
+  "releaseDate": "2026-01-29",
+  "geography": "county subdivision",
+  "retrieved_at": "2026-10-06T06:03:13.864Z",
+  "source_files": {
+    "B01003": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat",
+      "bytes": 18313708,
+      "sha256": "38d1a992bb058d184009b10b9b34987279aee575e4323165cfb5706c69b6ca90"
+    },
+    "B19013": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013.dat",
+      "bytes": 17917916,
+      "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229"
+    },
+    "B25064": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25064.dat",
+      "bytes": 17272062,
+      "sha256": "b36e6dc1fcef36b8b307d31b37517b64c80d8b9c70d48c9b1894242860f42eb0"
+    },
+    "geos": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/documentation/Geos20245YR.txt",
+      "bytes": 90707242,
+      "sha256": "b87a1d1a4db9f826d0d133d20cbf7d011932f9ec2cfa74eacf8c9cf387aea344"
+    },
+    "shells": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/documentation/ACS20245YR_Table_Shells.txt",
+      "bytes": 5622840,
+      "sha256": "5b46f4af873744a415c4974204010db976e2a61ff916674732f81c496a6b517d"
+    }
+  },
+  "snapshot": {
+    "asset": "data/official/newark-harrison-acs5-2024.json",
+    "bytes": 1058,
+    "sha256": "4c1778a9b1fd97324a3614911506f5e4a0af15ca2869e2f1ac0da3102250d38d"
+  },
+  "selected_source_lines": {
+    "geographyHeader": "FILEID|STUSAB|SUMLEVEL|COMPONENT|US|REGION|DIVISION|STATE|COUNTY|COUSUB|PLACE|TRACT|BLKGRP|CONCIT|AIANHH|AIANHHFP|AIHHTLI|AITS|AITSFP|ANRC|CBSA|CSA|METDIV|MACC|MEMI|NECTA|CNECTA|NECTADIV|UA|CDCURR|SLDU|SLDL|ZCTA5|SUBMCD|SDELM|SDSEC|SDUNI|UR|PCI|PUMA5|GEO_ID|NAME|BTTR|BTBG|TL_GEO_ID",
+    "geographies": {
+      "0600000US3401351000": "ACSSF|NJ|060|00||||34|013|51000|||||||||||||||||||||||||||||||0600000US3401351000|Newark city, Essex County, New Jersey|||3401351000",
+      "0600000US3401730210": "ACSSF|NJ|060|00||||34|017|30210|||||||||||||||||||||||||||||||0600000US3401730210|Harrison town, Hudson County, New Jersey|||3401730210"
+    },
+    "data": {
+      "B01003": {
+        "0600000US3401351000": "0600000US3401351000|310178|77",
+        "0600000US3401730210": "0600000US3401730210|20369|49"
+      },
+      "B19013": {
+        "0600000US3401351000": "0600000US3401351000|52060|1772",
+        "0600000US3401730210": "0600000US3401730210|93013|12460"
+      },
+      "B25064": {
+        "0600000US3401351000": "0600000US3401351000|1392|21",
+        "0600000US3401730210": "0600000US3401730210|2226|94"
+      }
+    },
+    "definitions": {
+      "B01003": "B01003|1.0|0|B01003_001|Total|Total Population|Total population|int",
+      "B19013": "B19013|1.0|0|B19013_001|Median household income in the past 12 months (in 2024 inflation-adjusted dollars)|Median Household Income in the Past 12 Months (in 2024 Inflation-Adjusted Dollars)|Households|int",
+      "B25064": "B25064|1.0|0|B25064_001|Median gross rent|Median Gross Rent (Dollars)|Renter-occupied housing units paying cash rent|int"
+    }
+  },
+  "table_definitions": {
+    "B01003": {
+      "line": "1.0",
+      "uniqueId": "B01003_001",
+      "label": "Total",
+      "title": "Total Population",
+      "universe": "Total population",
+      "type": "int",
+      "estimateField": "B01003_E001",
+      "moeField": "B01003_M001",
+      "units": "people"
+    },
+    "B19013": {
+      "line": "1.0",
+      "uniqueId": "B19013_001",
+      "label": "Median household income in the past 12 months (in 2024 inflation-adjusted dollars)",
+      "title": "Median Household Income in the Past 12 Months (in 2024 Inflation-Adjusted Dollars)",
+      "universe": "Households",
+      "type": "int",
+      "estimateField": "B19013_E001",
+      "moeField": "B19013_M001",
+      "units": "annual 2024 inflation-adjusted USD"
+    },
+    "B25064": {
+      "line": "1.0",
+      "uniqueId": "B25064_001",
+      "label": "Median gross rent",
+      "title": "Median Gross Rent (Dollars)",
+      "universe": "Renter-occupied housing units paying cash rent",
+      "type": "int",
+      "estimateField": "B25064_E001",
+      "moeField": "B25064_M001",
+      "units": "monthly USD, including estimated utilities/fuels"
+    }
+  },
+  "confidence_level": "90%",
+  "source_links": {
+    "release": "https://www.census.gov/programs-surveys/acs/news/data-releases/2024/release.html",
+    "summary_file": "https://www.census.gov/programs-surveys/acs/data/summary-file.html",
+    "moe": "https://www.census.gov/programs-surveys/acs/methodology/sample-size-and-data-quality/sample-size-definitions.html",
+    "gross_rent": "https://www.census.gov/programs-surveys/acs/technical-documentation/user-notes/2025-06.html",
+    "special_values": "https://www.census.gov/data/developers/data-sets/acs-1year/notes-on-acs-estimate-and-annotation-values.html",
+    "migration_special_values": "https://www.census.gov/data/developers/data-sets/acs-migration-flows/data-notes.html"
+  },
+  "missing_value_codes": [
+    -999999999,
+    -888888888,
+    -777777777,
+    -666666666,
+    -555555555,
+    -333333333,
+    -222222222
+  ],
+  "limitations": [
+    "These are 2020-2024 ACS 5-year period estimates released 2026-01-29, not 2024 point-in-time counts or continuously latest values.",
+    "Municipal county-subdivision rows are separate from supplied Essex County tract data and 2026-01-01 municipality boundaries; no join, subtraction, trend, or significance comparison is made.",
+    "Estimate and margin of error are shown independently at the published 90% confidence level; missing jam values are not zero.",
+    "Median gross rent is monthly contract rent plus estimated monthly utilities/fuels."
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "captured_on": "2026-09-30",
+  "purpose": "Byte sizes and hashes of the bundled base datasets, checked by npm run validate:data",
+  "datasets": [
+    {
+      "file": "public/data/raw/boundary.json",
+      "bytes": 12086,
+      "sha256": "0bc32ef5d1ff9db8178c3f4c6887182c4a742e6ef2e49fa7f62229ed5aef8bb6"
+    },
+    {
+      "file": "public/data/raw/buildings.json",
+      "bytes": 17845495,
+      "sha256": "e7b85dcc8e0ac71be8bf157651a2a40ce284f322165d8d635e8b00bd2ab19401"
+    },
+    {
+      "file": "public/data/raw/census_data.json",
+      "bytes": 259269,
+      "sha256": "ef59bf107d7a1993708a67f27917ded975676be371a3f3af3aa1b34d960ef960"
+    },
+    {
+      "file": "public/data/raw/oz-fallback.json",
+      "bytes": 75225,
+      "sha256": "5b65b42379cc70c3aa42dbdf4319e8fc6d28580830c11bda2e249afb84547998"
+    },
+    {
+      "file": "public/data/raw/permits.json",
+      "bytes": 3933901,
+      "sha256": "9cb4f19cef14c2a0f01fd56b9dd8153eda0c77371b4895b9056a92046803c97e"
+    },
+    {
+      "file": "public/data/raw/tracts.geojson",
+      "bytes": 917881,
+      "sha256": "f9d4a0a74b64663067fe0f5478142511c408e46fbe53205a25d5787387de3dea"
+    },
+    {
+      "file": "public/data/raw/uez.json",
+      "bytes": 688162,
+      "sha256": "230d9721512c8fcff572d160fb5207cc22306d38a7daa5ca260b52c883373b8f"
+    },
+    {
+      "file": "public/data/raw/zillow_rent.json",
+      "bytes": 10141,
+      "sha256": "ea112a8fa3686b58b727f64e550942026b8ba0e8c7655ba6acaa82054c385e7a"
+    }
+  ],
+  "redactions": [
+    "permits.json: property owner names were removed from every record. All other fields are unchanged."
+  ]
+}

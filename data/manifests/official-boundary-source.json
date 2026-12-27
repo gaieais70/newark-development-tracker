@@ -1,0 +1,15 @@
+{
+  "source_title": "TIGERweb ACS2026 County Subdivisions, layer 22",
+  "publisher": "U.S. Census Bureau",
+  "source_url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/22",
+  "query_url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/22/query?f=geojson&where=STATE%3D%2734%27+AND+%28%28COUNTY%3D%27013%27+AND+BASENAME%3D%27Newark%27%29+OR+%28COUNTY%3D%27017%27+AND+BASENAME%3D%27Harrison%27%29%29&outFields=GEOID%2CNAME%2CBASENAME%2CSTATE%2CCOUNTY%2CCOUSUB%2CAREALAND%2CAREAWATER&outSR=4326&returnGeometry=true&orderByFields=GEOID",
+  "retrieved_on": "2026-10-01",
+  "vintage": "2026-01-01",
+  "expected_geoids": [
+    "3401351000",
+    "3401730210"
+  ],
+  "bytes": 48976,
+  "sha256": "ca7820b20547719aef0cce3eec4d1fc04c1f7ddd2e90ac6b6a320f9ca5499645",
+  "license_note": "Layer metadata identifies the U.S. Census Bureau as source and does not state a separate redistribution license. Census county-subdivision geometry is statistical and is not a survey or legal land description."
+}

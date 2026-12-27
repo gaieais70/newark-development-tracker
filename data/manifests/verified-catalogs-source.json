@@ -1,0 +1,143 @@
+{
+  "source_title": "Newark tax abatement ordinance catalog",
+  "publisher": "City of Newark (Municipal Clerk) via Granicus Legistar; parcel outlines from NJ Office of GIS (NJGIN); fallback points from the U.S. Census Geocoder",
+  "source_url": "https://webapi.legistar.com/v1/newark/matters",
+  "retrieved_on": "2026-11-19",
+  "verified_on": "2026-11-19",
+  "license_note": "Reuse license is not stated by the Legistar API or the NJGIN parcel service.",
+  "selection_rule": "Only records whose source_url is a City of Newark Legistar matter whose final passage is confirmed by a passing adoption action (not a first-reading action) in that matter's Legistar history. The 2026-11-09 records were also checked by hand; later records come from scripts/fetch-abatement-ordinances.mjs. The three news-based projects and the vacant-site candidates are not bundled.",
+  "composition": [
+    {
+      "dir": "data/verified-candidates/2026-11-09",
+      "rule": "legistar-subset",
+      "method": "Checked by hand against Legistar, NJGIN, and the Census Geocoder on 2026-11-09. Projects keep only the Legistar-sourced lines; agreements and parcels are unchanged."
+    },
+    {
+      "dir": "data/verified-candidates/2026-11-19",
+      "rule": "append-new-ids",
+      "method": "Automated acquisition by scripts/fetch-abatement-ordinances.mjs on 2026-11-19: every adopted Newark ordinance since 2018-01-01 granting a multi-year (not five-year) tax abatement, final passage confirmed from its Legistar history, fields parsed conservatively from the official title, parcels from NJGIN by block/lot. Only records whose IDs are not already in an earlier step are appended; earlier rows are never rewritten."
+    }
+  ],
+  "files": {
+    "projects": {
+      "asset": "data/verified/newark-ordinance-projects.csv",
+      "import_kind": "projects",
+      "format": "csv",
+      "label": "Newark ordinance project catalog",
+      "record_count": 138,
+      "bytes": 112939,
+      "sha256": "98c06474e9412d8351afaeb887aff08cf013b57b86319399b9db369edb973215",
+      "as_of_range": [
+        "2018-04-24",
+        "2026-11-05"
+      ],
+      "derived_from": [
+        {
+          "file": "data/verified-candidates/2026-11-09/projects.csv",
+          "bytes": 9332,
+          "sha256": "f5f19408b60c46bb95184417bc4fb4b10b75724becfcdf91594771246712eedd"
+        },
+        {
+          "file": "data/verified-candidates/2026-11-19/projects.csv",
+          "bytes": 105645,
+          "sha256": "9026519241edfc2a37b69d83199d9bad299bb9ff659f03911847d8c4a5e0bd46"
+        }
+      ],
+      "scope": "One row per project named in an adopted Newark City Council tax abatement ordinance.",
+      "record_note": "Bundled from an adopted Newark City Council tax abatement ordinance. \"Approved\" means only that the ordinance was adopted; land-use approval and construction progress are not established."
+    },
+    "pilotAgreements": {
+      "asset": "data/verified/newark-abatement-agreements.csv",
+      "import_kind": "pilot-agreements",
+      "format": "csv",
+      "label": "Newark tax abatement agreement list",
+      "record_count": 142,
+      "bytes": 93174,
+      "sha256": "6c3f1688e5977c525a1c87ae8860e370a299d331bec57844234148f39283c147",
+      "as_of_range": [
+        "2018-04-24",
+        "2026-11-05"
+      ],
+      "derived_from": [
+        {
+          "file": "data/verified-candidates/2026-11-09/pilot_agreements.csv",
+          "bytes": 6578,
+          "sha256": "a4681e65f879622d786d9b03f6a847e5ce1947367e100d756fb8aae74d4e7fe6"
+        },
+        {
+          "file": "data/verified-candidates/2026-11-19/pilot_agreements.csv",
+          "bytes": 94206,
+          "sha256": "8209a98fe9b1314a93d6c05ce9339e5ef8bff91d7336a7bda86d11324704af70"
+        }
+      ],
+      "scope": "One row per tax abatement ordinance; ordinance 26-0549 has no matching project row.",
+      "record_note": "Agreement status is unknown: the ordinance was adopted, but execution of the financial agreement was not shown."
+    },
+    "pilot": {
+      "asset": "data/verified/newark-abatement-parcels.geojson",
+      "import_kind": "pilot",
+      "format": "geojson",
+      "label": "Newark tax abatement parcel outlines",
+      "record_count": 297,
+      "bytes": 445381,
+      "sha256": "9455b9e907b6e301baf1d86023c7ebb748b789baebcd1603195bdb9e44bc305c",
+      "as_of_range": [
+        "2018-04-24",
+        "2026-11-05"
+      ],
+      "derived_from": [
+        {
+          "file": "data/verified-candidates/2026-11-09/pilot_parcels.geojson",
+          "bytes": 18752,
+          "sha256": "65742f4587b5a0f2cfcebc8561e9267121923789491abba0a41b1ec004556dae"
+        },
+        {
+          "file": "data/verified-candidates/2026-11-19/pilot_parcels.geojson",
+          "bytes": 439921,
+          "sha256": "d628be6356617e0ecd3e446bfea6d6a16f39f071dd4561caddf61999f5036069"
+        }
+      ],
+      "scope": "One NJGIN MOD-IV parcel polygon per block and lot named in an ordinance; not every named lot has a polygon.",
+      "record_note": "Agreement status is unknown. The outline is an NJGIN MOD-IV parcel last updated in 2015, not a legal boundary."
+    }
+  },
+  "limitations": [
+    "\"Approved\" means only that a City Council tax abatement ordinance was adopted.",
+    "Every agreement has unknown status because execution of the financial agreements was not shown.",
+    "NJGIN parcel polygons were last updated in 2015 and are not legal boundaries. Projects whose lots were renumbered after 2015 use a Census Geocoder address point instead of a parcel centroid and have no outline.",
+    "Coverage is adopted long-term abatement ordinances since 2018-01-01 found through the Legistar API; five-year abatements, amendments, and earlier ordinances are not included, so this is not a complete list of Newark abatements.",
+    "Only the 12 projects and 13 agreements from 2026-11-09 were checked by hand. Later rows are parsed automatically from ordinance titles: a blank units, stories, ward, or type field means the title did not state it unambiguously.",
+    "One adopted ordinance (21-1901, 930 McCarter Highway) has an agreement row but no project row because its lot is not in the 2015 parcel layer and its address did not geocode."
+  ],
+  "affordability": {
+    "rule": "For each bundled ordinance, scripts/lib/abatement-affordability.mjs reads the official Legistar title (snapshot data/verified-candidates/2026-11-19/legistar-matters.json). A count is kept only when the title labels it: units called affordable, income restricted, or low/moderate income, or units restricted to a stated percentage of area median income (AMI). Counts introduced by a breakdown phrase (OF WHICH, COMPRISED OF, INCLUDING...) that fit inside an earlier count are treated as its breakdown; other labelled counts are added as separate components. title_phrase quotes the matched words.",
+    "record_note": "Affordable units are the counts stated in the ordinance title, not deed restrictions in an executed agreement, and not completed units. A title that names affordability or AMI without a readable count is marked mentioned; a title that does not mention it is not evidence the project has no affordable units.",
+    "asset": "data/verified/newark-abatement-affordability.csv",
+    "format": "csv",
+    "label": "Newark tax abatement affordable-unit counts",
+    "record_count": 142,
+    "bytes": 21695,
+    "sha256": "d2d44e475889cc4ea673c0d96702635b7d84cd4d35ea5cc5f507725963fe0e42",
+    "status_counts": {
+      "stated": 99,
+      "mentioned": 4,
+      "not-mentioned": 37,
+      "title-not-retrieved": 2
+    },
+    "derived_from": [
+      {
+        "file": "data/verified-candidates/2026-11-19/legistar-matters.json",
+        "bytes": 95857,
+        "sha256": "b88fec21078dd8bb4c16983874e3a4eb38f0450a0608789a3eb1421a4dd88996"
+      },
+      {
+        "file": "public/data/verified/newark-abatement-agreements.csv",
+        "bytes": 93174,
+        "sha256": "6c3f1688e5977c525a1c87ae8860e370a299d331bec57844234148f39283c147"
+      }
+    ],
+    "redactions": [
+      "The title snapshot keeps only the matter ID, file number, and project wording. Applicant mailing addresses and city staff contact fields were removed."
+    ]
+  }
+}

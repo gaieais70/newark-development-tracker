@@ -1,0 +1,46 @@
+{
+  "source_title": "City-linked housing tracker sites",
+  "city_tracker_url": "https://www.newarknj.gov/185/Newark-Housing-Tracker",
+  "experience_url": "https://experience.arcgis.com/experience/f258e847c165441bb7d15f4866c13f46/page/OVERVIEW/",
+  "configuration_url": "https://www.arcgis.com/sharing/rest/content/items/f258e847c165441bb7d15f4866c13f46/data?f=json",
+  "item_url": "https://www.arcgis.com/sharing/rest/content/items/d1438b68d63f43528f4fb35f2e20c533?f=json",
+  "layer_name": "ProjectPts_20240419",
+  "layer_item_id": "d1438b68d63f43528f4fb35f2e20c533",
+  "layer_url": "https://services1.arcgis.com/WAUuvHqqP3le2PMh/arcgis/rest/services/GOAL_2_POINTS/FeatureServer/0?f=json",
+  "count_url": "https://services1.arcgis.com/WAUuvHqqP3le2PMh/arcgis/rest/services/GOAL_2_POINTS/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+  "ids_url": "https://services1.arcgis.com/WAUuvHqqP3le2PMh/arcgis/rest/services/GOAL_2_POINTS/FeatureServer/0/query?where=1%3D1&returnIdsOnly=true&f=json",
+  "query_url": "https://services1.arcgis.com/WAUuvHqqP3le2PMh/arcgis/rest/services/GOAL_2_POINTS/FeatureServer/0/query?f=geojson&where=1%3D1&outFields=OBJECTID%2CMUN%2CADDRESS%2CWARD%2CPROJ_ID%2CPZProjName%2CPAMS_PIN&outSR=4326&orderByFields=OBJECTID&resultRecordCount=2000",
+  "query": {
+    "f": "geojson",
+    "where": "1=1",
+    "outFields": "OBJECTID,MUN,ADDRESS,WARD,PROJ_ID,PZProjName,PAMS_PIN",
+    "outSR": "4326",
+    "orderByFields": "OBJECTID",
+    "resultRecordCount": "2000"
+  },
+  "retrieved_at": "2026-10-05T01:37:33.494Z",
+  "last_edit_date": 1772790283047,
+  "objectid_count": 1216,
+  "objectid_sha256": "ace2698dfa1be3a20f4c8288725bcc8bfb15d4a2a28ef806e2907e5dce9adc5e",
+  "record_count": 1216,
+  "fields": [
+    "OBJECTID",
+    "MUN",
+    "ADDRESS",
+    "WARD",
+    "PROJ_ID",
+    "PZProjName",
+    "PAMS_PIN"
+  ],
+  "bytes": 318738,
+  "sha256": "d862cefe3e283e7c1e3926f0928caddb80cf323315f1e90e8d7a116395625e7e",
+  "asset": "data/official/city-housing-tracker-sites.geojson",
+  "publisher": null,
+  "record_vintage": null,
+  "license_note": "Reuse license is not stated in the ArcGIS item or layer metadata.",
+  "attribution_note": "City tracker linkage is known; underlying agency attribution is not stated in the source metadata.",
+  "source_semantics_note": "Each record is a source point/object, not a verified project, current status, unit total, vacancy, or parcel geometry.",
+  "redactions": [
+    "Internal remarks naming a city employee were removed from PZProjName."
+  ]
+}

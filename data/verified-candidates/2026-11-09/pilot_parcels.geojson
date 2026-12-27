@@ -1,0 +1,785 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -74.18296758614395,
+       40.748409326076846
+      ],
+      [
+       -74.18325770806022,
+       40.748518034155104
+      ],
+      [
+       -74.1832976637207,
+       40.748456402871305
+      ],
+      [
+       -74.18300774282757,
+       40.748347798112015
+      ],
+      [
+       -74.18296758614395,
+       40.748409326076846
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "record_id": "nwk-ord-25-1194-b2850-l36",
+    "agreement_id": "nwk-ord-25-1194",
+    "parcel_id": "0714_2850_36",
+    "block": "2850",
+    "lot": "36",
+    "municipality": "Newark",
+    "program_type": "tax_abatement",
+    "status": "unknown",
+    "status_as_of": "2025-11-06",
+    "source_url": "https://webapi.legistar.com/v1/newark/matters/1610478",
+    "ordinance_id": "25-1194",
+    "project_id": "nwk-34-hudson-st",
+    "address": "34-40 HUDSON ST",
+    "notes": "Geometry: NJGIN statewide parcel composite (parcel last updated 2015-01-15), matched by block/lot. Status unknown: ordinance adopted 2025-11-06; execution/effectiveness of the agreement not established."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -74.18203398491211,
+       40.719854927277005
+      ],
+      [
+       -74.18203838104712,
+       40.71985643257356
+      ],
+      [
+       -74.18207387896643,
+       40.719791895499256
+      ],
+      [
+       -74.18174613013002,
+       40.719680673004646
+      ],
+      [
+       -74.18170818223288,
+       40.7197443602663
+      ],
+      [
+       -74.18203398491211,
+       40.719854927277005
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "record_id": "nwk-ord-25-1195-b2797-l4",
+    "agreement_id": "nwk-ord-25-1195",
+    "parcel_id": "0714_2797_4",
+    "block": "2797",
+    "lot": "4",
+    "municipality": "Newark",
+    "program_type": "tax_abatement",
+    "status": "unknown",
+    "status_as_of": "2025-12-17",
+    "source_url": "https://webapi.legistar.com/v1/newark/matters/1610479",
+    "ordinance_id": "25-1195",
+    "project_id": "nwk-1213-1221-gibson-blvd",
+    "address": "1213 MAYOR GIBSON",
+    "notes": "Geometry: NJGIN statewide parcel composite (parcel last updated 2015-01-15), matched by block/lot. Status unknown: ordinance adopted 2025-12-17; execution/effectiveness of the agreement not established."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -74.18207387896643,
+       40.719791895499256
+      ],
+      [
+       -74.18207708629735,
+       40.71979298414682
+      ],
+      [
+       -74.18207861623344,
+       40.719790365826015
+      ],
+      [
+       -74.18222475834686,
+       40.71954715350267
+      ],
+      [
+       -74.18189350482022,
+       40.71943335867956
+      ],
+      [
+       -74.18174613013002,
+       40.719680673004646
+      ],
+      [
+       -74.18207387896643,
+       40.719791895499256
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "record_id": "nwk-ord-25-1195-b2797-l5",
+    "agreement_id": "nwk-ord-25-1195",
+    "parcel_id": "0714_2797_5",
+    "block": "2797",
+    "lot": "5",
+    "municipality": "Newark",
+    "program_type": "tax_abatement",
+    "status": "unknown",
+    "status_as_of": "2025-12-17",
+    "source_url": "https://webapi.legistar.com/v1/newark/matters/1610479",
+    "ordinance_id": "25-1195",
+    "project_id": "nwk-1213-1221-gibson-blvd",
+    "address": "1215-21 MAYOR GIBSON",
+    "notes": "Geometry: NJGIN statewide parcel composite (parcel last updated 2015-01-15), matched by block/lot. Status unknown: ordinance adopted 2025-12-17; execution/effectiveness of the agreement not established."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -74.1821693589609,
+       40.7198248410405
+      ],
+      [
+       -74.18218458208368,
+       40.71983011091113
+      ],
+      [
+       -74.18233253366238,
+       40.71958417643089
+      ],
+      [
+       -74.18222475834686,
+       40.71954715350267
+      ],
+      [
+       -74.18207861623344,
+       40.719790365826015
+      ],
+      [
+       -74.18207708629735,
+       40.71979298414682
+      ],
+      [
+       -74.1821693589609,
+       40.7198248410405
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "record_id": "nwk-ord-25-1195-b2797-l9",
+    "agreement_id": "nwk-ord-25-1195",
+    "parcel_id": "0714_2797_9",
+    "block": "2797",
+    "lot": "9",
+    "municipality": "Newark",
+    "program_type": "tax_abatement",
+    "status": "unknown",
+    "status_as_of": "2025-12-17",
+    "source_url": "https://webapi.legistar.com/v1/newark/matters/1610479",
+    "ordinance_id": "25-1195",
+    "project_id": "nwk-1213-1221-gibson-blvd",
+    "address": "124 MILLER ST",
+    "notes": "Geometry: NJGIN statewide parcel composite (parcel last updated 2015-01-15), matched by block/lot. Status unknown: ordinance adopted 2025-12-17; execution/effectiveness of the agreement not established."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -74.2191195585017,
+       40.74518291402966
+      ],
+      [
+       -74.21901935244507,
+       40.745183499576626
+      ],
+      [
+       -74.21889298165094,
+       40.74539814248813
+      ],
+      [
+       -74.21897176642102,
+       40.74542583031804
+      ],
+      [
+       -74.2191195585017,
+       40.74518291402966
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "record_id": "nwk-ord-26-0264-b4207-l12",
+    "agreement_id": "nwk-ord-26-0264",
+    "parcel_id": "0714_4207_12",
+    "block": "4207",
+    "lot": "12",
+    "municipality": "Newark",
+    "program_type": "tax_abatement",
+    "status": "unknown",
+    "status_as_of": "2026-05-06",
+    "source_url": "https://webapi.legistar.com/v1/newark/matters/1611256",
+    "ordinance_id": "26-0264",
+    "project_id": "nwk-763-767-s-orange-ave",
+    "address": "763 SOUTH ORANGE AVE",
+    "notes": "Geometry: NJGIN statewide parcel composite (parcel last updated 2015-01-15), matched by block/lot. Status unknown: ordinance adopted 2026-05-06; execution/effectiveness of the agreement not established."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -74.21921991256824,
+       40.74518232965633
+      ],
+      [
+       -74.2191195585017,
+       40.74518291402966
+      ],
+      [
+       -74.21897176642102,
+       40.74542583031804
+      ],
+      [
+       -74.21905445429462,
+       40.74545489559409
+      ],
+      [
+       -74.21921991256824,
+       40.74518232965633
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "record_id": "nwk-ord-26-0264-b4207-l13",
+    "agreement_id": "nwk-ord-26-0264",
+    "parcel_id": "0714_4207_13",
+    "block": "4207",
+    "lot": "13",
+    "municipality": "Newark",
+    "program_type": "tax_abatement",
+    "status": "unknown",
+    "status_as_of": "2026-05-06",
+    "source_url": "https://webapi.legistar.com/v1/newark/matters/1611256",
+    "ordinance_id": "26-0264",
+    "project_id": "nwk-763-767-s-orange-ave",
+    "address": "765-767 SOUTH ORANGE AVE",
+    "notes": "Geometry: NJGIN statewide parcel composite (parcel last updated 2015-01-15), matched by block/lot. Status unknown: ordinance adopted 2026-05-06; execution/effectiveness of the agreement not established."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -74.21931985099994,
+       40.745181745986216
+      ],
+      [
+       -74.21921991256824,
+       40.74518232965633
+      ],
+      [
+       -74.21905445429462,
+       40.74545489559409
+      ],
+      [
+       -74.2191368974979,
+       40.74548387195741
+      ],
+      [
+       -74.21931985099994,
+       40.745181745986216
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "record_id": "nwk-ord-26-0264-b4207-l14",
+    "agreement_id": "nwk-ord-26-0264",
+    "parcel_id": "0714_4207_14",
+    "block": "4207",
+    "lot": "14",
+    "municipality": "Newark",
+    "program_type": "tax_abatement",
+    "status": "unknown",
+    "status_as_of": "2026-05-06",
+    "source_url": "https://webapi.legistar.com/v1/newark/matters/1611256",
+    "ordinance_id": "26-0264",
+    "project_id": "nwk-763-767-s-orange-ave",
+    "address": "",
+    "notes": "Geometry: NJGIN statewide parcel composite (parcel last updated 2015-01-15), matched by block/lot. Status unknown: ordinance adopted 2026-05-06; execution/effectiveness of the agreement not established."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -74.21862371010678,
+       40.745185807597
+      ],
+      [
+       -74.21852736204598,
+       40.74518636879998
+      ],
+      [
+       -74.21837561431177,
+       40.74544857436424
+      ],
+      [
+       -74.2184538509142,
+       40.7454762044725
+      ],
+      [
+       -74.21862371010678,
+       40.745185807597
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "record_id": "nwk-ord-26-0282-b4208-l12",
+    "agreement_id": "nwk-ord-26-0282",
+    "parcel_id": "0714_4208_12",
+    "block": "4208",
+    "lot": "12",
+    "municipality": "Newark",
+    "program_type": "tax_abatement",
+    "status": "unknown",
+    "status_as_of": "2026-05-06",
+    "source_url": "https://webapi.legistar.com/v1/newark/matters/1611274",
+    "ordinance_id": "26-0282",
+    "project_id": "nwk-753-757-s-orange-ave",
+    "address": "753 SOUTH ORANGE AVE",
+    "notes": "Geometry: NJGIN statewide parcel composite (parcel last updated 2015-01-15), matched by block/lot. Status unknown: ordinance adopted 2026-05-06; execution/effectiveness of the agreement not established."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -74.21872149337628,
+       40.745185236302305
+      ],
+      [
+       -74.21862371010678,
+       40.745185807597
+      ],
+      [
+       -74.2184538509142,
+       40.7454762044725
+      ],
+      [
+       -74.21853824659289,
+       40.745506007365734
+      ],
+      [
+       -74.21872149337628,
+       40.745185236302305
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "record_id": "nwk-ord-26-0282-b4208-l13",
+    "agreement_id": "nwk-ord-26-0282",
+    "parcel_id": "0714_4208_13",
+    "block": "4208",
+    "lot": "13",
+    "municipality": "Newark",
+    "program_type": "tax_abatement",
+    "status": "unknown",
+    "status_as_of": "2026-05-06",
+    "source_url": "https://webapi.legistar.com/v1/newark/matters/1611274",
+    "ordinance_id": "26-0282",
+    "project_id": "nwk-753-757-s-orange-ave",
+    "address": "755-757 SOUTH ORANGE AVE",
+    "notes": "Geometry: NJGIN statewide parcel composite (parcel last updated 2015-01-15), matched by block/lot. Status unknown: ordinance adopted 2026-05-06; execution/effectiveness of the agreement not established."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -74.21872149337628,
+       40.745185236302305
+      ],
+      [
+       -74.21853824659289,
+       40.745506007365734
+      ],
+      [
+       -74.21861565093191,
+       40.74553334444339
+      ],
+      [
+       -74.21882094156217,
+       40.745184658173564
+      ],
+      [
+       -74.21872149337628,
+       40.745185236302305
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "record_id": "nwk-ord-26-0282-b4208-l14",
+    "agreement_id": "nwk-ord-26-0282",
+    "parcel_id": "0714_4208_14",
+    "block": "4208",
+    "lot": "14",
+    "municipality": "Newark",
+    "program_type": "tax_abatement",
+    "status": "unknown",
+    "status_as_of": "2026-05-06",
+    "source_url": "https://webapi.legistar.com/v1/newark/matters/1611274",
+    "ordinance_id": "26-0282",
+    "project_id": "nwk-753-757-s-orange-ave",
+    "address": "",
+    "notes": "Geometry: NJGIN statewide parcel composite (parcel last updated 2015-01-15), matched by block/lot. Status unknown: ordinance adopted 2026-05-06; execution/effectiveness of the agreement not established."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -74.23191127019676,
+       40.73796782820352
+      ],
+      [
+       -74.2322393467584,
+       40.73808217617294
+      ],
+      [
+       -74.23230797017385,
+       40.73797003134971
+      ],
+      [
+       -74.23197931784277,
+       40.73785735193669
+      ],
+      [
+       -74.23191127019676,
+       40.73796782820352
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "record_id": "nwk-ord-26-0289-b4100-l75",
+    "agreement_id": "nwk-ord-26-0289",
+    "parcel_id": "0714_4100_75",
+    "block": "4100",
+    "lot": "75",
+    "municipality": "Newark",
+    "program_type": "tax_abatement",
+    "status": "unknown",
+    "status_as_of": "2026-05-06",
+    "source_url": "https://webapi.legistar.com/v1/newark/matters/1611281",
+    "ordinance_id": "26-0289",
+    "project_id": "nwk-247-249-stuyvesant-ave",
+    "address": "247-249 STUYVESANT AVE",
+    "notes": "Geometry: NJGIN statewide parcel composite (parcel last updated 2015-01-15), matched by block/lot. Status unknown: ordinance adopted 2026-05-06; execution/effectiveness of the agreement not established."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -74.16054500877742,
+       40.78347546135746
+      ],
+      [
+       -74.16129823249038,
+       40.78379277770266
+      ],
+      [
+       -74.16140635404898,
+       40.78358561183785
+      ],
+      [
+       -74.1610680695401,
+       40.78348430346041
+      ],
+      [
+       -74.16108458126253,
+       40.78345279814497
+      ],
+      [
+       -74.16105875805967,
+       40.783441896364025
+      ],
+      [
+       -74.16097983312797,
+       40.78340857611399
+      ],
+      [
+       -74.1609009071044,
+       40.783375253104886
+      ],
+      [
+       -74.16082198588083,
+       40.78334193365815
+      ],
+      [
+       -74.16070359828818,
+       40.78329195076737
+      ],
+      [
+       -74.16058521085989,
+       40.78324197045713
+      ],
+      [
+       -74.16050628523207,
+       40.783208647178725
+      ],
+      [
+       -74.16042736440878,
+       40.78317532656215
+      ],
+      [
+       -74.16030238704423,
+       40.783346356348204
+      ],
+      [
+       -74.16035265382823,
+       40.78336377843667
+      ],
+      [
+       -74.16051962627566,
+       40.78345318275656
+      ],
+      [
+       -74.16054500877742,
+       40.78347546135746
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "record_id": "nwk-ord-25-1329-b841-l26",
+    "agreement_id": "nwk-ord-25-1329",
+    "parcel_id": "0714_841_26",
+    "block": "841",
+    "lot": "26",
+    "municipality": "Newark",
+    "program_type": "tax_abatement",
+    "status": "unknown",
+    "status_as_of": "2026-01-07",
+    "source_url": "https://webapi.legistar.com/v1/newark/matters/1610613",
+    "ordinance_id": "25-1329",
+    "project_id": "nwk-905-913-mt-prospect-ave",
+    "address": "905-913 MT PROSPECT AVE",
+    "notes": "Geometry: NJGIN statewide parcel composite (parcel last updated 2015-07-23), matched by block/lot. Status unknown: ordinance adopted 2026-01-07; execution/effectiveness of the agreement not established."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -74.16054500877742,
+       40.78347546135746
+      ],
+      [
+       -74.16073926412152,
+       40.783645955966364
+      ],
+      [
+       -74.16124905544342,
+       40.783887000287415
+      ],
+      [
+       -74.16129823249038,
+       40.78379277770266
+      ],
+      [
+       -74.16054500877742,
+       40.78347546135746
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "record_id": "nwk-ord-25-1329-b841-l37",
+    "agreement_id": "nwk-ord-25-1329",
+    "parcel_id": "0714_841_37",
+    "block": "841",
+    "lot": "37",
+    "municipality": "Newark",
+    "program_type": "tax_abatement",
+    "status": "unknown",
+    "status_as_of": "2026-01-07",
+    "source_url": "https://webapi.legistar.com/v1/newark/matters/1610613",
+    "ordinance_id": "25-1329",
+    "project_id": "nwk-905-913-mt-prospect-ave",
+    "address": "",
+    "notes": "Geometry: NJGIN statewide parcel composite (parcel last updated 2015-07-23), matched by block/lot. Status unknown: ordinance adopted 2026-01-07; execution/effectiveness of the agreement not established."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -74.1650165785914,
+       40.73844135405718
+      ],
+      [
+       -74.1647571902219,
+       40.737958548924
+      ],
+      [
+       -74.16471269797395,
+       40.737875734487304
+      ],
+      [
+       -74.16469919276527,
+       40.73785060024465
+      ],
+      [
+       -74.16413444002355,
+       40.73800334056843
+      ],
+      [
+       -74.16429257362593,
+       40.738435908485116
+      ],
+      [
+       -74.16439516869235,
+       40.7387069798589
+      ],
+      [
+       -74.16441916155235,
+       40.738754110074524
+      ],
+      [
+       -74.16445593516718,
+       40.73879620530346
+      ],
+      [
+       -74.16449809051122,
+       40.73882786749048
+      ],
+      [
+       -74.16455389280335,
+       40.73885530501862
+      ],
+      [
+       -74.16461615337622,
+       40.73887295833723
+      ],
+      [
+       -74.16468195183849,
+       40.738879999412866
+      ],
+      [
+       -74.16469485358891,
+       40.738880099934484
+      ],
+      [
+       -74.1648118265791,
+       40.738875578282524
+      ],
+      [
+       -74.16489266745835,
+       40.73887164327119
+      ],
+      [
+       -74.1649377706388,
+       40.738869449780275
+      ],
+      [
+       -74.16496504334998,
+       40.73886236563454
+      ],
+      [
+       -74.16498441239447,
+       40.73884732432324
+      ],
+      [
+       -74.16499122219425,
+       40.738828341588466
+      ],
+      [
+       -74.16500550860773,
+       40.73856091520512
+      ],
+      [
+       -74.1650165785914,
+       40.73844135405718
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "record_id": "nwk-ord-26-0549-b129-l1",
+    "agreement_id": "nwk-ord-26-0549",
+    "parcel_id": "0714_129_1",
+    "block": "129",
+    "lot": "1",
+    "municipality": "Newark",
+    "program_type": "tax_abatement",
+    "status": "unknown",
+    "status_as_of": "2026-07-15",
+    "source_url": "https://webapi.legistar.com/v1/newark/matters/1611541",
+    "ordinance_id": "26-0549",
+    "project_id": "",
+    "address": "1-33 CENTRE PL",
+    "notes": "Geometry: NJGIN statewide parcel composite (parcel last updated 2015-01-15), matched by block/lot. 10-year extension ordinance adopted 2026-07-15; underlying abatement dates not read."
+   }
+  }
+ ]
+}

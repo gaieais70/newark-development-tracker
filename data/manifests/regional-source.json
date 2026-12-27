@@ -1,0 +1,61 @@
+{
+  "captured_on": "2026-12-24",
+  "files": {
+    "areas": {
+      "file": "public/data/regional/municipal-areas.geojson",
+      "bytes": 20739,
+      "sha256": "b834aa4bf36a9e02871d98cddd7d9f03494411485465d7a889c06c2de4a880f6",
+      "label": "Regional municipal areas",
+      "scope": "Newark and the 12 Hudson County municipalities, simplified for screening. Not a survey or legal boundary.",
+      "publisher": "OpenStreetMap contributors, through Overture Maps",
+      "vintage": "2026-12-16",
+      "source_url": "https://overturemaps.org/",
+      "note": "Open Database License 1.0. Overture division_area release 2026-12-16.0, simplified to 0.00008 degrees."
+    },
+    "stations": {
+      "file": "public/data/regional/stations.geojson",
+      "bytes": 18191,
+      "sha256": "ac73806846d23118752e0c524bc67f83dfe88a1d8f883a1f0cc2c17a1436ac53",
+      "label": "Rail, light rail, PATH and ferry stations",
+      "scope": "Stations inside or beside the 13 municipalities. Weekday trips count both directions and exist only for NJ TRANSIT rail and light rail.",
+      "publisher": "NJ TRANSIT; OpenStreetMap contributors",
+      "vintage": "2026-05-20",
+      "source_url": "https://www.njtransit.com/developer-tools",
+      "note": "NJ TRANSIT rail GTFS read from the Mobility Database mirror; PATH and ferry locations from OpenStreetMap through Overture (ODbL 1.0)."
+    },
+    "profiles": {
+      "file": "public/data/regional/municipalities.json",
+      "bytes": 31419,
+      "sha256": "35ca348ab3a313da1f9dd8d0b2a20014e33e0015b785e8f6dcc6c07ac0e94237",
+      "label": "Municipal entitlement profiles",
+      "scope": "2025 tax rates, set-aside rules, approval bodies and local rules for 13 municipalities.",
+      "publisher": "Compiled from sources named on each fact",
+      "vintage": "2025",
+      "source_url": "https://www.nj.gov/treasury/taxation/lpt/taxrate.shtml",
+      "note": "Read through search extracts that quote each document, not from the full documents. Each fact shows its source and basis."
+    },
+    "pipeline": {
+      "file": "public/data/regional/pipeline.json",
+      "bytes": 17736,
+      "sha256": "9f0b5df4b8c658138257c59ae637830a3d674abc026b82ab5bb68f0776cf5438",
+      "label": "Regional project pipeline",
+      "scope": "Large projects reported in press and municipal documents. Not a complete list and not an official status.",
+      "publisher": "Compiled from sources named on each project",
+      "vintage": null,
+      "source_url": null,
+      "note": "Coordinates come from National Address Database points or stated intersections; see location basis on each record."
+    },
+    "opportunityZones": {
+      "file": "public/data/regional/opportunity-zones.geojson",
+      "bytes": 35997,
+      "sha256": "ad43ad60f6141e8629d5971c5cbd2ca7c3910df2d4faa892a1c8f00d1f2b5f02",
+      "label": "Opportunity Zones from 2027",
+      "scope": "The 30 tracts in Newark and Hudson County on the Treasury list that takes effect January 1, 2027.",
+      "publisher": "US Treasury, CDFI Fund; US Census Bureau through NJOGIS",
+      "vintage": "2026-11-05",
+      "source_url": "https://www.cdfifund.gov/system/files/2026-11/final_oz2_designations.xlsx",
+      "note": "Tract outlines are 2020 Census tracts, assigned to a municipality by interior point.",
+      "source_sha256": "c04f6cdf0db717c21bb03aa46b655a5f016b3a7b0477e2ed8799ce8bfb4b5efd"
+    }
+  }
+}

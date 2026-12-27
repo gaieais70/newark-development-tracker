@@ -1,0 +1,68 @@
+.maplibregl-ctrl-attrib { font-size: 11px; }
+.maplibregl-ctrl-group { overflow: hidden; border-radius: 5px !important; box-shadow: 0 1px 8px rgba(28, 46, 48, .18) !important; }
+.maplibregl-ctrl button { min-height: 29px; }
+.maplibregl-ctrl button:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.maplibregl-popup-content { max-width: 300px; padding: 12px 14px; border-radius: 5px; font-family: inherit; }
+.search-tools > label { display: block; margin-bottom: 6px; color: var(--rail-muted); font-size: .84rem; line-height: 1.4; }
+.search-tools input[type="search"] { width: 100%; padding: 9px 10px; border: 1px solid #c3cdd8; border-radius: 5px; color: var(--ink); background: #fff; }
+.search-tools [data-search-count] { margin: 8px 0 3px; color: var(--ink); font-size: .82rem; font-weight: 650; }
+.search-tools [data-search-guidance] { margin: 4px 0; }
+.search-tools [data-search-announcement] { margin: 6px 0 0; color: #8a5a0a; font-size: .8rem; line-height: 1.4; }
+.search-results { display: grid; gap: 7px; margin: 7px 0 0; padding: 0; list-style: none; }
+.search-result { padding: 8px 9px; border-left: 2px solid var(--accent); background: var(--paper); }
+.search-result p { margin: 0; color: var(--ink); font-size: .8rem; line-height: 1.35; overflow-wrap: anywhere; }
+.search-result .search-result-context { margin-top: 3px; color: var(--rail-muted); }
+.search-result button { width: 100%; min-height: 38px; margin: 6px 0 0; border-color: #c3cdd8; color: var(--ink); background: var(--accent-soft); }
+.export-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+.export-actions button { min-height: 40px; margin: 0; padding: 4px 7px; font-size: .78rem; }
+[data-export-status] { min-height: 1.2em; margin: 5px 0 0; color: var(--rail-muted); font-size: .78rem; line-height: 1.4; }
+[data-municipality-local-status] { margin: 5px 0; color: #8a5a0a; }
+[data-municipality-provenance] { margin: 4px 0 8px; padding-left: 18px; color: var(--ink); font-size: .75rem; line-height: 1.4; overflow-wrap: anywhere; }
+[data-clear-municipalities] { width: 100%; }
+[data-clear-municipalities][hidden] { display: none; }
+.export-actions button:disabled { cursor: not-allowed; opacity: .55; }
+.view-link-tools > button[data-copy-view-link] { width: 100%; margin: 2px 0; border-color: var(--accent); color: var(--ink); background: var(--accent); font-weight: 650; }
+.view-link-tools [data-view-link-privacy] { margin: 7px 0; }
+.view-link-tools [data-view-link-status] { min-height: 1.2em; margin: 5px 0; color: var(--ink); font-size: .8rem; line-height: 1.4; }
+.view-link-tools [data-view-link-issues] { margin: 4px 0; padding-left: 18px; color: #8a5a0a; font-size: .78rem; line-height: 1.4; overflow-wrap: anywhere; }
+.view-link-tools [data-view-link-issues]:empty { display: none; }
+.view-link-tools label[for="view-link-fallback"] { display: block; margin: 5px 0; color: var(--ink); font-size: .82rem; }
+.view-link-tools [data-view-link-fallback-label][hidden] { display: none; }
+.view-link-tools [data-view-link-fallback] { width: 100%; min-width: 0; padding: 8px; border: 1px solid #c3cdd8; border-radius: 4px; color: var(--ink); background: var(--paper); font-size: .78rem; }
+.view-link-tools [data-view-link-fallback][hidden] { display: none; }
+.source-panel-host { margin: 10px 0 0; }
+.source-panel { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.source-panel > summary { min-height: 48px; padding: 13px 6px; color: var(--accent); cursor: pointer; font-size: .91rem; font-weight: 680; }
+.source-panel > summary::marker { color: #8a5a0a; }
+.source-panel__list { display: grid; gap: 6px; margin: 0 0 10px; padding: 0; list-style: none; }
+.source-panel__item { padding: 9px 10px; border-left: 2px solid #9aa7b5; background: var(--paper); overflow-wrap: anywhere; }
+.source-panel__item[data-status="loaded"] { border-left-color: var(--accent); }
+.source-panel__item[data-status="unavailable"] { border-left-color: #8a5a0a; }
+.source-panel__item h3 { margin: 0; color: var(--ink); font-size: .84rem; line-height: 1.3; }
+.source-panel__item p { margin: 4px 0 0; color: var(--rail-muted); font-size: .75rem; line-height: 1.42; }
+.source-panel__item .source-panel__status { color: var(--accent); font-weight: 700; }
+.source-panel__item[data-status="unavailable"] .source-panel__status { color: #8a5a0a; }
+.source-panel__item .source-panel__count { color: #8a5a0a; font-variant-numeric: tabular-nums; }
+.source-panel__item a { overflow-wrap: anywhere; }
+.source-panel :focus-visible { outline-color: #8a5a0a; }
+@media (max-width: 790px) {
+  .source-panel__item { padding: 10px 11px; }
+  .view-link-tools [data-view-link-fallback] { font-size: 16px; }
+}
+.layer-list input[data-layer="housingSites"]:disabled { cursor: not-allowed; opacity: .58; }
+.permit-activity-host { margin-top: 9px; padding-top: 7px; border-top: 1px solid var(--line); }
+.permit-activity { color: var(--ink); }
+.permit-activity > summary { min-height: 40px; padding: 9px 2px; color: var(--accent); cursor: pointer; font-size: .86rem; font-weight: 670; }
+.permit-activity__content { max-height: 290px; overflow: auto; }
+.permit-activity__content > p { margin: 5px 0; color: var(--rail-muted); font-size: .75rem; line-height: 1.4; }
+.permit-activity__status { color: #8a5a0a !important; font-weight: 650; }
+.permit-activity__empty { color: var(--rail-muted); }
+.permit-activity__ward-summary { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+.permit-activity__ward-summary h4 { margin: 0 0 4px; color: var(--ink); font-size: .78rem; }
+.permit-activity__content table { width: 100%; min-width: 445px; border-collapse: collapse; color: var(--ink); font-size: .7rem; font-variant-numeric: tabular-nums; }
+.permit-activity__content caption { padding: 5px 0; color: var(--ink); text-align: left; font-size: .75rem; font-weight: 650; }
+.permit-activity__content th, .permit-activity__content td { padding: 4px 5px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.permit-activity__content th:first-child, .permit-activity__content td:first-child { text-align: left; }
+.permit-activity__total { display: block; color: #8a5a0a; }
+.permit-activity__bar { margin-top: 3px; border-radius: 2px; overflow: hidden; }
+.permit-activity__bar > span { background: #4aa5c7 !important; }

@@ -1,0 +1,30 @@
+{
+  "name": "newark-development-tracker",
+  "version": "1.0.0",
+  "description": "Site screening, feasibility, and development data for Newark and Hudson County, New Jersey",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "start": "vite",
+    "dev": "vite",
+    "preview": "vite preview",
+    "build": "vite build",
+    "test": "node --test",
+    "validate:data": "node scripts/validate-data.mjs",
+    "fetch:abatements": "node scripts/fetch-abatement-ordinances.mjs",
+    "build:catalogs": "node scripts/build-verified-catalogs.mjs",
+    "check:sources": "node scripts/check-sources.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "6.0.0",
+    "maplibre-gl": "6.4.1",
+    "three": "0.186.1"
+  },
+  "devDependencies": {
+    "jsdom": "27.4.0",
+    "vite": "8.3.7"
+  }
+}

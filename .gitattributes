@@ -1,0 +1,4 @@
+public/data/raw/** -text
+public/data/official/** -text
+data/verified-candidates/** -text
+public/data/verified/** -text
