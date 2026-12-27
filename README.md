@@ -41,6 +41,7 @@ When you screen a site, the browser sends that location to public map services r
 - Some sources state no publisher, date, or reuse license. Check the source before you rely on or republish a record.
 - "Approved" on a Newark ordinance project means that the council adopted a tax abatement. It does not mean that the project has land-use approval or is being built.
 - Rents, costs, and cap rates in the feasibility model are placeholders to replace with your own.
+- Not every local rule is confirmed. Each one shows whether it is confirmed, partly confirmed, or unverified, and [the verification report](docs/rules-verification.md) lists the results by town.
 - Zoning is shown for Newark, Jersey City, and Hoboken only. A redevelopment plan can override it.
 - Lot areas are measured from tax map outlines, not a survey.
 

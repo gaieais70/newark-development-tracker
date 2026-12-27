@@ -1,6 +1,6 @@
 import { el, miles, number, sourceLink, statusLabel } from './dom.js';
 import { basisText } from './export.js';
-import { STATION_MODES } from './data.js';
+import { REVIEW_LABELS, STATION_MODES } from './data.js';
 
 export function factList(document, facts) {
   return el(document, 'ul', null, { class: 'desk-facts' }, facts.map((fact) => el(document, 'li', null, {}, [
@@ -17,7 +17,9 @@ export const newZoneText = (zone) => (zone ? `Yes, census tract ${zone.tract}` :
 
 export function setAsideText(rule) {
   if (rule.status === 'verify') return 'Not confirmed';
-  return `${rule.set_aside_pct}% from ${rule.threshold_units} units${rule.status === 'conditional' ? ', if triggered' : ''}`;
+  const tiers = rule.tiers ?? [{ min_units: rule.threshold_units, pct: rule.set_aside_pct }];
+  const shares = tiers.length === 1 && tiers[0].min_units <= 1 ? `${tiers[0].pct}% of units` : tiers.map((tier) => `${tier.pct}% from ${tier.min_units} units`).join(', ');
+  return `${shares}${rule.status === 'conditional' ? ', if triggered' : ''}${rule.in_lieu ? ', or payment in lieu' : ''}${rule.review === 'confirmed' ? '' : ` (${REVIEW_LABELS[rule.review].toLowerCase()})`}`;
 }
 
 export function renderScreen(document, result, regional) {
@@ -44,7 +46,7 @@ export function renderScreen(document, result, regional) {
       el(document, 'button', 'Copy link', { type: 'button', 'data-desk-action': 'copy-link' }),
     ]),
     section(document, 'Who approves it', [el(document, 'p', town.approvals), el(document, 'p', null, {}, [sourceLink(document, town.zoning_code_url, 'Open the zoning code or plan')])]),
-    section(document, `What governs ${town.name}`, [factList(document, [{ topic: 'set-aside', text: town.inclusionary.note, source_url: town.inclusionary.source_url ?? town.zoning_code_url, basis: town.inclusionary.basis ?? 'official' }, ...town.facts])]),
+    section(document, `What governs ${town.name}`, [factList(document, [{ topic: 'set-aside', text: town.inclusionary.note, source_url: town.inclusionary.source_url ?? town.zoning_code_url, basis: town.inclusionary.basis ?? 'official', as_of: town.inclusionary.as_of, review: town.inclusionary.review }, ...town.facts])]),
     section(document, 'Transit', [el(document, 'ul', null, { class: 'desk-list' }, stations.map((station) => el(document, 'li', null, {}, [
       el(document, 'strong', station.name), el(document, 'span', `${STATION_MODES[station.mode]}, ${miles(station.meters)}, about ${station.minutes} min walk${station.weekday_trips ? `, ${number(station.weekday_trips)} weekday trains` : ''}`),
     ]))), el(document, 'p', `Walk times assume a 25% detour over the straight line. Train counts cover both directions on ${regional.serviceDate?.replace(/(\d{4})(\d\d)(\d\d)/, '$1-$2-$3')}; PATH and ferry frequency is not included.`, { class: 'desk-muted' })]),

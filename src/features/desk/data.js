@@ -4,6 +4,7 @@ const FILES = { areas: 'municipal-areas.geojson', profiles: 'municipalities.json
 export const PIPELINE_STATUSES = Object.freeze(['proposed', 'approved', 'under_construction', 'completed', 'denied']);
 export const STATION_MODES = Object.freeze({ path: 'PATH', commuter_rail: 'NJ TRANSIT rail', light_rail: 'Light rail', ferry: 'Ferry' });
 export const BASIS_LABELS = Object.freeze({ official: 'Official document', legal: 'Law firm', press: 'Press', 'third-party': 'Third party' });
+export const REVIEW_LABELS = Object.freeze({ confirmed: 'Confirmed', partial: 'Partly confirmed', unverified: 'Unverified' });
 
 const finite = (value) => typeof value === 'number' && Number.isFinite(value);
 const inRegion = (lon, lat) => finite(lon) && finite(lat) && lon > -74.35 && lon < -73.9 && lat > 40.6 && lat < 40.9;
@@ -22,9 +23,14 @@ export function validateRegional({ areas, profiles, stations, pipeline, opportun
     const rule = item.inclusionary;
     check(['mandatory', 'conditional', 'verify'].includes(rule?.status), `${item.name}: unknown inclusionary status`);
     check(rule.status === 'verify' || (finite(rule.set_aside_pct) && finite(rule.threshold_units) && httpUrl(rule.source_url)), `${item.name}: inclusionary rule needs a rate, threshold, and source`);
+    check(Object.hasOwn(REVIEW_LABELS, rule.review), `${item.name}: inclusionary rule needs a review status`);
+    check(!rule.tiers || (rule.tiers.every((tier, index) => finite(tier.min_units) && finite(tier.pct) && (!index || tier.min_units > rule.tiers[index - 1].min_units))
+      && rule.tiers[0]?.min_units === rule.threshold_units && rule.tiers[0].pct === rule.set_aside_pct), `${item.name}: set-aside tiers are invalid`);
   }
   for (const fact of [...(profiles.statewide ?? []), ...municipalities.flatMap((item) => item.facts)]) {
     check(fact.text && httpUrl(fact.source_url) && Object.hasOwn(BASIS_LABELS, fact.basis), `a profile fact is missing its source: ${fact.text?.slice(0, 40)}`);
+    check(Object.hasOwn(REVIEW_LABELS, fact.review), `a profile fact is missing its review status: ${fact.text.slice(0, 40)}`);
+    check(fact.review !== 'confirmed' || fact.basis === 'official', `a confirmed fact needs an official source: ${fact.text.slice(0, 40)}`);
   }
   for (const { geometry, properties } of stations?.features ?? []) {
     check(inRegion(...(geometry?.coordinates ?? [])) && Object.hasOwn(STATION_MODES, properties?.mode), `station ${properties?.name} is invalid`);
@@ -42,7 +48,7 @@ export function validateRegional({ areas, profiles, stations, pipeline, opportun
   for (const { properties, geometry } of zones) check(/^340(13|17)\d{6}$/.test(properties.geoid) && ids.has(properties.municipality) && /Polygon$/.test(geometry?.type), `Opportunity Zone tract ${properties.geoid} is invalid`);
   check(seen.size > 0, 'the regional pipeline is empty');
   return { areas, municipalities, statewide: profiles.statewide ?? [], method: profiles.method ?? '', checkedOn: profiles.checked_on ?? null,
-    stations: stations.features, serviceDate: stations.service_date ?? null, pipeline: pipeline.projects, pipelineNote: pipeline.note ?? '', opportunityZones };
+    stations: stations.features, serviceDate: stations.service_date ?? null, pipeline: pipeline.projects, pipelineCheckedOn: pipeline.checked_on ?? null, pipelineNote: pipeline.note ?? '', opportunityZones };
 }
 
 export async function loadRegional({ fetchImpl = fetch, baseUrl = import.meta.env?.BASE_URL ?? '/' } = {}) {
@@ -61,7 +67,7 @@ export function pipelineRecords(regional) {
   return regional.pipeline.map((item) => ({
     id: item.id, kind: 'project', title: item.name, status: item.status, asOf: item.source_date, sourceUrl: item.source_url,
     coordinates: [item.longitude, item.latitude], geometry: { type: 'Point', coordinates: [item.longitude, item.latitude] },
-    catalogNote: `Regional pipeline record from ${item.source_name}, checked ${regional.checkedOn}. Not an official status.`,
+    catalogNote: `Regional pipeline record from ${item.source_name}, checked ${regional.pipelineCheckedOn}. Not an official status.`,
     raw: { municipality: names.get(item.municipality), address: item.address, units: item.units, affordable_units: item.affordable_units,
       stories: item.stories, developer: item.developer, description: item.note, location_basis: item.location_basis },
   }));

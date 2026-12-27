@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadRegional, pipelineRecords, validateRegional } from '../../src/features/desk/data.js';
 import { municipalityRows, nearestStations, screenSite } from '../../src/features/desk/screen.js';
+import { setAsideText } from '../../src/features/desk/screen-view.js';
 import { feasibilityCsv, municipalitiesCsv, pipelineCsv } from '../../src/features/desk/export.js';
 import { computeFeasibility, defaultInputs } from '../../src/features/desk/feasibility.js';
 import { sortRows } from '../../src/features/desk/tables-view.js';
@@ -59,6 +60,10 @@ test('validation rejects unsourced facts, repeated ids, and misplaced projects',
   assert.throws(await broken((raw) => { raw.profiles.municipalities[0].facts[0].source_url = null; }), /missing its source/);
   assert.throws(await broken((raw) => { raw.pipeline.projects[1].id = raw.pipeline.projects[0].id; }), /pipeline id/);
   assert.throws(await broken((raw) => { raw.pipeline.projects[0].longitude = 74; }), /location is invalid/);
+  assert.throws(await broken((raw) => { delete raw.profiles.municipalities[0].facts[0].review; }), /missing its review status/);
+  assert.throws(await broken((raw) => { delete raw.profiles.municipalities[0].inclusionary.review; }), /needs a review status/);
+  assert.throws(await broken((raw) => { Object.assign(raw.profiles.municipalities[0].facts[0], { review: 'confirmed', basis: 'press' }); }), /needs an official source/);
+  assert.throws(await broken((raw) => { raw.profiles.municipalities.find(({ id }) => id === 'union-city').inclusionary.tiers.reverse(); }), /tiers are invalid/);
   assert.throws(await broken((raw) => { raw.profiles.municipalities.pop(); }), /do not match/);
 });
 
@@ -104,4 +109,12 @@ test('diligence separates a new zone from a 2018 zone that lapsed', () => {
   const note = (zones) => screenSite([-74.1724, 40.7357], { regional: { ...regional, opportunityZones: zones }, oz: everywhere }).diligence.find((item) => item.title === 'Opportunity Zone').text;
   assert.match(note(everywhere), /designated from January 1, 2027/);
   assert.match(note({ type: 'FeatureCollection', features: [] }), /not designated again.*Notice 2026-40/);
+});
+
+test('a set-aside shows its tiers, payment option, and review status', () => {
+  const rule = (id) => setAsideText(regional.municipalities.find((item) => item.id === id).inclusionary);
+  assert.equal(rule('newark'), '20% from 15 units');
+  assert.equal(rule('union-city'), '5% from 20 units, 10% from 50 units, 15% from 200 units, if triggered (partly confirmed)');
+  assert.equal(rule('west-new-york'), '20% of units, or payment in lieu');
+  assert.equal(rule('harrison'), 'Not confirmed');
 });

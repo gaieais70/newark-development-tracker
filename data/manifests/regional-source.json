@@ -25,14 +25,15 @@
     },
     "profiles": {
       "file": "public/data/regional/municipalities.json",
-      "bytes": 31419,
-      "sha256": "35ca348ab3a313da1f9dd8d0b2a20014e33e0015b785e8f6dcc6c07ac0e94237",
+      "bytes": 42864,
+      "sha256": "2e7ae489d9514dfbe1431dbb3ed5a7a35e86a30cc188aebc78e4da21c7052088",
       "label": "Municipal entitlement profiles",
       "scope": "2025 tax rates, set-aside rules, approval bodies and local rules for 13 municipalities.",
       "publisher": "Compiled from sources named on each fact",
       "vintage": "2025",
       "source_url": "https://www.nj.gov/treasury/taxation/lpt/taxrate.shtml",
-      "note": "Read through search extracts that quote each document, not from the full documents. Each fact shows its source and basis."
+      "note": "Compared with official documents on December 27, 2026. Each rule shows its source, basis, and whether it is confirmed, partly confirmed, or unverified.",
+      "checked_on": "2026-12-27"
     },
     "pipeline": {
       "file": "public/data/regional/pipeline.json",

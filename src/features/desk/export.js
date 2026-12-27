@@ -1,6 +1,6 @@
 import { csvRows } from '../../shared/csv.js';
 import { INPUTS, PARKING_TYPES } from './feasibility.js';
-import { BASIS_LABELS } from './data.js';
+import { BASIS_LABELS, REVIEW_LABELS } from './data.js';
 
 const file = (filename, body) => ({ ok: true, filename, mime: 'text/csv;charset=utf-8', body: `\uFEFF${body}\r\n` });
 
@@ -32,11 +32,11 @@ export function feasibilityCsv(values, result, { siteLabel = '', exportedAt }) {
 
 export function municipalitiesCsv(rows, { exportedAt, checkedOn }) {
   return file('municipality-comparison.csv', csvRows([
-    ['municipality', 'county', 'general_tax_rate_2025_per_100', 'effective_tax_rate_2025_per_100', 'tax_per_1m_market_value', 'set_aside_status', 'set_aside_pct', 'set_aside_threshold_units',
+    ['municipality', 'county', 'general_tax_rate_2025_per_100', 'effective_tax_rate_2025_per_100', 'tax_per_1m_market_value', 'set_aside_status', 'set_aside_pct', 'set_aside_threshold_units', 'set_aside_review', 'set_aside_note', 'set_aside_source',
       'path_stations', 'rail_stations', 'opportunity_zone_tracts_2027', 'pipeline_projects', 'pipeline_units', 'tax_source', 'checked_on', 'exported_at'],
     ...rows.map((row) => [row.name, row.county, row.generalRate, row.effectiveRate, row.taxPerMillion, row.inclusionary.status, row.inclusionary.set_aside_pct,
-      row.inclusionary.threshold_units, row.path, row.rail, row.newZones, row.pipelineProjects, row.pipelineUnits, row.profile.tax.source_url, checkedOn, exportedAt]),
-  ], [2, 3, 4, 6, 7, 8, 9, 10, 11, 12]));
+      row.inclusionary.threshold_units, row.inclusionary.review, row.inclusionary.note, row.inclusionary.source_url, row.path, row.rail, row.newZones, row.pipelineProjects, row.pipelineUnits, row.profile.tax.source_url, checkedOn, exportedAt]),
+  ], [2, 3, 4, 6, 7, 11, 12, 13, 14, 15]));
 }
 
 export function pipelineCsv(rows, { exportedAt, checkedOn }) {
@@ -47,7 +47,7 @@ export function pipelineCsv(rows, { exportedAt, checkedOn }) {
   ], [4, 5, 6, 12, 13]));
 }
 
-export const basisText = (fact) => `${BASIS_LABELS[fact.basis] ?? 'Source'}${fact.as_of ? `, ${fact.as_of}` : ''}`;
+export const basisText = (fact) => [REVIEW_LABELS[fact.review], BASIS_LABELS[fact.basis] ?? 'Source', fact.as_of].filter(Boolean).join(', ');
 
 export function findCsv(rows, names, { exportedAt }) {
   return file('site-search.csv', csvRows([

@@ -340,7 +340,9 @@ export function mountDesk({ root, toolsHost, workspace, map, regional, records, 
     form.update();
     if (!town) return;
     const rule = town.inclusionary;
-    const setAside = rule.status === 'mandatory' ? `the ${rule.set_aside_pct}% set-aside` : rule.status === 'conditional' ? `the ${tractShare ?? rule.set_aside_pct}% set-aside${tractShare ? ' for this census tract' : ''} (set it to 0 if the project does not trigger it)` : 'no set-aside, because none was confirmed';
+    const higherTiers = rule.tiers?.slice(1).map((tier) => `${tier.pct}% from ${tier.min_units} units`).join(' and ');
+    const inLieu = rule.in_lieu ? ' (set it to 0 and add the payment to costs if the project will pay in lieu)' : '';
+    const setAside = rule.status === 'mandatory' ? `the ${rule.set_aside_pct}% set-aside${inLieu}` : rule.status === 'conditional' ? `the ${tractShare ?? rule.set_aside_pct}% set-aside${tractShare ? ' for this census tract' : ''} (${higherTiers ? `change it to ${higherTiers}, or ` : ''}set it to 0 if the project does not trigger it)` : 'no set-aside, because none was confirmed';
     siteLabel.textContent = `${town.name}: uses the 2025 effective tax rate and ${setAside}. Stories and coverage are not from the zoning, and rent, cost, and cap rate are not from this site: replace them with your own.`;
   };
   const save = (file, status) => {
@@ -398,7 +400,7 @@ export function mountDesk({ root, toolsHost, workspace, map, regional, records, 
       save(feasibilityCsv(latest.values, latest.result, { ...stamp(), siteLabel: label }), modelMessage);
     },
     'towns-csv': () => save(municipalitiesCsv(townTable.visibleRows(), stamp())),
-    'pipeline-csv': () => save(pipelineCsv(projectTable.visibleRows(), stamp()), pipelineCount),
+    'pipeline-csv': () => save(pipelineCsv(projectTable.visibleRows(), { ...stamp(), checkedOn: regional.pipelineCheckedOn }), pipelineCount),
   };
 
   const onClick = (event) => {

@@ -73,13 +73,13 @@ No vacant-site catalog is bundled, and no municipality boundaries beyond Newark 
 
 ## Regional files
 
-Five files in `public/data/regional/`, captured December 24, 2026. Byte sizes and SHA-256 hashes are in `regional-source.json`.
+Five files in `public/data/regional/`, captured December 24, 2026; the rules in `municipalities.json` were rechecked December 27, 2026. Byte sizes and SHA-256 hashes are in `regional-source.json`.
 
 | File | Contents | Source and limits |
 | --- | --- | --- |
 | `municipal-areas.geojson` | 13 municipal areas | Overture Maps `division_area`, release 2026-12-16.0, from OpenStreetMap. Open Database License 1.0, attribution required. Simplified to 0.00008 degrees. For screening, not a survey. |
 | `stations.geojson` | 62 rail, light rail, PATH, and ferry stations | NJ TRANSIT rail GTFS through the Mobility Database mirror, service date May 20, 2026. PATH and ferry points are from OpenStreetMap through Overture and have no trip counts. |
-| `municipalities.json` | Tax rates, set-asides, approvals, local rules, statewide rules | Each fact has `source_url`, `basis`, and, where known, `as_of`. Read through search extracts, not full documents. A set-aside marked `verify` was not confirmed and is never used as a model input. |
+| `municipalities.json` | Tax rates, set-asides, approvals, local rules, statewide rules | Each fact has `source_url`, `basis`, and, where known, `as_of`. Every rule has a `review` of `confirmed`, `partial`, or `unverified`; a confirmed fact must have an official source. `tiers` holds a set-aside that rises with project size, and `in_lieu` marks one that can be paid instead of built. See `docs/rules-verification.md`. A set-aside with status `verify` was not confirmed and is never used as a model input. |
 | `pipeline.json` | 25 projects | Each has a source, date where confirmed, and `location_basis`. Coordinates come from National Address Database points or stated intersections. `related_ordinance_projects` names records that are also in the Newark ordinance catalog. |
 | `opportunity-zones.geojson` | 30 tracts designated from January 1, 2027 | CDFI Fund list of final designations, published November 5, 2026. All 39 Essex and Hudson GEOIDs were matched to 2020 Census tracts from NJOGIS; 9 Essex tracts outside Newark were left out. |
 

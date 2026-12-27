@@ -58,7 +58,7 @@ export const pipelineColumns = (document) => [
 
 export function renderProfile(document, row) {
   const { profile } = row;
-  return [el(document, 'h3', `${row.name}, ${row.county} County`), el(document, 'p', profile.approvals), el(document, 'p', profile.inclusionary.note),
-    factList(document, profile.facts), el(document, 'p', null, { class: 'desk-actions' }, [sourceLink(document, profile.zoning_code_url, 'Zoning code or plan'), sourceLink(document, profile.tax.source_url, '2025 state tax rate table'),
+  return [el(document, 'h3', `${row.name}, ${row.county} County`), el(document, 'p', profile.approvals),
+    factList(document, [{ ...profile.inclusionary, topic: 'set-aside', text: profile.inclusionary.note }, ...profile.facts]), el(document, 'p', null, { class: 'desk-actions' }, [sourceLink(document, profile.zoning_code_url, 'Zoning code or plan'), sourceLink(document, profile.tax.source_url, '2025 state tax rate table'),
       el(document, 'button', `Model a site in ${row.name}`, { type: 'button', 'data-desk-model-town': row.id })])];
 }
