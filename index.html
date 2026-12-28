@@ -9,11 +9,14 @@
     <title>North Jersey Housing Tracker</title>
   </head>
   <body>
-    <div id="app">
-      <!-- Shown until the scripts arrive, then replaced. -->
-      <div style="height:56px;padding:16px 20px;box-sizing:border-box;color:#fff;background:#1f3a6e;font:700 17px/24px system-ui,sans-serif">North Jersey Housing Tracker</div>
-      <p style="margin:24px 20px;color:#55607a;font:15px/1.5 system-ui,sans-serif">Loading the tracker.</p>
-    </div>
-    <script type="module" src="/src/app/browser.js"></script>
+    <div id="home"><!--overview--></div>
+    <div id="app"></div>
+    <script>
+      if (location.search) { // a link into the app skips the overview
+        document.getElementById('home').hidden = true;
+        /*preload*/
+      }
+    </script>
+    <script type="module" src="/src/home/home.js"></script>
   </body>
 </html>

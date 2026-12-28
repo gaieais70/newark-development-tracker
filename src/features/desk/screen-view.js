@@ -40,9 +40,9 @@ export function renderScreen(document, result, regional) {
       row(document, 'Pipeline within 1 mile', `${number(pipeline.liveUnits)} units in ${pipeline.liveCount} tracked projects`),
     ]),
     el(document, 'div', null, { class: 'desk-actions' }, [
-      el(document, 'button', 'Model this site', { type: 'button', class: 'desk-primary', 'data-desk-action': 'model-site' }),
-      el(document, 'button', 'Save to shortlist', { type: 'button', 'data-desk-action': 'save-site' }),
-      el(document, 'button', 'Print memo', { type: 'button', 'data-desk-action': 'print' }),
+      el(document, 'button', 'Estimate a project here', { type: 'button', class: 'desk-primary', 'data-desk-action': 'model-site' }),
+      el(document, 'button', 'Save site', { type: 'button', 'data-desk-action': 'save-site' }),
+      el(document, 'button', 'Print report', { type: 'button', 'data-desk-action': 'print' }),
       el(document, 'button', 'Copy link', { type: 'button', 'data-desk-action': 'copy-link' }),
     ]),
     section(document, 'Who approves it', [el(document, 'p', town.approvals), el(document, 'p', null, {}, [sourceLink(document, town.zoning_code_url, 'Open the zoning code or plan')])]),

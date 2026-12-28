@@ -18,20 +18,20 @@ import { modelParam } from './site-link.js';
 import { PIPELINE_STATUSES } from './data.js';
 import { mountPolicy } from '../policy/policy-view.js';
 
-// The other policy views share the panel that "Rules by town" opens.
+// The other policy views share the panel that "Compare towns" opens.
 const POLICY_VIEWS = [['laws', 'Laws and votes', 'What passed, what is pending, and when it takes effect'], ['moves', 'Moves from New York', 'People arriving and leaving by county, from tax filings']];
 
 const LOT_ZOOM = 18; // a 25 ft lot is about 13 pixels wide here
 
 // Each tool sits in one section of the app and says what it is for.
 const TOOLS = [
-  { key: 'screen', section: 'sites', label: 'Screen a site', hint: 'Pick a point on the map to see its zoning, flood risk, taxes, and local rules' },
-  { key: 'find', section: 'sites', label: 'Find sites', hint: 'Search for vacant, underbuilt, or publicly owned lots' },
-  { key: 'feasibility', section: 'sites', label: 'Feasibility', hint: 'Test units, cost, yield, and land value' },
-  { key: 'shortlist', section: 'sites', label: 'Shortlist', hint: 'Compare the sites you saved in this browser' },
-  { key: 'policy', section: 'policy', label: 'Rules by town', hint: 'Rent limits, affordable homes owed, permits, and rents in 219 towns' },
+  { key: 'screen', section: 'sites', label: 'Pick a point on the map', hint: 'For land without an address' },
+  { key: 'find', section: 'sites', label: 'Search for lots', hint: 'Vacant, underbuilt, or publicly owned' },
+  { key: 'feasibility', section: 'sites', label: 'Estimate a project', hint: 'Units, cost, yield, and land value' },
+  { key: 'shortlist', section: 'sites', label: 'Saved sites', hint: 'Compare sites saved in this browser' },
+  { key: 'policy', section: 'policy', label: 'Compare towns', hint: 'Rent limits, affordable homes owed, permits, and rents in 219 towns' },
   { key: 'municipalities', section: 'policy', label: 'Taxes and set-asides', hint: 'Tax rates, affordable set-asides, and approvals in Newark and Hudson County' },
-  { key: 'pipeline', section: 'projects', label: 'Large regional projects', hint: 'Status, units, and a source for each' },
+  { key: 'pipeline', section: 'projects', label: 'List of large projects', hint: 'Status, homes, and a source for each' },
 ];
 
 /**
@@ -44,10 +44,10 @@ const TOOLS = [
  * `find(filters, options)` searches lots, and `publishModel(text)` puts changed model inputs in the address;
  * `loadPolicy()` reads the housing policy files, and `publishPolicy(view)` puts the open policy view in the address.
  */
-export function mountDesk({ root, toolHosts, layersHost, onOpen = null, onLayers = null, workspace, map, regional, records, context, selectRecord, showMap, download, lookup = null, neighbours = null, sales = null, find = null, publishSite = null, publishModel = null, loadPolicy = null, publishPolicy = null }) {
+export function mountDesk({ root, toolHosts, layersHost, onOpen = null, onLayers = null, workspace, map, regional, records, context, selectRecord, showMap, download, abatements = 0, locate, lookup = null, neighbours = null, sales = null, find = null, publishSite = null, publishModel = null, loadPolicy = null, publishPolicy = null }) {
   const document = root.ownerDocument;
   const window = document.defaultView;
-  const layers = mountDeskLayers(map, regional, records);
+  const layers = mountDeskLayers(map, regional, records, { abatements });
   const towns = new Map(regional.municipalities.map((item) => [item.id, item]));
   let picking = false; // false, 'site' to place a new site, or 'lots' to add lots to it
   let modelled = null;
@@ -65,43 +65,59 @@ export function mountDesk({ root, toolHosts, layersHost, onOpen = null, onLayers
   // Sidebar tools
   const buttons = new Map(TOOLS.map(({ key, label, hint: purpose }) => [key, el(document, 'button', null, { type: 'button', class: 'tool-button', 'data-desk-tool': key, 'aria-pressed': 'false' }, [el(document, 'strong', label), el(document, 'span', purpose)])]));
   const hint = el(document, 'p', '', { class: 'control-note', role: 'status', 'aria-live': 'polite', 'data-desk-hint': '' });
-  const coordinates = el(document, 'input', null, { type: 'text', 'data-desk-coordinates': '', placeholder: 'Or enter 40.7178, -74.0431', autocomplete: 'off', 'aria-label': 'Latitude and longitude' });
-  const coordinateForm = el(document, 'form', null, { class: 'desk-coordinates' }, [coordinates, el(document, 'button', 'Go', { type: 'submit' })]);
-  coordinateForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const match = coordinates.value.match(/^\s*(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)\s*$/);
-    const [lat, lon] = match ? [Number(match[1]), Number(match[2])] : [NaN, NaN];
-    if (!(Math.abs(lat) <= 90 && Math.abs(lon) <= 180)) { hint.textContent = 'Enter latitude, then longitude, for example 40.7178, -74.0431.'; return; }
-    screenAt([lon, lat], { zoom: 15 });
-  });
+  const address = el(document, 'input', null, { type: 'text', id: 'desk-address', 'data-desk-address': '', placeholder: '280 Grove Street, Jersey City', autocomplete: 'off' });
+  const addressMessage = el(document, 'p', '', { class: 'control-note', role: 'status', 'aria-live': 'polite', 'data-desk-address-status': '' });
+  const checkAddress = async (text) => {
+    address.value = text;
+    addressMessage.textContent = 'Finding that address.';
+    try {
+      const { point } = await locate(text);
+      if (address.value !== text) return; // the person has typed something else since
+      addressMessage.textContent = '';
+      screenAt(point, { zoom: 15 });
+    } catch (error) { if (address.value === text) addressMessage.textContent = error.message; }
+  };
+  const addressForm = el(document, 'form', null, { class: 'desk-address' }, [el(document, 'label', 'Address', { for: 'desk-address' }),
+    el(document, 'div', null, {}, [address, el(document, 'button', 'Check', { type: 'submit' })]), addressMessage]);
+  addressForm.addEventListener('submit', (event) => { event.preventDefault(); void checkAddress(address.value); });
   const toggleInputs = new Map();
   const toggles = Object.entries(DESK_LAYERS).map(([key, { label }]) => {
     const input = el(document, 'input', null, { type: 'checkbox', 'data-desk-layer': key, checked: layers.visible()[key] });
-    input.addEventListener('change', () => { layers.setVisible(key, input.checked); onLayers?.(layers.visible()); });
+    input.addEventListener('change', () => { layers.setVisible(key, input.checked); reportLayers(); });
     toggleInputs.set(key, input);
     return el(document, 'label', null, { class: 'check-row' }, [input, el(document, 'span', label)]);
   });
   const policyButtons = new Map([['towns', buttons.get('policy')], ...POLICY_VIEWS.map(([view, label, purpose]) => [view,
     el(document, 'button', null, { type: 'button', class: 'tool-button', 'data-policy-open': view, 'aria-pressed': 'false' }, [el(document, 'strong', label), el(document, 'span', purpose)])])]);
   const markPolicyView = (view) => {
-    if (view != null) workspace.querySelector('.desk-panel--policy h2').textContent = POLICY_VIEWS.find(([key]) => key === view)?.[1] ?? 'Rules by town';
+    if (view != null) workspace.querySelector('.desk-panel--policy h2').textContent = POLICY_VIEWS.find(([key]) => key === view)?.[1] ?? 'Compare towns';
     for (const [key, button] of policyButtons) button.setAttribute('aria-pressed', String(view != null && key === (policyButtons.has(view) ? view : 'towns')));
   };
   const inSection = (section) => TOOLS.filter((tool) => tool.section === section).map(({ key }) => buttons.get(key));
   const [screenButton, ...siteButtons] = inSection('sites');
   const placed = [
-    [toolHosts.sites, el(document, 'div', null, { class: 'tool-list' }, [screenButton, hint, coordinateForm, ...siteButtons])],
+    [toolHosts.sites, el(document, 'div', null, { class: 'tool-list' }, [addressForm, screenButton, hint, ...siteButtons])],
     [toolHosts.policy, el(document, 'div', null, { class: 'tool-list' }, [...policyButtons.values(), buttons.get('municipalities')])],
     [toolHosts.projects, el(document, 'div', null, { class: 'tool-list' }, inSection('projects'))],
     [layersHost, el(document, 'fieldset', null, {}, [el(document, 'legend', 'Newark and Hudson County'), ...toggles])],
   ].map(([host, node]) => { host.append(node); return node; });
-  onLayers?.(layers.visible());
+  // The map key follows the zoom: totals from far away, single markers up close.
+  const reportLayers = () => onLayers?.({ ...layers.visible(), near: layers.near() });
+  let wasNear = layers.near();
+  const onZoom = () => {
+    if (layers.near() === wasNear) return;
+    wasNear = layers.near();
+    layers.showLabels();
+    reportLayers();
+  };
+  map.on?.('zoom', onZoom);
+  reportLayers();
 
   // Panels
   const panel = (name, title, content) => {
     const body = el(document, 'div', null, { class: 'desk-panel__body' }, content);
     const node = el(document, 'section', null, { class: `desk-panel desk-panel--${name}`, 'data-desk-panel': name, tabindex: '-1', 'aria-label': title, hidden: true }, [
-      el(document, 'header', null, { class: 'desk-panel__header' }, [name === 'screen' ? el(document, 'strong', title) : el(document, 'h2', title), el(document, 'button', 'Close', { type: 'button', 'data-desk-action': 'close' })]), body]);
+      el(document, 'header', null, { class: 'desk-panel__header' }, [name === 'screen' ? el(document, 'strong', title) : el(document, 'h2', title), ...(['policy', 'municipalities'].includes(name) ? [] : [el(document, 'button', name === 'screen' ? 'Close' : 'Back to map', { type: 'button', 'data-desk-action': 'close' })])]), body]);
     workspace.append(node);
     return { node, body };
   };
@@ -155,15 +171,15 @@ export function mountDesk({ root, toolHosts, layersHost, onOpen = null, onLayers
   const policyView = mountPolicy(policyHost, { load: loadPolicy ?? (() => Promise.reject(new Error('not configured'))), download, publish: (view) => { publishPolicy?.(view); markPolicyView(view); } });
   const panels = {
     policy: panel('policy', 'Housing policy', [policyHost]),
-    find: panel('find', 'Find sites', finder?.nodes ?? [el(document, 'p', 'Site search is unavailable.')]),
-    shortlist: panel('shortlist', 'Shortlist', [shortlistView.node]),
-    screen: panel('screen', 'Site screen', []),
-    feasibility: panel('feasibility', 'Feasibility model', [el(document, 'div', null, { class: 'desk-model' }, [form.form, el(document, 'div', null, {}, [
-      siteLabel, results, el(document, 'div', null, { class: 'desk-actions' }, [backButton, el(document, 'button', 'Save to shortlist', { type: 'button', 'data-desk-action': 'save-site' }), saveButton, el(document, 'button', 'Download model (CSV)', { type: 'button', 'data-desk-action': 'model-csv' }), el(document, 'button', 'Print', { type: 'button', 'data-desk-action': 'print' })]), modelMessage,
+    find: panel('find', 'Search for lots', finder?.nodes ?? [el(document, 'p', 'Site search is unavailable.')]),
+    shortlist: panel('shortlist', 'Saved sites', [shortlistView.node]),
+    screen: panel('screen', 'Site report', []),
+    feasibility: panel('feasibility', 'Estimate a project', [el(document, 'div', null, { class: 'desk-model' }, [form.form, el(document, 'div', null, {}, [
+      siteLabel, results, el(document, 'div', null, { class: 'desk-actions' }, [backButton, el(document, 'button', 'Save site', { type: 'button', 'data-desk-action': 'save-site' }), saveButton, el(document, 'button', 'Download model (CSV)', { type: 'button', 'data-desk-action': 'model-csv' }), el(document, 'button', 'Print', { type: 'button', 'data-desk-action': 'print' })]), modelMessage,
       el(document, 'p', 'Screening model with a single stabilized year. It is not an appraisal, zoning opinion, or tax advice. Conventional tax is estimated by capitalizing income; the assessor may differ.', { class: 'desk-muted' })])])]),
     municipalities: panel('municipalities', 'Taxes and set-asides', [el(document, 'p', 'Compare towns on the effective rate. General rates are not comparable because assessments sit at different shares of market value.', { class: 'desk-muted' }),
       el(document, 'div', null, { class: 'desk-scroll', tabindex: '0', role: 'region', 'aria-label': 'Municipality table' }, [townTable.node]), el(document, 'div', null, { class: 'desk-actions' }, [el(document, 'button', 'Download table (CSV)', { type: 'button', 'data-desk-action': 'towns-csv' })]), profile]),
-    pipeline: panel('pipeline', 'Regional pipeline', [el(document, 'p', `${regional.pipelineNote} Newark's tax abatement projects are a separate, ordinance-based list in the Projects section; a few appear in both.`, { class: 'desk-muted' }),
+    pipeline: panel('pipeline', 'Large projects', [el(document, 'p', `${regional.pipelineNote} Newark's tax abatement projects are a separate, ordinance-based list in the Projects section; a few appear in both.`, { class: 'desk-muted' }),
       el(document, 'div', null, { class: 'desk-filters' }, [townFilter.node, statusFilter.node, pipelineCount]), el(document, 'div', null, { class: 'desk-scroll', tabindex: '0', role: 'region', 'aria-label': 'Pipeline table' }, [projectTable.node]),
       el(document, 'div', null, { class: 'desk-actions' }, [el(document, 'button', 'Download these rows (CSV)', { type: 'button', 'data-desk-action': 'pipeline-csv' })])]),
   };
@@ -334,10 +350,10 @@ export function mountDesk({ root, toolHosts, layersHost, onOpen = null, onLayers
     form.update();
     lotFilled = landFilled = true;
     modelled = site ? { site, name: '' } : null;
-    siteLabel.textContent = 'These inputs came from a saved site or link. Model this site again to reload lot area and taxes from the record.';
+    siteLabel.textContent = 'These inputs came from a saved site or link. Press Estimate a project here again to reload lot area and taxes from the record.';
   };
   const saveSite = () => {
-    if (!site?.covered) return { ok: false, message: 'Screen a site first, then save it.' };
+    if (!site?.covered) return { ok: false, message: 'Check a site first, then save it.' };
     const lots = site.lots.map((item) => item.lot);
     const floods = site.lots.map((item) => item.live.flood).filter(Boolean);
     const worst = ['high', 'some', 'low'].map((level) => floods.find((item) => item.ok && item.value?.level === level)).find(Boolean);
@@ -495,23 +511,24 @@ export function mountDesk({ root, toolHosts, layersHost, onOpen = null, onLayers
         input.checked = keys.includes(key);
         layers.setVisible(key, input.checked);
       }
-      onLayers?.(layers.visible());
+      reportLayers();
     },
     applyModel,
     /** Opens the policy panel at a linked view or town. */
     openPolicy: (target) => openPolicy(target, buttons.get('policy')),
-    screenAt, open, close, restore,
+    screenAt, open, close, restore, checkAddress,
     /** Puts the site on screen back in the address after the browser's Back or Forward button changes it. */
     publishCurrent() { if (site?.covered) publish(); },
-    /** Adds a "Screen this site" button to the details of a record with a location. */
+    /** Adds a "Check this site" button to the details of a record with a location. */
     offerScreen(container, point) {
       if (!Array.isArray(point) || !point.every(Number.isFinite)) return;
-      container.append(el(document, 'button', 'Screen this site', { type: 'button', class: 'desk-screen-record', 'data-desk-point': point.join(',') }));
+      container.append(el(document, 'button', 'Check this site', { type: 'button', class: 'desk-screen-record', 'data-desk-point': point.join(',') }));
     },
     destroy() {
       root.removeEventListener('click', onClick);
       document.removeEventListener('keydown', onKeydown);
       map.off('click', onMapClick);
+      map.off?.('zoom', onZoom);
       lookupRequest?.abort();
       finder?.destroy();
       window.clearTimeout(modelTimer);

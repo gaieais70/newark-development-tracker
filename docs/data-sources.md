@@ -107,6 +107,7 @@ After editing `actions.json`, run `npm run fetch:policy` to update its hash. If 
 
 | Check | Service | Tested against | Limit |
 | --- | --- | --- | --- |
+| Typed address | NJ geocoder `Tasks/NJ_Geocode` | Address text | Sent only when someone submits an address (`address.js`). Matches scoring below 85 of 100 are rejected. |
 | Lot, assessment, taxes, sale | NJOGIS `Parcels_Composite_NJ_WM` | Point | Tax list data; `DEED_DATE` is YYMMDD. Values are hidden when several records share a lot. Area is computed from `Shape__Area`: `CALC_ACRE` was off by more than 25% on 4% to 25% of the development-type lots sampled in eight towns. |
 | Neighbouring lot outlines | NJOGIS `Parcels_Composite_NJ_WM` | Within 150 m of the last lot | Drawn while adding lots; no records are read. |
 | Nearby sales | NJOGIS `Parcels_Composite_NJ_WM` | Within half a mile | Five years, $50,000 or more, no condominium or parking units. One row per deed, because a multi-lot deed repeats its full price on each lot. Not screened for arm's-length terms; newest deeds are about January 2025. |

@@ -1,6 +1,9 @@
 import { showDetails } from './details.js';
 import { filterPermits } from '../../features/permits/filter.js';
 import { mergeCatalog } from '../catalog-merge.js';
+import { MENU } from '../../home/menu.js';
+import { GRID_STEPS } from '../../features/permits/overlay.js';
+import { HOME_STEPS } from '../../features/desk/town-totals.js';
 import { MAP_THEMES, showTheme, themeOf } from '../../features/map/themes.js';
 
 const BUNDLED_CATALOG_TEXT = {
@@ -9,7 +12,6 @@ const BUNDLED_CATALOG_TEXT = {
   pilotAgreements: 'tax abatement agreements, status unknown',
 };
 
-export const SECTIONS = Object.freeze([['map', 'Map'], ['sites', 'Sites'], ['projects', 'Projects'], ['policy', 'Policy'], ['newark', 'Newark data'], ['sources', 'Sources']]);
 const LOADING_TEXT = { permits: 'Loading building permits.', census: 'Loading census tracts and rents.' };
 
 const create = (document, tag, text, attrs = {}) => {
@@ -32,7 +34,7 @@ export function mountShell(root, store) {
   const brand = create(document, 'div', null, { className: 'brand-block' });
   brand.append(create(document, 'h1', 'North Jersey Housing Tracker'));
   const nav = create(document, 'nav', null, { className: 'section-nav', 'aria-label': 'Sections' });
-  for (const [key, label] of SECTIONS) nav.append(create(document, 'button', label, { type: 'button', 'data-section': key, 'aria-pressed': 'false' }));
+  for (const [key, label] of MENU) nav.append(create(document, 'button', label, key === 'home' ? { type: 'button', 'data-home': '' } : { type: 'button', 'data-section': key, 'aria-pressed': 'false' }));
   const sidebar = create(document, 'aside', null, { id: 'sidebar', 'aria-label': 'Section controls' });
   const mapButton = create(document, 'button', 'Map', { type: 'button', 'data-renderer': 'map', 'aria-pressed': 'true' });
   const isoButton = create(document, 'button', '3D blocks', { type: 'button', 'data-renderer': 'isometric', 'aria-pressed': 'false' });
@@ -52,12 +54,12 @@ export function mountShell(root, store) {
   const satellite = create(document, 'button', 'Satellite', { type: 'button', 'data-basemap': 'satellite', 'aria-pressed': 'false' });
   const pitchLabel = create(document, 'label', null, { className: 'check-row' });
   const pitch = create(document, 'input', null, { type: 'checkbox', id: 'map-pitch-3d' });
-  pitchLabel.append(pitch, create(document, 'span', 'Tilt the map and show buildings'));
+  pitchLabel.append(pitch, create(document, 'span', 'Tilt the map and show building heights'));
   rendererField.append(segmented('View', mapButton, isoButton), segmented('Background', street, satellite), pitchLabel);
   const searchField = create(document, 'div', null, { className: 'search-tools', role: 'search' });
   const searchLabel = create(document, 'label', 'Permit, project, vacant-site, or housing-site ID, name, or address', { for: 'record-search', className: 'visually-hidden' });
   const searchInput = create(document, 'input', null, { id: 'record-search', type: 'search', 'data-search-input': '',
-    autocomplete: 'off', placeholder: 'Search by name, address, or permit' });
+    autocomplete: 'off', placeholder: 'Find a project or permit' });
   const searchCount = create(document, 'p', '0 matches', { 'data-search-count': '', 'aria-live': 'polite' });
   const searchGuidance = create(document, 'p', 'Search projects, loaded permits, City-linked housing tracker points, and imported catalogs by ID, name, or address.', {
     'data-search-guidance': '', className: 'control-note' });
@@ -168,7 +170,7 @@ export function mountShell(root, store) {
   const requestLink = create(document, 'a', 'See the file formats', { href: `${import.meta.env?.BASE_URL ?? '/'}import-formats.md` });
   importField.append(requestLink, agreementList);
   const shareField = create(document, 'div', null, { className: 'view-link-tools' });
-  const copyViewLink = create(document, 'button', 'Copy link', { type: 'button', 'data-copy-view-link': '' });
+  const copyViewLink = create(document, 'button', 'Share', { type: 'button', 'data-copy-view-link': '' });
   const sharePopover = create(document, 'div', null, { className: 'share-popover', hidden: '' });
   const viewLinkPrivacy = create(document, 'p', 'The link includes map and filter settings only. It leaves out your search, selection, and files imported in this tab.', {
     className: 'control-note', 'data-view-link-privacy': '',
@@ -194,7 +196,7 @@ export function mountShell(root, store) {
     themeList.append(button);
   }
   const regionalLayersHost = create(document, 'div', null, { 'data-regional-layers-host': '' });
-  const permitShortcut = create(document, 'button', 'Filter or download permits', { type: 'button', className: 'text-button', 'data-open-section': 'newark', hidden: '' });
+  const permitShortcut = create(document, 'button', 'Filter or download these permits', { type: 'button', className: 'text-button', 'data-open-section': 'newark', 'data-open-group': 'permits', hidden: '' });
   const abatementSummaryHost = create(document, 'div', null, { 'data-abatement-summary-host': '' });
   const analyticsEl = create(document, 'div', null, { id: 'analytics-panel', className: 'analytics-panel' });
   const municipalAcsHost = create(document, 'div', null, { 'data-municipal-acs-panel-host': '' });
@@ -204,13 +206,12 @@ export function mountShell(root, store) {
   for (const key of ['sites', 'projects', 'policy']) toolHosts[key] = create(document, 'div', null, { 'data-tools-host': key });
 
   const contents = {
-    map: ['What to show', themeList, permitShortcut, loadingNote('permits'), censusField, group('Choose layers one by one', 'layers', regionalLayersHost, layerField), rendererField],
-    sites: ['Evaluate a site', toolHosts.sites],
+    map: ['What to show', themeList, permitShortcut, loadingNote('permits'), censusField, group('Map settings', 'layers', rendererField, regionalLayersHost, layerField)],
+    sites: ['Check a site', toolHosts.sites],
     projects: ['Projects', toolHosts.projects, abatementSummaryHost, projectField],
-    policy: ['Housing policy', toolHosts.policy],
-    newark: ['Newark permits and census', loadingNote('permits'), permitField, analyticsEl],
-    sources: ['Sources and your files', create(document, 'p', 'An independent research tool built from public records. Not affiliated with any government. Not legal, tax, or investment advice.', { className: 'site-disclaimer' }),
-      sourcePanelHost, housingField, group('Import your own files', 'imports', catalogStatus, importField)],
+    policy: ['Towns and laws', toolHosts.policy],
+    newark: ['Data and sources', group('Newark building permits', 'permits', loadingNote('permits'), permitField), group('Census and rents', 'census', analyticsEl),
+      sourcePanelHost, group('Newark housing tracker points', 'housing', housingField), group('Import your own files', 'imports', catalogStatus, importField), create(document, 'p', 'An independent research tool built from public records. Not affiliated with any government. Not legal, tax, or investment advice.', { className: 'site-disclaimer' })],
   };
   const sectionPanels = new Map(Object.entries(contents).map(([key, [title, ...children]]) => {
     const node = create(document, 'section', null, { className: 'section-panel', 'data-section-panel': key, 'aria-label': title, hidden: '' });
@@ -240,13 +241,16 @@ export function mountShell(root, store) {
   // On a phone the open key covers much of the map, so it starts closed there.
   setLegendExpanded(!(document.defaultView.matchMedia?.('(max-width: 790px)').matches ?? false));
   // Each entry names the layer it explains; the key lists only what is on the map. "regional:" layers belong to the desk.
+  // The last item says at which distance it is drawn; without one it is drawn at both.
   const mapLegend = [
-    ['Large project, proposed', '#d39a2d', 'dot', 'regional:pipeline'], ['Large project, approved', '#2f62b3', 'dot', 'regional:pipeline'],
-    ['Large project, under construction', '#c2461e', 'dot', 'regional:pipeline'], ['Large project, completed', '#5b6675', 'dot', 'regional:pipeline'],
-    ['Large project, denied', '#1b2433', 'dot', 'regional:pipeline'], ['Newark tax abatement project', '#8064ad', 'dot', 'projects'],
+    ...HOME_STEPS.filter(([, , label]) => label).map(([, color, label]) => [label, color, 'area', 'regional:pipeline', 'far']),
+    ...GRID_STEPS.map(([, color, label]) => [label, color, 'area', 'permits', 'far']),
+    ['Large project, proposed', '#d39a2d', 'dot', 'regional:pipeline', 'near'], ['Large project, approved', '#2f62b3', 'dot', 'regional:pipeline', 'near'],
+    ['Large project, under construction', '#c2461e', 'dot', 'regional:pipeline', 'near'], ['Large project, completed', '#5b6675', 'dot', 'regional:pipeline', 'near'],
+    ['Large project, denied', '#1b2433', 'dot', 'regional:pipeline', 'near'], ['Newark tax abatement project', '#8064ad', 'dot', 'projects', 'near'],
     ['Rail or ferry station', '#0f766e', 'ring', 'regional:stations'], ['Opportunity Zone from 2027', '#0369a1', 'line', 'regional:zones'],
-    ['New permit', '#2f62b3', 'dot', 'permits'], ['Alteration permit', '#7f9a86', 'dot', 'permits'],
-    ['Demolition permit', '#b8432f', 'dot', 'permits'], ['Addition permit', '#d39a2d', 'dot', 'permits'],
+    ['New permit', '#2f62b3', 'dot', 'permits', 'near'], ['Alteration permit', '#7f9a86', 'dot', 'permits', 'near'],
+    ['Demolition permit', '#b8432f', 'dot', 'permits', 'near'], ['Addition permit', '#d39a2d', 'dot', 'permits', 'near'],
     ['City-linked housing tracker site', '#db2777', 'dot', 'housingSites'],
     ['Newark boundary', '#202a44', 'line', 'boundary'],
     ['Opportunity Zone (2018, Newark only)', '#15803d', 'line', 'oz'], ['Urban Enterprise Zone (Newark only)', '#7c3aed', 'line', 'uez'],
@@ -264,9 +268,10 @@ export function mountShell(root, store) {
     legend.dataset.legendRenderer = renderer;
     legendTitle.textContent = renderer === 'map' ? 'Map key' : 'Isometric features';
     legendItems.replaceChildren();
-    for (const [label, color, shape, layer] of renderer === 'map' ? mapLegend : isoLegend) {
+    for (const [label, color, shape, layer, range] of renderer === 'map' ? mapLegend : isoLegend) {
       const item = create(document, 'span', null, { className: 'legend-item' });
-      item.hidden = layer.startsWith('regional:') ? !regionalLayers[layer.slice(9)] : !visible[layer];
+      item.hidden = (layer.startsWith('regional:') ? !regionalLayers[layer.slice(9)] : !visible[layer])
+        || (renderer === 'map' && range === (regionalLayers.near === false ? 'near' : 'far'));
       const swatch = create(document, 'span', null, { className: `legend-swatch legend-swatch--${shape}`, 'aria-hidden': 'true' });
       swatch.style[shape === 'ring' ? 'borderColor' : 'backgroundColor'] = color;
       item.append(swatch, create(document, 'span', label));
@@ -282,7 +287,7 @@ export function mountShell(root, store) {
   detailsDrawer.append(closeDetails, detailsEl);
   showDetails(detailsEl, null);
   const loading = create(document, 'p', 'Loading the map and projects.', { className: 'map-loading', 'data-map-loading': '', role: 'status' });
-  const layersButton = create(document, 'button', 'Layers', { type: 'button', className: 'layers-button', 'data-open-section': 'map' });
+  const layersButton = create(document, 'button', 'What to show', { type: 'button', className: 'layers-button', 'data-open-section': 'map' });
   const statusEl = create(document, 'div', '', { id: 'app-status', role: 'status', 'aria-live': 'polite' });
   const dismissStatus = create(document, 'button', 'Dismiss', { type: 'button', 'data-dismiss-status': '',
     'aria-label': 'Dismiss status notice' });
@@ -340,20 +345,26 @@ export function mountShell(root, store) {
   const setMobilePanel = (panel) => {
     root.dataset.mobilePanel = panel;
   };
+  for (const node of sectionPanels.get('newark').querySelectorAll('details[data-sidebar-group]')) {
+    listen(node, 'toggle', () => { if (node.open) sectionListener?.('newark', node.dataset.sidebarGroup); });
+  }
   let sectionListener = null;
-  const setSection = (key) => {
+  /** Opens a section, and one of its groups when `groupKey` names it. */
+  const setSection = (key, groupKey = null) => {
     if (!sectionPanels.has(key)) return;
     root.dataset.section = key;
     for (const [name, node] of sectionPanels) node.hidden = name !== key;
-    for (const button of nav.children) button.setAttribute('aria-pressed', String(button.dataset.section === key));
+    for (const button of nav.querySelectorAll('[data-section]')) button.setAttribute('aria-pressed', String(button.dataset.section === key));
     root.dataset.mobilePanel ??= 'map';
     controls.scrollTop = 0;
-    sectionListener?.(key);
+    const wanted = groupKey && sectionPanels.get(key).querySelector(`details[data-sidebar-group="${groupKey}"]`);
+    if (wanted) wanted.open = true;
+    sectionListener?.(key, groupKey);
   };
   listen(root, 'click', (event) => {
     const target = event.target.closest('button[data-section], button[data-open-section]');
     if (!target) return;
-    setSection(target.dataset.section ?? target.dataset.openSection);
+    setSection(target.dataset.section ?? target.dataset.openSection, target.dataset.openGroup);
     setMobilePanel(target.dataset.section === 'map' ? 'map' : 'controls');
   });
   listen(themeList, 'click', (event) => {

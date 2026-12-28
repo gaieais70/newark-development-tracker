@@ -5,7 +5,7 @@ Housing policy for the 219 municipalities in the seven New Jersey counties that 
 ## What it does
 
 - **Follow housing policy.** Compare rent limits, affordable housing obligations, permits, rents, and incomes by town. Read each town's brief, the federal and state laws and local votes that affect housing, their effective dates, and yearly moves from New York by county.
-- **Screen a site.** Click any point to see its lot record, zoning, flood exposure, contamination, historic status, incentive zones, nearby sales, and local approval rules, each with its source.
+- **Check a site.** Type an address or pick a point to see its lot record, zoning, flood exposure, contamination, historic status, incentive zones, nearby sales, and local approval rules, each with its source.
 - **Find sites.** Search the state parcel layer for vacant, underbuilt, or publicly owned lots by town, size, walk to rail, and floodplain.
 - **Test feasibility.** Turn a lot and a building envelope into units, cost, yield, and land value, with conventional taxes and with a PILOT.
 - **Compare towns.** See tax rates, affordable set-asides, stations, and projects for all 13 municipalities.
@@ -36,7 +36,7 @@ npm start
 
 The bundled data comes from public records, including the City of Newark, the State of New Jersey, the US Census Bureau, the Internal Revenue Service, the US Treasury, NJ TRANSIT, and OpenStreetMap. Property owner names, staff contact details, and applicant mailing addresses have been removed or were never collected. Permit locations and addresses come from the NJOGIS parcel layer. [Data sources](docs/data-sources.md) lists each file, its limits, and what was removed.
 
-When you screen a site, the browser sends that location to public map services run by the state and some cities. Shortlists stay in your browser, and imported files stay in the open tab.
+When you check a site, the browser sends the address you typed to New Jersey's public address service, and sends the location to public map services run by the state and some cities. Saved sites stay in your browser, and imported files stay in the open tab.
 
 ## Limits
 

@@ -1,4 +1,5 @@
 import { hasCentralMapSelection } from '../../shared/map-selection.js';
+import { NEAR_ZOOM } from '../map/themes.js';
 import { mergeCatalog } from '../../shared/catalog-merge.js';
 
 const collection = (records) => ({
@@ -30,7 +31,7 @@ export function mountCatalogOverlays(map, imports, store, makeViewModel, bundled
 
   if (!map.getSource('project-points')) map.addSource('project-points', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
   if (!map.getLayer('project-circles')) map.addLayer({
-    id: 'project-circles', type: 'circle', source: 'project-points',
+    id: 'project-circles', type: 'circle', source: 'project-points', minzoom: NEAR_ZOOM,
     paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 3, 13, 7], 'circle-color': '#8064ad', 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 1 },
   });
   if (!map.getSource('vacancy-sites')) map.addSource('vacancy-sites', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });

@@ -140,7 +140,7 @@ export function mountPolicy(container, { load, download, publish = null }) {
       side.replaceChildren(...(town ? brief(town) : overview(visible)));
     };
     for (const { control } of [county, size, rent, measure]) control.addEventListener('change', drawTowns);
-    const townsView = el(document, 'div', null, { 'data-policy-section': 'towns' }, [dates,
+    const townsView = el(document, 'div', null, { 'data-policy-section': 'towns' }, [
       el(document, 'div', null, { class: 'desk-filters' }, [county.node, size.node, rent.node, measure.node]), el(document, 'div', null, { class: 'policy-top' }, [map.node, side]),
       el(document, 'div', null, { class: 'desk-scroll policy-table', tabindex: '0', role: 'region', 'aria-label': 'Town policy table' }, [table.node]),
       el(document, 'div', null, { class: 'desk-actions' }, [el(document, 'button', 'Download these towns (CSV)', { type: 'button', 'data-policy-csv': 'towns' })]),
@@ -161,7 +161,7 @@ export function mountPolicy(container, { load, download, publish = null }) {
       if (!listed.length) laws.replaceChildren(el(document, 'p', 'Nothing matches these filters.'));
     };
     for (const { control } of [level, topic]) control.addEventListener('change', drawLaws);
-    const lawsView = el(document, 'div', null, { 'data-policy-section': 'laws', class: 'policy-laws' }, [el(document, 'div', null, { class: 'desk-filters' }, [level.node, topic.node]), laws,
+    const lawsView = el(document, 'div', null, { 'data-policy-section': 'laws', class: 'policy-laws' }, [dates, el(document, 'div', null, { class: 'desk-filters' }, [level.node, topic.node]), laws,
       el(document, 'div', null, { class: 'desk-actions' }, [el(document, 'button', 'Download this list (CSV)', { type: 'button', 'data-policy-csv': 'laws' })]),
       el(document, 'p', `Reviewed ${longDate(policy.reviewedOn)}. ${policy.actionsNote} This is not legal advice.`, { class: 'desk-muted' })]);
 
@@ -190,8 +190,8 @@ export function mountPolicy(container, { load, download, publish = null }) {
       for (const button of tabs) button.setAttribute('aria-pressed', String(button.dataset.policyView === view));
       for (const [key, section] of Object.entries(sections)) section.hidden = key !== view;
       node.toggleAttribute('data-brief', view === 'towns' && Boolean(selected));
-      if (view === 'towns') { drawDates(); drawTowns(); }
-      if (view === 'laws') drawLaws();
+      if (view === 'towns') drawTowns();
+      if (view === 'laws') { drawDates(); drawLaws(); }
       publish?.(view === 'towns' && selected ? selected : view);
     };
     const choose = (id) => {

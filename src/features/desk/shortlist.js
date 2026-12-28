@@ -22,7 +22,7 @@ export function createShortlist(storage) {
     save(entry) {
       const id = siteId(entry.points);
       const previous = items.find((item) => item.id === id);
-      if (!previous && items.length >= MAX_SITES) return { ok: false, message: `The shortlist holds ${MAX_SITES} sites. Remove one first.` };
+      if (!previous && items.length >= MAX_SITES) return { ok: false, message: `You can save up to ${MAX_SITES} sites. Remove one first.` };
       const next = { ...entry, id, model: entry.model ?? previous?.model ?? null };
       items = previous ? items.map((item) => (item.id === id ? next : item)) : [...items, next];
       write();

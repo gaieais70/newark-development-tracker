@@ -1,4 +1,3 @@
-import '@fontsource-variable/public-sans';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import '../styles/layout.css';
 import '../styles/controls.css';
@@ -36,7 +35,8 @@ const createIsometricView = async (options) => {
   return factory(options);
 };
 
-void startApp({
+/** Resolves once the map and tools are ready; the menu is already on screen by then. */
+export const app = startApp({
   root: document.getElementById('app'),
   deps: { initialState, loadJson: data.loadJson, importFile: data.importFile,
     normalizeBoundary: data.normalizeBoundary, normalizeZone: data.normalizeZone,

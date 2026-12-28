@@ -1,0 +1,25 @@
+.app-header { position: relative; z-index: 10; grid-column: 1 / -1; display: flex; align-items: stretch; gap: 20px; height: var(--header); min-width: 0; padding: 0 16px 0 20px; color: #fff; background: var(--jersey); }
+.brand-block { display: flex; flex: none; align-items: center; }
+.brand-block h1 { margin: 0; font-size: 1.05rem; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; }
+.section-nav { display: flex; min-width: 0; margin-left: 12px; }
+.section-nav :is(a, button) { display: flex; align-items: center; padding: 3px 13px 0; border: 0; border-bottom: 3px solid transparent; color: #cdd8ec; background: none; font-size: .92rem; font-weight: 550; text-decoration: none; white-space: nowrap; }
+.section-nav :is(a, button):hover { color: #fff; }
+.section-nav :is([aria-pressed="true"], [aria-current]) { border-bottom-color: var(--buff); color: #fff; }
+.app-header :focus-visible { outline-color: var(--buff); outline-offset: -3px; }
+
+@media (max-width: 1180px) {
+  .app-header { gap: 12px; }
+  .section-nav { margin-left: 0; }
+  .section-nav :is(a, button) { padding: 3px 9px 0; font-size: .87rem; }
+}
+@media (min-width: 791px) and (max-width: 1080px) { #app .brand-block { display: none; } }
+/* Phone: the menu moves to the thumb. */
+@media (max-width: 790px) {
+  :root { --tabs: calc(58px + env(safe-area-inset-bottom)); }
+  .app-header { align-items: center; gap: 10px; padding: 0 12px; }
+  #app .brand-block { display: none; }
+  .section-nav { position: fixed; inset: auto 0 0; z-index: 12; display: grid; grid-template-columns: repeat(6, 1fr); height: var(--tabs); margin: 0; padding: 0 2px env(safe-area-inset-bottom); border-top: 1px solid var(--line); background: #fff; }
+  .section-nav :is(a, button) { justify-content: center; padding: 0 1px; border-top: 3px solid transparent; border-bottom: 0; color: var(--ink-soft); font-size: .73rem; line-height: 1.15; text-align: center; white-space: normal; }
+  .section-nav :is(a, button):hover { color: var(--ink); }
+  .section-nav :is([aria-pressed="true"], [aria-current]) { border-top-color: var(--accent); color: var(--accent); font-weight: 700; }
+}

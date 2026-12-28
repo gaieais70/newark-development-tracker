@@ -34,7 +34,7 @@ export function mountSourcePanel(container) {
   const document = container.ownerDocument;
   const details = text(document, 'details', null, { 'data-source-panel': '', class: 'source-panel' });
   const exportRow = text(document, 'div', null, { class: 'export-actions', 'aria-label': 'Export source inventory' });
-  const exportButton = text(document, 'button', 'Download source inventory CSV', {
+  const exportButton = text(document, 'button', 'Download source list (CSV)', {
     type: 'button', 'data-export-kind': 'sources', 'data-export-format': 'csv',
   });
   const exportStatus = text(document, 'p', '', {

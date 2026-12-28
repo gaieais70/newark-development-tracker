@@ -17,8 +17,8 @@ export function mountShortlist(document, { shortlist, onOpen, onDownload }) {
     { key: 'land', label: 'Land value at target yield', numeric: true, ...model('residualLand', money) },
     { key: 'remove', label: 'Remove', value: (row) => row.name, cell: (row) => el(document, 'button', 'Remove', { type: 'button', 'data-shortlist-remove': row.id, 'aria-label': `Remove ${row.name}` }) },
   ] });
-  const empty = el(document, 'p', 'No saved sites yet. Screen a site, then press Save to shortlist.');
-  const actions = el(document, 'div', null, { class: 'desk-actions' }, [el(document, 'button', 'Download shortlist (CSV)', { type: 'button', 'data-shortlist-download': '' })]);
+  const empty = el(document, 'p', 'No saved sites yet. Check a site, then press Save site.');
+  const actions = el(document, 'div', null, { class: 'desk-actions' }, [el(document, 'button', 'Download saved sites (CSV)', { type: 'button', 'data-shortlist-download': '' })]);
   const scroll = el(document, 'div', null, { class: 'desk-scroll', tabindex: '0', role: 'region', 'aria-label': 'Saved sites' }, [table.node]);
   const node = el(document, 'div', null, {}, [empty, scroll, actions, status,
     el(document, 'p', 'Saved in this browser only, not in the cloud. Facts and model results are from the day you saved; open a site and save again to refresh them.', { class: 'desk-muted' })]);

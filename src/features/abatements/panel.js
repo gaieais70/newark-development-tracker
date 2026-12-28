@@ -84,12 +84,11 @@ export function mountAbatementSummary(container) {
   const summaryButton = el(document, 'button', 'Download summary (CSV)', {
     type: 'button', 'data-export-kind': 'abatement-summary', 'data-export-format': 'csv', disabled: '',
   });
-  const tableButton = el(document, 'button', 'Open the project table', { type: 'button', 'data-open-project-table': '', disabled: '' });
+  const tableButton = el(document, 'button', null, { type: 'button', class: 'tool-button', 'data-open-project-table': '', disabled: '' });
+  tableButton.append(el(document, 'strong', 'List of Newark tax abatements'), el(document, 'span', 'Units, affordable homes, term, and ward for each'));
   const status = el(document, 'p', null, { class: 'analytics-export-status', role: 'status', 'aria-live': 'polite', 'data-export-status': 'abatements' });
-  const primary = el(document, 'div', null, { class: 'abatement-summary__actions' });
-  primary.append(tableButton);
   actions.append(registerButton, summaryButton);
-  section.append(heading, primary, content, actions, status);
+  section.append(tableButton, heading, content, disclosure(document, 'Download', actions, status));
   container.append(section);
 
   function render(register, { available = true, note = '' } = {}) {
@@ -119,11 +118,12 @@ export function mountAbatementSummary(container) {
     const open = [...content.querySelectorAll('details')].map((node) => node.open);
     content.replaceChildren(
       figures,
+      disclosure(document, 'Breakdowns',
       disclosure(document, 'By ward', breakdownTable(document, 'Units and Affordable show totals, with the number of projects stating one in brackets. Term is the median.', 'Ward', summary.byWard)),
       disclosure(document, 'By adoption year', breakdownTable(document, 'Ordinances by adoption year', 'Year', summary.byYear, { bars: true })),
       disclosure(document, 'By abatement term', breakdownTable(document, 'Ordinances by abatement term (Term column: median)', 'Band', summary.byTerm)),
       disclosure(document, 'By project type', breakdownTable(document, 'Ordinances by project type', 'Type', summary.byType)),
-      disclosure(document, 'Terms and incentive zones', zones),
+      disclosure(document, 'Terms and incentive zones', zones)),
       disclosure(document, 'How these are counted',
         el(document, 'p', `* ${ABATEMENT_NOTE}`, { class: 'municipal-acs__note' }),
         el(document, 'p', `† ${AFFORDABLE_NOTE}`, { class: 'municipal-acs__note' })),

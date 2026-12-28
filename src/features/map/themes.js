@@ -1,11 +1,14 @@
 // Map themes: each shows one subject at a time. `layers` are the app's own layers and `regional` are the desk's.
 
+/** Below this zoom the map shows totals by area; from here on it shows single projects and permits. */
+export const NEAR_ZOOM = 13;
+
 export const MAP_THEMES = Object.freeze([
-  { key: 'projects', label: 'Projects', hint: 'Large developments and Newark tax abatements', layers: ['projects', 'vacancies'], regional: ['areas', 'pipeline'] },
-  { key: 'zones', label: 'Incentive zones', hint: 'Opportunity Zones and Urban Enterprise Zone', layers: ['oz', 'uez'], regional: ['areas', 'zones'] },
-  { key: 'transit', label: 'Transit', hint: 'Rail and ferry stations beside large projects', layers: [], regional: ['areas', 'stations', 'pipeline'] },
-  { key: 'permits', label: 'Building permits', hint: 'Newark permits issued since 2022', layers: ['permits'], regional: ['areas'] },
-  { key: 'census', label: 'Income and rent', hint: 'Essex County census tracts', layers: ['census'], regional: ['areas'] },
+  { key: 'projects', label: 'Projects', hint: 'Homes in large projects, by town. Zoom in or select a town to see each project.', layers: ['projects', 'vacancies'], regional: ['areas', 'pipeline'] },
+  { key: 'zones', label: 'Tax incentive zones', hint: 'Federal Opportunity Zones, and the Urban Enterprise Zone in Newark.', layers: ['oz', 'uez'], regional: ['areas', 'zones'] },
+  { key: 'transit', label: 'Rail and ferry stations', hint: 'PATH, light rail, commuter rail, and ferry stops.', layers: [], regional: ['areas', 'stations'] },
+  { key: 'permits', label: 'Building permits', hint: 'Newark permits since 2022, counted by quarter-mile block. Zoom in to see each permit.', layers: ['permits'], regional: ['areas'] },
+  { key: 'census', label: 'Income and rent', hint: 'Census tracts in Essex County.', layers: ['census'], regional: ['areas'] },
 ]);
 
 // Outlines, footprints, and imported vacant sites can be on under any theme.

@@ -549,10 +549,13 @@ test('large sources load once, and only when a section or layer needs them', asy
   assert.equal(count('tracts.geojson'), 1);
   assert.equal(count('permits.json'), 0, 'one subject does not load another');
   root.querySelector('button[data-section="newark"]').click();
-  root.querySelector('button[data-section="sources"]').click();
   await settle();
-  root.querySelector('button[data-section="newark"]').click();
-  await settle();
+  assert.equal(count('permits.json'), 0, 'opening the section alone loads nothing');
+  for (const group of ['permits', 'census', 'housing', 'permits']) {
+    const details = root.querySelector(`details[data-sidebar-group="${group}"]`);
+    details.open = !details.open;
+    await settle();
+  }
   assert.deepEqual([count('permits.json'), count('tracts.geojson'), housingCalls], [1, 1, 1]);
   app.destroy();
   dom.window.close();

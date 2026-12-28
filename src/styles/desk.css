@@ -1,8 +1,11 @@
-.desk-coordinates { display: flex; gap: 6px; margin: 0 0 12px; padding: 0 12px; }
+.desk-address { margin: 0 0 14px; }
+.desk-address label { display: block; margin-bottom: 6px; font-size: .9rem; font-weight: 600; }
+.desk-address div { display: flex; gap: 6px; }
+.desk-address input { flex: 1; min-width: 0; }
+.desk-address button { flex: none; padding: 0 16px; border: 0; border-radius: var(--radius); color: #fff; background: var(--accent); font-size: .9rem; font-weight: 650; }
+.desk-address button:hover { background: var(--jersey); }
 .tool-list [data-desk-hint] { margin: 0 0 10px; padding: 0 12px; color: var(--accent); font-weight: 600; }
 .tool-list [data-desk-hint]:empty { display: none; }
-.desk-coordinates input { flex: 1; min-width: 0; padding: 8px; border: 1px solid var(--control); border-radius: var(--radius); font-size: .9rem; }
-.desk-coordinates button { padding: 0 12px; border: 1px solid var(--control); border-radius: var(--radius); color: var(--ink); background: #fff; font-size: .88rem; font-weight: 600; }
 .desk-screen-record { width: 100%; margin-top: 16px; padding: 0 14px; border: 0; border-radius: var(--radius); color: #fff; background: var(--accent); font-weight: 650; }
 .desk-screen-record:hover { background: var(--jersey); }
 .desk-panel { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; min-width: 0; background: var(--surface); }
@@ -109,10 +112,14 @@
   .desk-panel__body { padding: 12px 14px 24px; }
   .desk-model { grid-template-columns: minmax(0, 1fr); }
 }
+/* One main action in a site report; the rest read as links. */
+.desk-panel--screen .desk-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
+.desk-panel--screen .desk-actions .desk-primary { flex: 1 0 100%; }
+.desk-panel--screen .desk-actions button:not(.desk-primary) { min-height: 32px; padding: 0; border: 0; color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 @media print {
   .desk-panel--screen { width: auto; box-shadow: none; }
   body:has([data-desk-panel]:not([hidden])) { background: #fff; }
-  html, body, #app { height: auto; }
+  html, body, #app { position: static; height: auto; }
   .tracker-shell[data-desk-panel], .tracker-shell[data-desk-panel] .workspace { display: block; height: auto; background: #fff; }
   .tracker-shell[data-desk-panel] :is(.app-header, #sidebar, .app-notice, .map-legend, #map-view, #iso-view, .details-drawer, .project-table) { display: none !important; }
   .tracker-shell[data-desk-panel] .workspace { position: static; }

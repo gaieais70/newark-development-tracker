@@ -64,16 +64,16 @@ test('picking a point opens the site screen, ignores records underneath, and car
 test('coordinates are read as latitude then longitude, and bad input is refused', async () => {
   const { app, $, map, input, dom } = await start();
   try {
-    const go = () => $('.desk-coordinates').dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
-    input('[data-desk-coordinates]', 'Grove Street');
-    go();
-    assert.match($('[data-desk-hint]').textContent, /Enter latitude, then longitude/);
-    input('[data-desk-coordinates]', '40.7440, -74.0324');
-    go();
+    const go = async () => { $('.desk-address').dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true })); await new Promise((resolve) => setTimeout(resolve, 0)); };
+    input('[data-desk-address]', '91');
+    await go();
+    assert.match($('[data-desk-address-status]').textContent, /Enter a street address and town/);
+    input('[data-desk-address]', '40.7440, -74.0324');
+    await go();
     assert.match($(panel('screen')).textContent, /Site in Hoboken/);
     assert.deepEqual(map.transitions.at(-1).center, [-74.0324, 40.744]);
-    input('[data-desk-coordinates]', '40.7484 -73.9857');
-    go();
+    input('[data-desk-address]', '40.7484 -73.9857');
+    await go();
     assert.match($(panel('screen')).textContent, /Outside the covered area/);
   } finally { app.destroy(); }
 });
@@ -155,20 +155,20 @@ test('the app opens on the region, honors a shared view, and works without the r
   shared.app.destroy();
   const without = await start({ loadRegional: async () => { throw new Error('offline'); } });
   assert.equal(without.$('[data-desk-tool]'), null);
-  assert.match(without.$('#app-status').textContent, /regional pipeline are unavailable: offline/);
+  assert.match(without.$('#app-status').textContent, /list of large projects are unavailable: offline/);
   without.app.destroy();
 });
 
 test('live lot results fill the screen and the model, and a stale answer is dropped', async () => {
   const pending = [];
   const { app, $, map, click, input, dom } = await start({ lookupSite: (point) => new Promise((resolve) => pending.push({ point, resolve })) });
-  const go = (value) => { input('[data-desk-coordinates]', value); $('.desk-coordinates').dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true })); };
+  const go = async (value) => { input('[data-desk-address]', value); $('.desk-address').dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true })); await new Promise((resolve) => setTimeout(resolve, 0)); };
   const none = { ok: true, value: [] };
   const answer = (parcel) => ({ parcel: { ok: true, value: parcel }, lotTested: Boolean(parcel), uez: { ok: true, value: true }, flood: { ok: false, note: 'HTTP 503' }, contaminated: none });
   const lot = { block: '7', lot: '1', lotSqft: 12000, lastTax: 8100, recordCount: 1, rings: [[[-74, 40.7], [-74.1, 40.7], [-74, 40.7]]] };
   try {
-    go('40.7178, -74.0431');
-    go('40.7440, -74.0324');
+    await go('40.7178, -74.0431');
+    await go('40.7440, -74.0324');
     assert.match($(panel('screen')).textContent, /Checking state and city map services/);
     pending[1].resolve(answer(lot));
     pending[0].resolve(answer({ ...lot, block: '999' }));
@@ -180,7 +180,7 @@ test('live lot results fill the screen and the model, and a stale answer is drop
     assert.equal(map.getSource('desk-lot').data.features.length, 1);
     click('[data-desk-action="model-site"]');
     assert.deepEqual([$('[data-desk-input="lotSqft"]').value, $('[data-desk-input="priorTaxes"]').value], ['12000', '8100']);
-    go('40.7178, -74.0431');
+    await go('40.7178, -74.0431');
     pending[2].resolve(answer(null));
     await new Promise((resolve) => setTimeout(resolve));
     assert.equal(map.getSource('desk-lot').data.features.length, 0);

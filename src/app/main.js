@@ -30,6 +30,8 @@ import { createAbatementProjectsCsv, createAbatementRegisterCsv, createAbatement
 import { recordPoint, siteContext } from '../features/site-context/context.js';
 import { appendSiteContext } from '../features/site-context/panel.js';
 import { pipelineRecords } from '../features/desk/data.js';
+import { SECTION_KEY, parseSection } from '../home/menu.js';
+import { findAddress } from '../features/desk/address.js';
 import { markSelection } from '../features/map/selection.js';
 import { showTheme, themeOf } from '../features/map/themes.js';
 import { POLICY_KEY, parsePolicyParam } from '../features/policy/policy-view.js';
@@ -348,7 +350,7 @@ export async function startApp({ root, deps, fetchImpl = globalThis.fetch, sourc
   } else if (regionalResult) {
     const note = regionalResult.reason?.message ?? 'The regional files could not be loaded.';
     updateSourceOutcome('regional', { status: 'unavailable', note });
-    shell.statusEl.textContent += `Site screening, feasibility, and the regional pipeline are unavailable: ${note} `;
+    shell.statusEl.textContent += `Site reports, project estimates, and the list of large projects are unavailable: ${note} `;
   }
   const regionalRecords = regional ? pipelineRecords(regional) : [];
   let municipalAcsView = { profile: null, status: 'unavailable', note: '' };
@@ -532,7 +534,8 @@ export async function startApp({ root, deps, fetchImpl = globalThis.fetch, sourc
     startupCleanups.push(unbindImports);
     if (regional) {
       desk = mounted(deps.mountDesk({ root, toolHosts: shell.toolHosts, layersHost: shell.regionalLayersHost,
-        onOpen: (section) => shell.setSection(section), onLayers: (visible) => shell.setRegionalLayers(visible), workspace: shell.workspace, map: mapView.map, regional, records: regionalRecords,
+        onOpen: (section) => shell.setSection(section), onLayers: (visible) => shell.setRegionalLayers(visible), workspace: shell.workspace, map: mapView.map, regional, records: regionalRecords, abatements: bundled.projects.length,
+        locate: (text) => findAddress(text, { fetchImpl }),
         context: () => ({ oz, uez, register: currentAbatementRegister }),
         showMap: ({ pick = false } = {}) => {
           if (pick) store.dispatch({ type: 'SET_RENDERER', renderer: 'map' });
@@ -745,6 +748,7 @@ export async function startApp({ root, deps, fetchImpl = globalThis.fetch, sourc
       button.type = 'button';
       button.className = 'text-button';
       button.dataset.openSection = 'newark';
+      button.dataset.openGroup = 'census';
       button.textContent = 'See income, rent, and history for this tract';
       shell.detailsEl.append(button);
     }
@@ -843,12 +847,16 @@ export async function startApp({ root, deps, fetchImpl = globalThis.fetch, sourc
     if (!housingSitesAvailable && store.getState().visible.housingSites) store.dispatch({ type: 'SET_LAYER', layer: 'housingSites', visible: false });
     showArrival();
   };
-  shell.onSection?.((section) => {
+  shell.onSection?.((section, group) => {
+    try {
+      const url = new URL(appWindow.location.href);
+      url.searchParams.set(SECTION_KEY, section);
+      if (url.href !== appWindow.location.href) appWindow.history.replaceState(appWindow.history.state, '', url);
+    } catch { /* The section still opens; only the link is missing. */ }
     // Show the section's own subject, unless the person mixed layers by hand.
-    const subject = { projects: 'projects', newark: 'permits' }[section];
+    const subject = section === 'newark' ? { permits: 'permits', census: 'census' }[group] : { projects: 'projects' }[section];
     if (subject && themeOf(store.getState().visible)) showTheme(store, subject);
-    if (section === 'newark') { void need('permits'); void need('census'); }
-    if (section === 'sources') void need('housing');
+    if (group && Object.hasOwn(DEFERRED, group)) void need(group);
   });
   synchronize(store.getState());
   shell.setReady?.();
@@ -1190,6 +1198,12 @@ export async function startApp({ root, deps, fetchImpl = globalThis.fetch, sourc
   return {
     store,
     getRegistry: () => new Map(registry),
+    /** Opens what a link on the overview page names, once the tools are ready. */
+    async open({ section, policy = null, address = null } = {}) {
+      if (policy) return desk?.openPolicy(policy);
+      if (section === 'policy') return desk?.openPolicy('towns');
+      if (address) return desk?.checkAddress(address);
+    },
     async loadBuildings() { return loadBuildings(); },
     destroy() {
       if (destroyed) return;
